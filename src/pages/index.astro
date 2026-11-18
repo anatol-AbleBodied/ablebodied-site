@@ -49,7 +49,7 @@ const gallery = [
     <div class="hero-inner">
       <h1>"Able Bodied" experiences for ALL</h1>
       <p class="hero-sub">Don't let your disability stop you</p>
-      <div class="btn-wrap"><a class="btn cyan" href="#services">Book a FREE Lesson</a></div>
+      <div class="btn-wrap"><a class="btn cyan" href="#lessons">Book a FREE Lesson</a></div>
       <p>We offer in person and online lessons.</p>
       <p>We also can help you find grants / funding for your own handcycle.</p>
       <a class="insta" href="https://www.instagram.com/ablebodiedorg/" aria-label="Able Bodied on Instagram">
@@ -76,7 +76,7 @@ const gallery = [
         <p>3.<b> Keep costs low. </b>Frugality → affordability → accessibility for all. Get the cost of an electric assist handcycle below $2,000</p>
         <h4 class="gap">Our Services:</h4>
         <p>
-          1. Free in person <b>electric assist handcycling <a href="#services">lessons</a></b><br />
+          1. Free in person <b>electric assist handcycling <a href="#lessons">lessons</a></b><br />
           2. Our <a href="#Get1Help2"><b>Get 1 Help 2</b></a> program<br />
           3. Our open source map / travel guide / wiki to find handcycling places around the world
         </p>
@@ -98,7 +98,7 @@ const gallery = [
     </div>
   </section>
 
-  <section id="services" class="section">
+  <section id="lessons" class="section">
     <div class="wrap">
       <h2 class="heading">1-on-1 lessons (in person or virtual)</h2>
       <hr class="divider" />
@@ -278,6 +278,13 @@ const gallery = [
       </div>
     </div>
   </section>
+  <script is:inline>
+    // Old links used #services; send them to the renamed #lessons section.
+    if (location.hash === '#services') {
+      history.replaceState(null, '', '#lessons');
+      document.getElementById('lessons')?.scrollIntoView();
+    }
+  </script>
 </Base>
 
 <style>
