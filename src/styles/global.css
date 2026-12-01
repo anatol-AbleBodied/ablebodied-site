@@ -410,6 +410,127 @@ p {
   margin: 0 0 1.6em;
 }
 
+/* A strip of photos to swipe or scroll through sideways, each with a caption
+   under it. All photos get the same height, whatever their shape. In a post:
+   <div class="carousel" tabindex="0" role="group" aria-label="Photos of …">
+   <div> (blank line) ![..](..) (blank line) Caption (blank line) </div> … </div>
+   The post page adds the arrow buttons (see [slug].astro). */
+.prose .carousel,
+.prose .carousel-wrap {
+  /* Low enough on a phone that the next photo peeks in at the edge. */
+  --carousel-h: 220px;
+}
+
+.prose .carousel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 10px;
+  margin-bottom: 1.6em;
+  scrollbar-width: thin;
+}
+
+.prose .carousel > div {
+  /* A table, so the caption wraps to the photo's width. */
+  display: table;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.prose .carousel p {
+  margin: 0;
+}
+
+.prose .carousel img {
+  height: var(--carousel-h);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border-radius: 6px;
+}
+
+.prose .carousel > div > p:last-child {
+  display: table-caption;
+  caption-side: bottom;
+  font-size: 0.9em;
+  line-height: 1.4;
+  padding-top: 0.4em;
+}
+
+.prose .carousel-wrap {
+  position: relative;
+}
+
+.prose .carousel-btn {
+  position: absolute;
+  top: calc(var(--carousel-h) / 2 - 22px);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--dark);
+  font-size: 28px;
+  line-height: 1;
+  padding: 0 0 4px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.prose .carousel-btn.prev {
+  left: 8px;
+}
+
+.prose .carousel-btn.next {
+  right: 8px;
+}
+
+.prose .carousel-btn[hidden] {
+  display: none;
+}
+
+/* On a touch screen people swipe; the arrows would only cover the photos. */
+@media (hover: none) and (pointer: coarse) {
+  .prose .carousel-btn {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .prose .carousel,
+  .prose .carousel-wrap {
+    --carousel-h: 340px;
+  }
+}
+
+/* YouTube videos in a post: class="embed yt-wide" for a widescreen video,
+   class="embed yt-tall" for an upright one (a YouTube Short). */
+.prose .embed.yt-wide,
+.prose .embed.yt-tall {
+  margin-bottom: 1.6em;
+}
+
+.prose .embed.yt-wide iframe,
+.prose .embed.yt-tall iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.prose .embed.yt-wide iframe {
+  aspect-ratio: 16 / 9;
+  max-width: 760px;
+}
+
+.prose .embed.yt-tall iframe {
+  aspect-ratio: 9 / 16;
+  max-width: 320px;
+}
+
 .prose ul,
 .prose ol {
   padding-left: 1.6em;

@@ -43,6 +43,39 @@ const { title, cover, description } = post.data;
   </div>
 </Base>
 
+<script>
+  // Photo strips in a post (class="carousel") scroll sideways by themselves;
+  // this adds arrow buttons for people using a mouse.
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const strip of document.querySelectorAll<HTMLElement>('.prose .carousel')) {
+    const wrap = document.createElement('div');
+    wrap.className = 'carousel-wrap';
+    strip.before(wrap);
+    wrap.append(strip);
+    const button = (dir: number, label: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `carousel-btn ${dir < 0 ? 'prev' : 'next'}`;
+      b.setAttribute('aria-label', label);
+      b.textContent = dir < 0 ? '‹' : '›';
+      b.addEventListener('click', () =>
+        strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: smooth ? 'smooth' : 'auto' }),
+      );
+      wrap.append(b);
+      return b;
+    };
+    const prev = button(-1, 'Previous photos');
+    const next = button(1, 'More photos');
+    const sync = () => {
+      prev.hidden = strip.scrollLeft < 5;
+      next.hidden = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 5;
+    };
+    strip.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+</script>
+
 <style>
   .post-nav {
     display: flex;
