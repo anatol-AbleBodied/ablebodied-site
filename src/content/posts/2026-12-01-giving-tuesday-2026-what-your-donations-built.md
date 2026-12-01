@@ -140,13 +140,19 @@ We launched [wiki.ablebodied.org](https://wiki.ablebodied.org), which we want to
 2.  A [handcycle guide](https://wiki.ablebodied.org/books/handcycle-styles/page/handcycle-guide), the most extensive one we are aware of
 3.  A [grant guide](https://wiki.ablebodied.org/books/grant-guide/page/grants-in-united-states) and an [MTB camp guide](https://wiki.ablebodied.org/books/2026/page/multi-day-handcycling-and-amtb-camps-2026) for our Get1Help2 participants
 
+<div class="embed yt-wide"><iframe src="https://www.youtube.com/embed/J28bDDJGnkA" loading="lazy" allowfullscreen title="Overview of our wiki and map of handcycling places"></iframe></div>
+
 ## Get1Help2 class of 2026
 
 Our [Get1Help2](/#Get1Help2) program helps people pick the right handcycle and then find grants and run fundraisers to pay for it. All we ask in return is that they recruit two more people.
 
 1.  The class of 2026 has 18 participants from California, Hawaii, Tennessee and Idaho
-2.  Three graduates already have their handcycles fully funded ([Caleb’s Bowhead video](https://www.youtube.com/shorts/YSul--bUJc4) and [Caleb’s thank you video](https://www.youtube.com/shorts/MmzimAjebng))
+2.  Three graduates already have their handcycles fully funded, including Caleb (video below, and his [thank you video](https://www.youtube.com/shorts/MmzimAjebng))
 3.  We now have a monthly meetup and a WhatsApp group, and new participants are finding us on [TikTok](https://www.tiktok.com/@ablebodiedorg)
+
+Caleb, our first 2026 Get1Help2 graduate, on his new Bowhead:
+
+<div class="embed yt-tall"><iframe src="https://www.youtube.com/embed/YSul--bUJc4" loading="lazy" allowfullscreen title="Caleb, our first 2026 Get1Help2 graduate, on his Bowhead"></iframe></div>
 
 ## How you can help
 
