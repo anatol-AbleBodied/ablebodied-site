@@ -41,7 +41,7 @@ Riding is more fun together, so this year we partnered with [BORP](/borp/) on th
 
 ![Riders sitting on the grass around a picnic blanket, with handcycles parked behind them](/wp-content/uploads/2026/12/group-ride-lunch.jpeg)
 
-Lunch break on the grass
+38 mile group ride to Los Altos for pizza
 
 </div>
 <div>
@@ -55,7 +55,7 @@ Handcycles parked for lunch
 
 ![Three handcyclists on a paved trail next to a dry grassy hillside, one with both arms in the air](/wp-content/uploads/2026/12/group-ride-trail.jpeg)
 
-Out on a group ride
+Group ride to Guadalupe Reservoir
 
 </div>
 <div>
