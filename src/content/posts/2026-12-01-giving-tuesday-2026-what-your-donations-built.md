@@ -83,7 +83,7 @@ Hanging out in the shade at Able Bodied
 
 ## A new lay-down paddle boarding program
 
-We also took to the water this year. Paddle boarding on an inflatable board is arguably the most affordable adaptive sport for getting out on the water. We bought two boards at Costco for $300 each. After that, all you need is a strap and an inflatable pillow to prop your head up, and you can lie back and paddle ([video](https://photos.app.goo.gl/AKhD9htDV1vK4Lr37)).
+We also took to the water this year. Paddle boarding on an inflatable board is arguably the most affordable adaptive sport for getting out on the water. We bought two boards at Costco for $300 each. After that, all you need is a strap and an inflatable pillow to prop your head up, and you can lie back and paddle ([video](https://www.youtube.com/shorts/nhCG3i0_d5I)).
 
 It even works for quadriplegics: one took a board out on the lake with his wife and his dog.
 
