@@ -376,6 +376,11 @@ p {
   margin-bottom: 1.5em;
 }
 
+/* A cover photo narrower than the page sits in the middle, not at the left. */
+.entry-cover img {
+  margin-inline: auto;
+}
+
 .prose {
   color: var(--text);
   font-size: 15px;

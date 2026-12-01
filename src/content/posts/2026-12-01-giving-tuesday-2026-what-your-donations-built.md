@@ -1,5 +1,5 @@
 ---
-title: "Giving Tuesday 2026: what your donations built this year"
+title: "Giving Tuesday 2026: Double your donation through PayPal"
 date: 2026-12-01
 author: "Wojtek Poppe"
 slug: "giving-tuesday-2026-what-your-donations-built"
