@@ -12,7 +12,7 @@ This Giving Tuesday we have good news: **PayPal is doubling donations to Able Bo
 
 <div class="btn-wrap"><a class="btn" href="https://www.paypal.com/fundraiser/128347937940251433/charity/5281762">Donate and get it doubled</a></div>
 
-We are a small nonprofit, so every donation goes a long way. Here is what your support has helped us build since last Giving Tuesday.
+We are a small nonprofit, so every donation goes a long way. **Here is what your support has helped us build since last Giving Tuesday.**
 
 ## The SCI Club app
 
@@ -32,11 +32,9 @@ Together with our **Stricker Tetra Lipo**, a wheelchair attachable handcycle wit
 
 ## Group rides
 
-Riding is more fun together, so this year we started group rides.
+Riding is more fun together, so this year we partnered with [BORP](/borp/) on the longer “advanced” electric assist group rides of their summer cycling program in San Jose. The first one was a 38 mile ride to Los Altos ([pics](https://photos.app.goo.gl/muqLjgzTN9vva9tt9)).
 
 <div class="embed yt-tall"><iframe src="https://www.youtube.com/embed/IOt9CUkW0hs" loading="lazy" allowfullscreen title="Group electric assist handcycle ride with BORP"></iframe></div>
-
-We also partnered with [BORP](/borp/) on the longer “advanced” electric assist rides of their summer cycling program in San Jose. The first one was a 38 mile ride to Los Altos ([pics](https://photos.app.goo.gl/muqLjgzTN9vva9tt9)).
 
 <div class="carousel" tabindex="0" role="group" aria-label="Photos from our group rides">
 <div>
