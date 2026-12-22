@@ -1,5 +1,6 @@
 import type {
   AddLayerObject,
+  ExpressionSpecification,
   GeoJSONSource,
   Map as MapLibreMap,
   MapGeoJSONFeature,
@@ -46,41 +47,38 @@ const FONT = 'Noto Sans Regular';
 
 export const SOURCE = 'organizations';
 export const STATE_SOURCE = 'organizations-states';
-/** The zoom from which places are drawn one by one. */
-const APART_FROM = 10;
+/** The closest zoom, where only places at one point share a circle. */
+export const CLOSEST = 18;
 const PINS = 'organizations';
-const COUNTS = 'organizations-count';
 const NAMES = 'organizations-name';
 const atStateLevel = (id: string) => `${id}-states`;
-export const LAYER_IDS = [PINS, COUNTS, NAMES].flatMap((id) => [id, atStateLevel(id)]);
+export const LAYER_IDS = [PINS, NAMES].flatMap((id) => [id, atStateLevel(id)]);
 
 const TYPE_PREFIX = 'type-';
 const CLUSTER_ICON = 'several';
-const COUNT_CHIP = 'chip';
 const ICON_RATIO = 4;
 const GROW = 1.35;
 const PIN_WIDTH = 26;
 const PIN_HEIGHT = 34;
 const PIN_HEAD = 13;
-const PIN_COUNT_UP = PIN_HEIGHT - PIN_HEAD;
 const PIN_ICON = 15;
-const CHIP_SIZE = 19;
-const CHIP_RIGHT = 12;
-const CHIP_UP = 31;
+const CIRCLE = 27;
 export const STATE_WIDTH = PIN_WIDTH * GROW;
 export const STATE_HEIGHT = PIN_HEIGHT * GROW + 16;
+/** From a mark's place down to its middle, name included. */
+export const stateMiddle = (count: number) =>
+  (count > 1 ? 16 : 16 - PIN_HEIGHT * GROW) / 2;
 /** Farthest a state's pin is moved for room. */
-export const STATE_REACH = 18;
+export const STATE_REACH = 28;
 
-/** A pin, its tip on the place: its type's colour and icon, or charcoal for several. */
-function drawPin(id: string): ImageData | null {
+/** A pin for one organization, its tip on the place: its type's colour and icon. */
+function drawPin(type: (typeof TYPES)[number]): ImageData | null {
   const canvas = document.createElement('canvas');
   canvas.width = PIN_WIDTH * ICON_RATIO;
   canvas.height = PIN_HEIGHT * ICON_RATIO;
   const pen = canvas.getContext('2d');
   if (!pen) return null;
   pen.scale(ICON_RATIO, ICON_RATIO);
-  const type = TYPES.find((each) => `${TYPE_PREFIX}${each.id}` === id);
   const middle = PIN_WIDTH / 2;
   const r = 11.5;
   // Where the head's round gives way to the sides that narrow to the tip.
@@ -94,33 +92,31 @@ function drawPin(id: string): ImageData | null {
   pen.closePath();
   pen.lineWidth = 1.5;
   pen.lineJoin = 'round';
-  pen.fillStyle = type?.color ?? SEVERAL;
+  pen.fillStyle = type.color;
   pen.strokeStyle = WHITE;
   pen.fill();
   pen.stroke();
-  if (type) {
-    // The icon's 24 by 24 grid, in the middle of the head.
-    pen.translate(middle - PIN_ICON / 2, PIN_HEAD - PIN_ICON / 2);
-    pen.scale(PIN_ICON / 24, PIN_ICON / 24);
-    pen.lineWidth = 2.2;
-    pen.lineCap = 'round';
-    pen.stroke(new Path2D(type.icon));
-  }
+  // The icon's 24 by 24 grid, in the middle of the head.
+  pen.translate(middle - PIN_ICON / 2, PIN_HEAD - PIN_ICON / 2);
+  pen.scale(PIN_ICON / 24, PIN_ICON / 24);
+  pen.lineWidth = 2.2;
+  pen.lineCap = 'round';
+  pen.stroke(new Path2D(type.icon));
   return pen.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-/** How many share one point, on its pin. */
-function drawChip(): ImageData | null {
+/** A circle for several organizations, centred on them; their number is drawn over it. */
+function drawCircle(): ImageData | null {
   const canvas = document.createElement('canvas');
-  canvas.width = CHIP_SIZE * ICON_RATIO;
-  canvas.height = CHIP_SIZE * ICON_RATIO;
+  canvas.width = CIRCLE * ICON_RATIO;
+  canvas.height = CIRCLE * ICON_RATIO;
   const pen = canvas.getContext('2d');
   if (!pen) return null;
   pen.scale(ICON_RATIO, ICON_RATIO);
-  const middle = CHIP_SIZE / 2;
+  const middle = CIRCLE / 2;
   for (const [radius, color] of [
     [middle, WHITE],
-    [middle - 1.25, SEVERAL],
+    [middle - 1.5, SEVERAL],
   ] as const) {
     pen.beginPath();
     pen.arc(middle, middle, radius, 0, Math.PI * 2);
@@ -133,8 +129,11 @@ function drawChip(): ImageData | null {
 const EMPTY = { type: 'FeatureCollection' as const, features: [] };
 
 export function addLayers(map: MapLibreMap): void {
-  for (const id of [CLUSTER_ICON, COUNT_CHIP, ...TYPES.map((type) => TYPE_PREFIX + type.id)]) {
-    const image = id === COUNT_CHIP ? drawChip() : drawPin(id);
+  const images = [
+    [CLUSTER_ICON, drawCircle()] as const,
+    ...TYPES.map((type) => [TYPE_PREFIX + type.id, drawPin(type)] as const),
+  ];
+  for (const [id, image] of images) {
     if (image) map.addImage(id, image, { pixelRatio: ICON_RATIO });
   }
   map.addSource(SOURCE, {
@@ -142,57 +141,36 @@ export function addLayers(map: MapLibreMap): void {
     data: EMPTY,
     cluster: true,
     clusterRadius: 54,
-    clusterMaxZoom: APART_FROM - 1,
+    clusterMaxZoom: CLOSEST - 1,
     // A cluster's count is its places' counts added up.
     clusterProperties: { count: ['+', ['get', 'count']] },
   });
   map.addSource(STATE_SOURCE, { type: 'geojson', data: EMPTY });
-  const off = (n: number) => n * GROW;
+  // Together at this zoom, or at the very same place.
+  const several: ExpressionSpecification = ['>', ['get', 'count'], 1];
   const layers: AddLayerObject[] = [
     {
       id: PINS,
       type: 'symbol',
       source: SOURCE,
       layout: {
-        'icon-anchor': 'bottom',
+        'icon-anchor': ['case', several, 'center', 'bottom'],
         'icon-size': GROW,
         'icon-image': [
           'case',
-          ['has', 'point_count'],
+          several,
           CLUSTER_ICON,
           ['concat', TYPE_PREFIX, ['get', 'category']],
         ],
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,
-        'text-field': ['case', ['has', 'point_count'], ['to-string', ['get', 'count']], ''],
+        'text-field': ['case', several, ['to-string', ['get', 'count']], ''],
         'text-font': [FONT],
-        'text-size': off(12),
+        'text-size': 12 * GROW,
         'text-allow-overlap': true,
         'text-ignore-placement': true,
       },
-      paint: { 'text-color': WHITE, 'text-translate': [0, off(-PIN_COUNT_UP)] },
-    },
-    {
-      id: COUNTS,
-      type: 'symbol',
-      source: SOURCE,
-      filter: ['all', ['!', ['has', 'point_count']], ['>', ['get', 'count'], 1]],
-      layout: {
-        'icon-image': COUNT_CHIP,
-        'icon-size': GROW,
-        'icon-allow-overlap': true,
-        'icon-ignore-placement': true,
-        'text-field': ['to-string', ['get', 'count']],
-        'text-font': [FONT],
-        'text-size': off(11),
-        'text-allow-overlap': true,
-        'text-ignore-placement': true,
-      },
-      paint: {
-        'text-color': WHITE,
-        'icon-translate': [off(CHIP_RIGHT), off(-CHIP_UP)],
-        'text-translate': [off(CHIP_RIGHT), off(-CHIP_UP)],
-      },
+      paint: { 'text-color': WHITE },
     },
     // A name under each mark, dropped where it would run into another.
     {
@@ -206,6 +184,8 @@ export function addLayers(map: MapLibreMap): void {
         'text-size': 12.5,
         'text-anchor': 'top',
         'text-max-width': 9,
+        // Clear of the circle, which is centred on the place; a pin ends there. In ems.
+        'text-offset': ['case', several, ['literal', [0, 1.35]], ['literal', [0, 0]]],
       },
       paint: {
         'text-color': NAVY,
@@ -300,9 +280,9 @@ export async function pick(map: MapLibreMap, hits: MapGeoJSONFeature[]): Promise
   return { keys, spread: clustered ? spreadOf(points) : null, atLeast };
 }
 
-/** Zooms to fit a bubble's places, never closer than a few streets. */
+/** Zooms to fit a bubble's places, close enough for them to come apart. */
 export function fitSpread(map: MapLibreMap, spread: Bounds, atLeast = 0): void {
-  const options = { padding: 64, maxZoom: 14 };
+  const options = { padding: 64, maxZoom: CLOSEST };
   // A big state on a phone fits only from further out than its bubble opens.
   const fit = atLeast > 0 ? map.cameraForBounds(spread, options) : undefined;
   if (fit?.center && (fit.zoom ?? 0) < atLeast) map.easeTo({ center: fit.center, zoom: atLeast });

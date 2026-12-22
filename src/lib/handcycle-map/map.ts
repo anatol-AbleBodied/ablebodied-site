@@ -11,6 +11,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import data from '../../data/handcycle-map.json';
 import {
   addLayers,
+  CLOSEST,
   fitSpread,
   LAYER_IDS,
   pick,
@@ -19,6 +20,7 @@ import {
   STATE_REACH,
   STATE_SOURCE,
   STATE_WIDTH,
+  stateMiddle,
   TYPES,
 } from './layers';
 import {
@@ -275,7 +277,7 @@ function drawPins(): void {
     ?.setData(
       farZoom < STATES_FROM
         ? gather(states, farZoom, STATE_WIDTH, STATE_HEIGHT)
-        : apart(states, farZoom, STATE_WIDTH, STATE_HEIGHT, STATE_REACH),
+        : apart(states, farZoom, STATE_WIDTH, STATE_HEIGHT, STATE_REACH, stateMiddle),
     );
 }
 
@@ -349,7 +351,7 @@ function start(): void {
       bounds: LOWER_48,
       fitBoundsOptions: { padding: 12 },
       minZoom: 1,
-      maxZoom: 18,
+      maxZoom: CLOSEST,
       maxPitch: 0,
       dragRotate: false,
       pitchWithRotate: false,
