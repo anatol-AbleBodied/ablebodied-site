@@ -51,9 +51,7 @@ const TYPES = {
   maker: 'Handcycle maker',
   equipment: 'Maker of other adaptive equipment',
 };
-/** `cycling`, what a rider finds there, comes with the map's handcycle filter. */
-type Listed = Organization & { cycling?: string };
-const ORGANIZATIONS = (organizations as Listed[])
+const ORGANIZATIONS = (organizations as Organization[])
   .map((organization) => {
     const { name, city, region, country } = organization;
     const place = [city, region, country === 'USA' ? '' : country].filter(Boolean).join(', ');
@@ -110,7 +108,7 @@ function show() {
 
 const CHANGE_WHAT_IS_WRONG = 'Here is what we have. Change what’s wrong and add what’s missing.';
 
-function editOrganization(organization: Listed) {
+function editOrganization(organization: Organization) {
   const { listed, others } = handcyclesOf(organization);
   const { id, name, wiki, type } = organization;
   which.value = name;

@@ -44,6 +44,8 @@ const byName = new Map<string, string>();
 for (const maker of MAKERS) {
   // "HandBikeGarage Scrambler" as well as "HandBikeGarage.it Scrambler".
   const makes = [maker.name, maker.make, maker.name.replace(/\.\w+$/, '')];
+  for (const handcycle of maker.handcycles)
+    byName.set(plain(fullName(maker, handcycle)), fullName(maker, handcycle));
   for (const make of makes) {
     byName.set(plain(make), unknownModel(maker));
     for (const handcycle of maker.handcycles)
