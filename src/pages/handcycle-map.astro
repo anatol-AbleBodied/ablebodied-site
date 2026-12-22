@@ -1,0 +1,501 @@
+---
+import '@fontsource-variable/roboto/index.css';
+import data from '../data/handcycle-map.json';
+import { TYPES } from '../lib/handcycle-map/layers';
+import { SITE } from '../lib/site';
+
+/** Fills its window with the map, so it can also be framed on wiki.ablebodied.org. */
+const title = 'Handcycling map';
+const description =
+  'Handcycling programs, handcycle makers and other adaptive equipment makers, on a map.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const counted = TYPES.map((type) => ({
+  ...type,
+  count: data.filter((organization) => organization.type === type.id).length,
+}));
+const offers = [
+  { id: 'lessons', label: 'Lessons' },
+  { id: 'rentals', label: 'Rentals' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{`${title} – ${SITE.name}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(SITE.shareImage, Astro.site)} />
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+  </head>
+  <body>
+    <h1 class="unseen">{title}</h1>
+    <div class="filters">
+      <div class="group" role="group" aria-label="Show">
+        {
+          counted.map((type) => (
+            <button type="button" class="chip" data-type={type.id} aria-pressed="true">
+              <span class="dot" style={`--type:${type.color}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={type.icon} />
+                </svg>
+              </span>
+              {type.label} <span class="count">{type.count}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="group" role="group" aria-label="Only places with">
+        <span class="lead" aria-hidden="true">Only with</span>
+        {
+          offers.map((offer) => (
+            <button type="button" class="chip" data-offer={offer.id} aria-pressed="false">
+              {offer.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <main>
+      <div id="map"></div>
+      <p id="notice" role="status" hidden></p>
+      <div class="corner">
+        <button type="button" id="area" class="pill">Loading the map…</button>
+        <button type="button" id="unplaced" class="pill" hidden></button>
+      </div>
+      <div class="buttons">
+        <a id="larger" href="/handcycle-map/" target="_blank" aria-label="Open a larger map" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+        </a>
+        <button type="button" id="locate" aria-label="Show where I am" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM12 2v3M12 19v3M2 12h3M19 12h3M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"></path></svg>
+        </button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        </button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg>
+        </button>
+      </div>
+      <p class="credit">
+        <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>
+        <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+      </p>
+      <section id="panel" aria-labelledby="panel-title" hidden>
+        <header>
+          <button type="button" id="panel-back" aria-label="Back to the list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <h2 id="panel-title" tabindex="-1"></h2>
+          <button type="button" id="panel-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </header>
+        <div id="panel-body"></div>
+      </section>
+      <noscript><p class="no-script">The map needs JavaScript turned on.</p></noscript>
+    </main>
+    <script>
+      import '../lib/handcycle-map/map';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* Global: the panel's insides are made by src/lib/handcycle-map/map.ts. */
+  :root {
+    --ink: #2b3340;
+    --soft: #56606e;
+    --line: #d5dae1;
+    --link: #0170b9;
+    color-scheme: light;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--ink);
+    font: 1rem/1.5 'Roboto Variable', Roboto, system-ui, sans-serif;
+  }
+  .unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  a {
+    color: var(--link);
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+  #panel-title:focus {
+    outline: none;
+  }
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .filters,
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .filters {
+    gap: 8px 20px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: #eef2f7;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .chip[aria-pressed='false'] .dot {
+    opacity: 0.45;
+  }
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--type);
+    color: #fff;
+  }
+  .dot svg {
+    width: 15px;
+    height: 15px;
+  }
+  .count {
+    color: var(--soft);
+    font-weight: 400;
+  }
+  .lead {
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  main {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #map {
+    width: 100%;
+    height: 100%;
+    background: #f2f3f0;
+  }
+  .corner {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: calc(100% - 20px);
+  }
+  .pill {
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .pill:disabled {
+    color: var(--soft);
+    cursor: default;
+  }
+  #notice {
+    position: absolute;
+    bottom: 40px;
+    left: 10px;
+    z-index: 1;
+    max-width: calc(100% - 84px);
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9375rem;
+  }
+  .buttons {
+    position: absolute;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  }
+  .buttons > * {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--ink);
+  }
+  .buttons > *:hover,
+  .row:hover,
+  .pill:enabled:hover {
+    background: #eef2f7;
+  }
+  .credit {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    max-width: calc(100% - 70px);
+    margin: 0;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 0.8);
+    font-size: 0.75rem;
+  }
+  .credit a {
+    color: var(--soft);
+    text-decoration: none;
+  }
+  .credit a:hover {
+    text-decoration: underline;
+  }
+  .here {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #1a73e8;
+    box-shadow: 0 0 0 2px #1a73e8;
+  }
+
+  #panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: min(380px, 60%);
+    background: #fff;
+    box-shadow: 0 0 16px rgb(0 0 0 / 0.25);
+  }
+  #panel header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  #panel h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  #panel header button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+  }
+  #panel-back {
+    margin-left: -12px;
+  }
+  #panel-body {
+    flex: 1;
+    min-height: 0;
+    padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #panel-body p {
+    margin: 10px 0;
+  }
+  #panel-body > p:first-child {
+    margin-top: 0;
+  }
+  #panel-body h3 {
+    margin: 16px 0 4px;
+    font-size: 1rem;
+  }
+  .small {
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+  .tag {
+    display: inline-block;
+    padding: 1px 10px;
+    border-radius: 11px;
+    background: var(--type);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .offers,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .offer {
+    padding: 1px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 0.875rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 16px;
+    border: 1px solid var(--link);
+    border-radius: 22px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .links a:hover {
+    background: #eef6fb;
+  }
+  .facts {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .rows {
+    margin: 0 -16px;
+    padding: 0;
+    list-style: none;
+  }
+  .rows li + li {
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+  .row strong {
+    flex-basis: 100%;
+    font-weight: 500;
+  }
+  .no-script {
+    position: absolute;
+    top: 60px;
+    padding: 0 16px;
+  }
+
+  /* No WebGL2: the list alone. */
+  .no-map #map,
+  .no-map .corner,
+  .no-map .buttons,
+  .no-map .credit,
+  .no-map #panel-close {
+    display: none;
+  }
+  .no-map main {
+    display: flex;
+    flex-direction: column;
+  }
+  .no-map #notice,
+  .no-map #panel {
+    position: static;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .no-map #panel {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+
+  @media (max-width: 599px) {
+    #panel {
+      top: auto;
+      width: 100%;
+      max-height: 65%;
+      border-radius: 16px 16px 0 0;
+    }
+    .filters {
+      gap: 6px;
+    }
+    .group {
+      gap: 6px;
+    }
+    .chip {
+      padding: 4px 10px;
+      font-size: 0.875rem;
+    }
+  }
+</style>

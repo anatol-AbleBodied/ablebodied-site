@@ -34,6 +34,18 @@ Set `draft: true` in the front matter to keep a post off the site.
 Pages are in `src/pages/` (`index.astro` is the home page). Contact details,
 donation links and scheduling links are in `src/lib/site.ts`.
 
+## Change the handcycling map
+
+https://ablebodied.org/handcycle-map/ is also shown on the front page of
+wiki.ablebodied.org. Its organizations are in `src/data/handcycle-map.json`,
+one on each line. `type` is `program`, `maker` (of handcycles) or `equipment`
+(a maker of other adaptive equipment). Without `latitude` and `longitude` an
+organization is listed under "Not on the map". Set `exact` to `true` only when
+they are its address and not just its town.
+
+The street map comes from [OpenFreeMap](https://openfreemap.org), which is free
+and needs no key.
+
 ## Old addresses
 
 Redirects for old WordPress addresses live in `astro.config.mjs` under

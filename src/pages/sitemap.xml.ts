@@ -10,6 +10,7 @@ const PAGES = [
   '/borp/',
   '/reserve/',
   '/fundraiser/',
+  '/handcycle-map/',
   '/virtual/',
   '/order-now/',
   '/go49ers/',
