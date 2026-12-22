@@ -44,6 +44,13 @@ const organization: Field[] = [
   { name: 'hours', label: 'Hours', rows: 3 },
   { name: 'social', label: 'Social media links', wide: true, rows: 3, hint: 'One on each line' },
 ];
+const funder: Field[] = [
+  { name: 'name', label: 'Name', wide: true, required: true },
+  { name: 'website', label: 'Website', type: 'url' },
+  { name: 'publicEmail', label: 'Public e-mail', type: 'email' },
+  { name: 'phone', label: 'Phone', type: 'tel' },
+  { name: 'place', label: 'Where it is, or the area it helps' },
+];
 const handcycle: Field[] = [
   { name: 'maker', label: 'Manufacturer', list: MAKERS.map((maker) => maker.name), required: true },
   { name: 'model', label: 'Model', required: true },
@@ -84,6 +91,7 @@ const handcycle: Field[] = [
         <legend>What are you updating?</legend>
         <label><input type="radio" name="about" value="Organization" checked /> An organization</label>
         <label><input type="radio" name="about" value="Handcycle" /> A handcycle</label>
+        <label><input type="radio" name="about" value="Grant" /> A grant</label>
       </fieldset>
 
       <section data-about="Organization">
@@ -179,6 +187,30 @@ const handcycle: Field[] = [
               <textarea id="h-about" name="description" data-label="About" rows="5"></textarea>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section data-about="Grant" hidden>
+        <div class="field">
+          <label for="funder">Who gives the grant?</label>
+          <select id="funder"><option value="">Choose an organization</option></select>
+        </div>
+        <div class="rest" hidden>
+          <p class="found"></p>
+          <div class="fields">
+            {funder.map((field) => (
+              <div class:list={['field', { wide: field.wide }]}>
+                <label for={`g-${field.name}`}>{field.label}</label>
+                <input id={`g-${field.name}`} name={field.name} data-label={field.label} type={field.type ?? 'text'} required={field.required} />
+              </div>
+            ))}
+            <div class="field wide">
+              <label for="g-about">About it</label>
+              <textarea id="g-about" name="description" data-label="About" rows="3"></textarea>
+            </div>
+          </div>
+          <div id="grants"></div>
+          <button type="button" class="link" id="new-grant">Add another grant</button>
         </div>
       </section>
 
@@ -335,6 +367,20 @@ const handcycle: Field[] = [
       font: 0.9375rem/1.5 var(--roboto);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    .grant {
+      padding-top: 24px;
+      border-top: 1px solid #c9ced6;
+    }
+    .grant legend {
+      float: left;
+      width: 100%;
+      margin-bottom: 16px;
+      font-size: 1.25rem;
+    }
+    .grant .fields {
+      clear: both;
     }
 
     .kinds label,

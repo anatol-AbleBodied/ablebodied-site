@@ -1,21 +1,24 @@
 /**
  * Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one,
- * ?name=... on an organization that is on the wiki but not on the map.
+ * ?name=... on an organization that is on the wiki but not on the map, ?grant=kelly-brush on one
+ * that gives grants.
  */
 import organizations from '../../data/handcycle-map.json';
 import details from '../../data/organization-details.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
+import { FUNDERS, addGrant } from './grants';
 import { picker } from './picker';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-type About = 'Organization' | 'Handcycle';
+type About = 'Organization' | 'Handcycle' | 'Grant';
 type Values = Record<string, string | boolean>;
 
 /** What scripts/update-form.gs gets. */
 interface Update {
-  about: About;
+  /** One that gives grants is an organization there, with an id that begins with GRANT-. */
+  about: 'Organization' | 'Handcycle';
   /** Absent: a new one. */
   id?: string;
   name: string;
@@ -39,6 +42,7 @@ const after = get('after');
 const sections = {
   Organization: form.querySelector<HTMLElement>('[data-about="Organization"]') as HTMLElement,
   Handcycle: form.querySelector<HTMLElement>('[data-about="Handcycle"]') as HTMLElement,
+  Grant: form.querySelector<HTMLElement>('[data-about="Grant"]') as HTMLElement,
 };
 
 /** What is being updated on each side of the form, as it was when it was chosen. */
@@ -109,7 +113,7 @@ function start(kind: About, subject: Omit<Subject, 'before'>, values: Values, sa
 function show() {
   const kind = about();
   for (const [name, section] of Object.entries(sections)) section.hidden = name !== kind;
-  for (const name of ['Organization', 'Handcycle'] as const) {
+  for (const name of ['Organization', 'Handcycle', 'Grant'] as const) {
     const rest = sections[name].querySelector<HTMLElement>('.rest');
     if (rest) rest.hidden = !subjects[name];
   }
@@ -166,6 +170,43 @@ function editHandcycle(name: string) {
     );
   }
 }
+
+// ---- Organizations that give grants ----
+
+const funder = get<HTMLSelectElement>('funder');
+const grants = get('grants');
+const NEW_FUNDER = 'new';
+
+function editFunder(id: string) {
+  const one = FUNDERS.find((other) => other.id === id);
+  funder.value = one ? id : NEW_FUNDER;
+  grants.replaceChildren();
+  if (one) {
+    const { name, about: description, website, email = '', phone = '', place = '' } = one;
+    const values = Object.assign({}, ...one.grants.map((grant) => addGrant(grants, grant)));
+    start(
+      'Grant',
+      { id: `GRANT-${id}`, handcycles: [] },
+      { ...values, name, description, website, publicEmail: email, phone, place },
+      CHANGE_WHAT_IS_WRONG,
+    );
+  } else {
+    addGrant(grants);
+    start('Grant', { handcycles: [] }, {}, 'A new organization. Fill in what you know.');
+  }
+}
+
+funder.append(
+  ...FUNDERS.map(({ id, name }) => new Option(name, id)),
+  new Option('Add one that isn’t listed', NEW_FUNDER),
+);
+funder.addEventListener('change', () => {
+  if (funder.value) editFunder(funder.value);
+});
+get('new-grant').addEventListener('click', () => {
+  Object.assign(subjects.Grant?.before ?? {}, addGrant(grants));
+  grants.lastElementChild?.querySelector('input')?.focus();
+});
 
 // ---- Which organization ----
 
@@ -266,10 +307,16 @@ function collect(kind: About, subject: Subject): Update {
   });
   const value = (name: string) => get<HTMLInputElement>(name).value.trim();
   const now = handcycles.chosen();
-  const name = kind === 'Organization' ? value('o-name') : `${value('h-maker')} ${value('h-model')}`;
+  const name =
+    kind === 'Organization'
+      ? value('o-name')
+      : kind === 'Grant'
+        ? value('g-name')
+        : `${value('h-maker')} ${value('h-model')}`;
+  const sentId = id ?? (kind === 'Grant' ? 'GRANT-NEW' : undefined);
   return {
-    about: kind,
-    ...(id ? { id } : {}),
+    about: kind === 'Grant' ? 'Organization' : kind,
+    ...(sentId ? { id: sentId } : {}),
     name,
     ...(wiki ? { wiki } : {}),
     changes,
@@ -369,6 +416,7 @@ form.addEventListener('submit', async (event) => {
     delete subjects[kind];
     get<HTMLTextAreaElement>('note').value = '';
     which.value = '';
+    funder.value = '';
     handcycle.choose([]);
   } catch {
     finished('That didn’t go through', 'Your update isn’t lost. Please e-mail it to us instead.', update);
@@ -402,6 +450,11 @@ const organization = ORGANIZATIONS.find((one) => one.organization.id === asked.g
 if (organization) editOrganization(organization.organization);
 const named = asked.get('name');
 if (named) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
+const giver = asked.get('grant');
+if (giver !== null) {
+  (form.querySelector('[value="Grant"]') as HTMLInputElement).checked = true;
+  if (FUNDERS.some(({ id }) => id === giver)) editFunder(giver);
+}
 const wanted = asked.get('handcycle');
 if (wanted || asked.has('handcycles'))
   (form.querySelector('[value="Handcycle"]') as HTMLInputElement).checked = true;
