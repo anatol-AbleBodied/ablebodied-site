@@ -60,6 +60,7 @@ const find = <T extends HTMLElement>(id: string): T => {
 const mapBox = find('map');
 const areaButton = find<HTMLButtonElement>('area');
 const unplacedButton = find<HTMLButtonElement>('unplaced');
+const clearButton = find<HTMLButtonElement>('clear');
 const locateButton = find<HTMLButtonElement>('locate');
 const notice = find('notice');
 const panel = find('panel');
@@ -72,14 +73,31 @@ const panelBack = find<HTMLButtonElement>('panel-back');
 const types = new Set<string>(TYPES.map((type) => type.id));
 const offers = new Set<string>();
 const handcycle = find<HTMLSelectElement>('handcycle');
+const typeButtons = document.querySelectorAll<HTMLButtonElement>('[data-type]');
+const offerButtons = document.querySelectorAll<HTMLButtonElement>('[data-offer]');
+const isOn = (button: HTMLButtonElement) => button.getAttribute('aria-pressed') === 'true';
 
-function shown(): Organization[] {
-  return ORGANIZATIONS.filter(
-    (o) =>
-      types.has(o.type) &&
-      [...offers].every((offer) => o.offers?.some((each) => each === offer)) &&
-      (!handcycle.value || hasHandcycle(o, handcycle.value)),
-  );
+const isType = (o: Organization) => types.has(o.type);
+const isOffering = (o: Organization) =>
+  [...offers].every((offer) => o.offers?.some((each) => each === offer));
+const isRiding = (o: Organization) => !handcycle.value || hasHandcycle(o, handcycle.value);
+
+const shown = (): Organization[] =>
+  ORGANIZATIONS.filter((o) => isType(o) && isOffering(o) && isRiding(o));
+
+const isFiltered = () => types.size < TYPES.length || offers.size > 0 || handcycle.value !== '';
+
+/** Why the filters leave nobody. */
+function nobody(): string {
+  if (types.size === 0) return 'Programs and makers are all switched off';
+  const chosen = [
+    ...(types.size < TYPES.length
+      ? TYPES.filter((type) => types.has(type.id)).map((type) => type.label)
+      : []),
+    ...[...offerButtons].filter(isOn).map((button) => button.textContent.trim()),
+    ...(handcycle.value ? [handcycle.value] : []),
+  ];
+  return `No organizations match ${new Intl.ListFormat('en').format(chosen)}`;
 }
 
 let placed = shown().filter(isPlaced);
@@ -225,7 +243,9 @@ function open(view: View, from: HTMLElement | null): void {
 
 function close(focus = true): void {
   // With no map, the list stays.
-  views = noMap ? [{ title: 'Handcycling organizations', organizations: shown() }] : [];
+  const kept = noMap ? shown() : [];
+  const note = kept.length === 0 ? { note: nobody() } : {};
+  views = noMap ? [{ title: 'Handcycling organizations', organizations: kept, ...note }] : [];
   draw(focus);
 }
 
@@ -260,10 +280,15 @@ const inView = (): Organization[] => {
 
 function count(): void {
   const here = inView().length;
-  areaButton.textContent =
-    here === 0
-      ? 'No organizations in this area'
-      : `${here} ${here === 1 ? 'organization' : 'organizations'} in this area`;
+  if (here > 0) {
+    areaButton.textContent = `${here} ${here === 1 ? 'organization' : 'organizations'} in this area`;
+  } else if (!isFiltered()) {
+    areaButton.textContent = 'No organizations in this area';
+  } else if (placed.length > 0) {
+    areaButton.textContent = 'No matches in this area';
+  } else {
+    areaButton.textContent = unplacedButton.hidden ? nobody() : 'No matches on the map';
+  }
   areaButton.disabled = here === 0;
 }
 
@@ -281,12 +306,31 @@ function drawPins(): void {
     );
 }
 
+/** Each choice's count is what choosing it would leave, with the other filters as they are. */
+function countChoices(): void {
+  const forType = ORGANIZATIONS.filter((o) => isOffering(o) && isRiding(o));
+  for (const button of typeButtons) {
+    const number = button.querySelector('.count');
+    if (number)
+      number.textContent = String(forType.filter((o) => o.type === button.dataset.type).length);
+  }
+  const forHandcycle = ORGANIZATIONS.filter((o) => isType(o) && isOffering(o));
+  for (const option of handcycle.options) {
+    if (!option.value) continue;
+    const having = forHandcycle.filter((o) => hasHandcycle(o, option.value)).length;
+    option.textContent = `${option.value} (${having})`;
+  }
+}
+
 function filter(): void {
   const kept = shown();
   placed = kept.filter(isPlaced);
   const rest = kept.length - placed.length;
   unplacedButton.hidden = rest === 0;
   unplacedButton.textContent = `Not on the map (${rest})`;
+  clearButton.hidden = !isFiltered();
+  handcycle.classList.toggle('on', handcycle.value !== '');
+  countChoices();
   // The keyboard stays on the filter just pressed.
   openedFrom = null;
   close(false);
@@ -294,7 +338,7 @@ function filter(): void {
   count();
 }
 
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-type], [data-offer]')) {
+for (const button of [...typeButtons, ...offerButtons]) {
   const { type, offer } = button.dataset;
   const [chosen, value] = type ? [types, type] : [offers, offer ?? ''];
   button.addEventListener('click', () => {
@@ -312,6 +356,17 @@ handcycle.addEventListener('change', () => {
   const around = new LngLatBounds();
   for (const o of placed) around.extend([o.longitude, o.latitude]);
   map.fitBounds(around, { padding: 64, maxZoom: 8, linear: true });
+});
+
+clearButton.addEventListener('click', () => {
+  for (const type of TYPES) types.add(type.id);
+  offers.clear();
+  handcycle.value = '';
+  for (const button of typeButtons) button.setAttribute('aria-pressed', 'true');
+  for (const button of offerButtons) button.setAttribute('aria-pressed', 'false');
+  filter();
+  // The button is gone: the keyboard goes back to the filters.
+  handcycle.focus({ preventScroll: true });
 });
 
 areaButton.addEventListener('click', () => {
