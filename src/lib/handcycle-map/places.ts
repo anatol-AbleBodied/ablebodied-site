@@ -113,6 +113,11 @@ export function shortLabel(name: string, max = LABEL_MAX): string {
   return `${(atWord >= max / 2 ? cut.slice(0, atWord) : cut).trimEnd()}…`;
 }
 
+/** One organization's name; for several at one place, their town. */
+function labelOf(organizations: Placed[], first: Placed): string {
+  return organizations.length === 1 ? shortLabel(first.name) : shortLabel(first.city ?? '');
+}
+
 export function featuresOf(spots: Spot[]): Features {
   return {
     type: 'FeatureCollection',
@@ -127,7 +132,7 @@ export function featuresOf(spots: Spot[]): Features {
           count: organizations.length,
           longitude,
           latitude,
-          ...(first ? { category: first.type, label: shortLabel(first.name) } : {}),
+          ...(first ? { category: first.type, label: labelOf(organizations, first) } : {}),
           ...(state ? { state } : {}),
         },
       };
@@ -233,7 +238,8 @@ function joined({ properties: a }: Feature, { properties: b }: Feature): Feature
 /**
  * The same marks moved just far enough apart to read and tap at this zoom,
  * never more than `reach` pixels from their place. Only where they are drawn:
- * their properties keep the true point.
+ * their properties keep the true point. `middle` is how far below its place a
+ * mark's own middle is, name included: a pin stands on it, a circle sits over it.
  */
 export function apart(
   data: Features,
@@ -241,6 +247,7 @@ export function apart(
   width: number,
   height: number,
   reach: number,
+  middle: (count: number) => number = () => 0,
 ): Features {
   const world = WORLD_AT_ZOOM_0 * 2 ** zoom;
   const toPixels = ([lng, lat]: [number, number]): [number, number] => [
@@ -253,6 +260,7 @@ export function apart(
   ];
   const from = data.features.map((point) => toPixels(point.geometry.coordinates));
   const at = from.map(([x, y]): [number, number] => [x, y]);
+  const middles = data.features.map((point) => middle(point.properties.count));
   const within = (mark: [number, number], start: [number, number] | undefined) => {
     if (!start) return;
     const off = Math.hypot(mark[0] - start[0], mark[1] - start[1]);
@@ -266,7 +274,7 @@ export function apart(
       for (const [j, b] of at.entries()) {
         if (j <= i) continue;
         const dx = b[0] - a[0];
-        const dy = b[1] - a[1];
+        const dy = b[1] + (middles[j] ?? 0) - a[1] - (middles[i] ?? 0);
         const across = width - Math.abs(dx);
         const down = height - Math.abs(dy);
         if (across <= 0 || down <= 0) continue;
