@@ -41,9 +41,9 @@ wiki.ablebodied.org. Its organizations are in `src/data/handcycle-map.json`,
 one on each line. `type` is `program`, `maker` (of handcycles) or `equipment`
 (a maker of other adaptive equipment). Without `latitude` and `longitude` an
 organization is listed under "Not on the map". Set `exact` to `true` only when
-they are its address and not just its town. A program's `handcycles` start with
-the make ("Top End Force 3"), spelled like the maker's `brand`, so the handcycle
-filter finds them.
+they are its address and not just its town or street. A program's `handcycles`
+start with the make ("Top End Force 3"), spelled like the maker's `brand`, so
+the handcycle filter finds them.
 
 The street map comes from [OpenFreeMap](https://openfreemap.org), which is free
 and needs no key.

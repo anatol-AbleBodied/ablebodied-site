@@ -140,7 +140,15 @@ function details(o: Organization): HTMLElement {
   const where = [o.street, cityOf(o)].filter(Boolean).join(', ');
   if (where) made.append(element('p', '', where));
   if (isPlaced(o) && !o.exact)
-    made.append(element('p', 'small', 'The pin shows the town, not the address.'));
+    made.append(
+      element(
+        'p',
+        'small',
+        o.street
+          ? 'The pin is near this address, not exactly on it.'
+          : 'The pin shows the town, not the address.',
+      ),
+    );
   const words = { lessons: 'Lessons', rentals: 'Rentals', events: 'Rides and events' };
   if (o.offers?.length) {
     const row = element('p', 'offers');
@@ -158,7 +166,7 @@ function details(o: Organization): HTMLElement {
   if (o.website) links.append(link(o.website, 'Website'));
   if (o.phone) links.append(link(`tel:${o.phone.replace(/[^\d+]/g, '')}`, `Call ${o.phone}`));
   if (isPlaced(o)) {
-    const query = o.exact ? `${o.name}, ${where}` : `${o.name}, ${cityOf(o)}`;
+    const query = `${o.name}, ${where}`;
     links.append(
       link(
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`,
