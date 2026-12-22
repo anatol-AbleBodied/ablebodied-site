@@ -100,20 +100,14 @@ const handcycle: Field[] = [
           <div class="field" id="have">
             <span class="name">Handcycles they have</span>
             <HandcyclePicker id="handcycles" many label="Choose handcycles" />
+            {/* Written by src/lib/update-form/asks.ts from the ticks beside each chosen handcycle. */}
+            <input type="hidden" id="o-eAssist" name="eAssist" data-label="With e-assist" />
+            <input type="hidden" id="o-quads" name="quads" data-label="Adapted for quads" />
           </div>
           <div class="field">
             <label for="o-others">Any handcycles that aren’t in the list?</label>
-            <input id="o-others" name="others" data-label="Other handcycles" type="text" />
-          </div>
-          <div class="fields">
-            <div class="field">
-              <label for="o-eAssist">Which ones have e-assist?</label>
-              <input id="o-eAssist" name="eAssist" data-label="With e-assist" type="text" />
-            </div>
-            <div class="field">
-              <label for="o-quads">Which ones are adapted for quads?</label>
-              <input id="o-quads" name="quads" data-label="Adapted for quads" type="text" />
-            </div>
+            <input id="o-others" name="others" data-label="Other handcycles" type="text" aria-describedby="o-others-hint" />
+            <small id="o-others-hint">If any has e-assist or is adapted for quadriplegics, tell us at the end, under “Anything else”.</small>
           </div>
           <fieldset class="offers">
             <legend>What they offer</legend>
@@ -579,8 +573,7 @@ const handcycle: Field[] = [
       cursor: pointer;
     }
     .chosen {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
       gap: 8px;
       margin: 10px 0 0;
       padding: 0;
@@ -590,9 +583,10 @@ const handcycle: Field[] = [
       display: none;
     }
     .chosen li {
-      display: flex;
+      display: grid;
+      grid-template: 'picture name asks remove' auto / auto 1fr auto auto;
       align-items: center;
-      gap: 8px;
+      column-gap: 8px;
       min-height: 44px;
       padding-left: 12px;
       border: 1px solid #d5dae1;
@@ -604,11 +598,29 @@ const handcycle: Field[] = [
     .chosen li:has(img) {
       padding-left: 6px;
     }
+    .chosen li > span:first-of-type {
+      grid-area: name;
+    }
+    .asks {
+      grid-area: asks;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 20px;
+    }
+    .asks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+    }
     .chosen img {
+      grid-area: picture;
       width: 48px;
       height: 36px;
     }
     .chosen button {
+      grid-area: remove;
       width: 44px;
       height: 44px;
       border: 0;
@@ -632,6 +644,12 @@ const handcycle: Field[] = [
     .page .kinds label {
       display: flex;
       margin-right: 0;
+    }
+    .page .chosen li {
+      grid-template: 'picture name remove' auto 'asks asks asks' auto / auto 1fr auto;
+    }
+    .page .asks {
+      padding: 0 6px;
     }
   }
 </style>
