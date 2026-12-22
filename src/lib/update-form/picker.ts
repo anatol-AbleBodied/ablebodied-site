@@ -5,7 +5,12 @@ export interface Picker {
   close(): void;
 }
 
-export function picker(root: HTMLElement, onChange: () => void = () => {}): Picker {
+/** `ask` makes what is asked about each chosen handcycle, shown beside its name. */
+export function picker(
+  root: HTMLElement,
+  onChange: () => void = () => {},
+  ask?: (name: string) => HTMLElement,
+): Picker {
   const find = <T extends Element>(selector: string) => root.querySelector<T>(selector) as T;
   const all = <T extends Element>(selector: string, from: ParentNode = root) => [
     ...from.querySelectorAll<T>(selector),
@@ -60,7 +65,9 @@ export function picker(root: HTMLElement, onChange: () => void = () => {}): Pick
           changed();
           open.focus();
         });
-        chip.append(box.value, remove);
+        const name = document.createElement('span');
+        name.textContent = box.value;
+        chip.append(name, ...(ask ? [ask(box.value)] : []), remove);
         return chip;
       }),
     );
