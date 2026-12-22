@@ -182,12 +182,12 @@ function editFunder(id: string) {
   funder.value = one ? id : NEW_FUNDER;
   grants.replaceChildren();
   if (one) {
-    const { name, about: description, website, email = '', phone = '', place = '' } = one;
+    const { name, about: description, website, email = '', phone = '', place = '', tips = [] } = one;
     const values = Object.assign({}, ...one.grants.map((grant) => addGrant(grants, grant)));
     start(
       'Grant',
       { id: `GRANT-${id}`, handcycles: [] },
-      { ...values, name, description, website, publicEmail: email, phone, place },
+      { ...values, name, description, website, publicEmail: email, phone, place, tips: tips.join('\n') },
       CHANGE_WHAT_IS_WRONG,
     );
   } else {
