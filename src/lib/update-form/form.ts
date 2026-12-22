@@ -1,5 +1,9 @@
-/** Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one. */
+/**
+ * Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one,
+ * ?name=... on an organization that is on the wiki but not on the map.
+ */
 import organizations from '../../data/handcycle-map.json';
+import details from '../../data/organization-details.json';
 import type { Organization } from '../handcycle-map/places';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
 import { picker } from './picker';
@@ -116,6 +120,7 @@ function editOrganization(organization: Organization) {
     'Organization',
     { id, wiki, handcycles: listed },
     {
+      ...(details as Record<string, Values>)[id],
       name,
       type: TYPES[type],
       website: organization.website ?? '',
@@ -134,9 +139,9 @@ function editOrganization(organization: Organization) {
   );
 }
 
-function newOrganization(name: string) {
+function newOrganization(name: string, say = 'A new organization. Fill in what you know.') {
   which.value = name;
-  start('Organization', { handcycles: [] }, {}, 'A new organization. Fill in what you know.');
+  start('Organization', { handcycles: [] }, {}, say);
   // After `start`, so that its name counts as a change.
   get<HTMLInputElement>('o-name').value = name;
 }
@@ -388,6 +393,8 @@ form.hidden = false;
 const asked = new URLSearchParams(location.search);
 const organization = ORGANIZATIONS.find((one) => one.organization.id === asked.get('org'));
 if (organization) editOrganization(organization.organization);
+const named = asked.get('name');
+if (named) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
 const wanted = asked.get('handcycle');
 if (wanted || asked.has('handcycles'))
   (form.querySelector('[value="Handcycle"]') as HTMLInputElement).checked = true;

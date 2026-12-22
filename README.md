@@ -53,15 +53,18 @@ and needs no key.
 https://ablebodied.org/update/ is where people send changes to an organization
 or a handcycle. Answers become rows in the "Form updates" tab of the handcycling
 spreadsheet, for somebody to check; nothing on the wiki or map changes by
-itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one.
+itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one, and
+`?name=...` on an organization that has a wiki page but isn't on the map.
 
 - **Saving answers**: `scripts/update-form.gs` runs in the spreadsheet (the
   steps are at its top). Its address goes in `updateForm` in `src/lib/site.ts`.
-  While that is empty, the form asks people to e-mail their update instead.
+  If that is empty, the form asks people to e-mail their update instead.
 - **Handcycles and pictures** come from the wiki. After adding some there, run
   `pnpm handcycles` and commit what it changes. The manufacturers listed first
   are at the top of `scripts/handcycles.mjs`.
-- **Organizations** are the map's.
+- **Organizations** are the map's. What only their wiki pages say (prices, hours,
+  social media and so on) comes from there: run `pnpm organizations` and commit
+  what it changes.
 
 ## Old addresses
 
