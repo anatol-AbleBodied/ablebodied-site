@@ -24,8 +24,12 @@ export interface Organization {
   /** Its page on wiki.ablebodied.org. */
   wiki?: string;
   offers?: ('lessons' | 'rentals' | 'events')[];
+  /** What a rider finds there. */
+  cycling?: string;
   about?: string;
-  /** Handcycles it has (a program) or makes (a maker). */
+  /** How this maker's handcycles begin in a program's `handcycles`. */
+  brand?: string;
+  /** Those it has (a program: make, then model if known) or makes (a maker: model). */
   handcycles?: string[];
   /** Other kinds of equipment it makes. */
   makes?: string[];
@@ -37,6 +41,16 @@ export const STATES_APART_FROM = 5;
 export const STATES_FROM = 3;
 
 export type Placed = Organization & { latitude: number; longitude: number };
+
+/** `name` is this handcycle, a version of it, or this make's. */
+export const isOf = (name: string, handcycle: string) =>
+  name === handcycle || name.startsWith(`${handcycle} `);
+
+/** A program that has this handcycle or make, or whoever makes it. */
+export const hasHandcycle = (o: Organization, handcycle: string) =>
+  o.type === 'program'
+    ? (o.handcycles ?? []).some((name) => isOf(name, handcycle))
+    : o.brand !== undefined && isOf(handcycle, o.brand);
 
 export const isPlaced = (o: Organization): o is Placed =>
   typeof o.latitude === 'number' && typeof o.longitude === 'number';
