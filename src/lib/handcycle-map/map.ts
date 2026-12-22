@@ -1,11 +1,14 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   type GeoJSONSource,
+  LngLat,
   LngLatBounds,
   Map as MapLibreMap,
   type MapMouseEvent,
   Marker,
+  MercatorCoordinate,
   setWorkerUrl,
+  type TransformConstrainFunction,
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import data from '../../data/handcycle-map.json';
@@ -31,9 +34,11 @@ import {
   hasHandcycle,
   isPlaced,
   type Organization,
+  type Placed,
   STATES_APART_FROM,
   STATES_FROM,
   spotsOf,
+  WORLD_AT_ZOOM_0,
 } from './places';
 
 /**
@@ -45,7 +50,6 @@ setWorkerUrl(workerUrl);
 
 const ORGANIZATIONS = [...(data as Organization[])].sort((a, b) => a.name.localeCompare(b.name));
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
-const LOWER_48: [number, number, number, number] = [-125, 24.5, -66.9, 49.5];
 /** Half a 44px target around a tap. */
 const REACH = 22;
 
@@ -348,23 +352,31 @@ for (const button of [...typeButtons, ...offerButtons]) {
   });
 }
 
+function around(places: Placed[]): LngLatBounds {
+  const bounds = new LngLatBounds();
+  for (const o of places) bounds.extend([o.longitude, o.latitude]);
+  return bounds;
+}
+
 handcycle.addEventListener('change', () => {
   filter();
   // Nobody with it in view: show where they are.
   const [first] = placed;
   if (!map || !first || inView().length > 0) return;
-  const around = new LngLatBounds();
-  for (const o of placed) around.extend([o.longitude, o.latitude]);
-  map.fitBounds(around, { padding: 64, maxZoom: 8, linear: true });
+  map.fitBounds(around(placed), { padding: 64, maxZoom: 8, linear: true });
 });
 
-clearButton.addEventListener('click', () => {
+function clear(): void {
   for (const type of TYPES) types.add(type.id);
   offers.clear();
   handcycle.value = '';
   for (const button of typeButtons) button.setAttribute('aria-pressed', 'true');
   for (const button of offerButtons) button.setAttribute('aria-pressed', 'false');
   filter();
+}
+
+clearButton.addEventListener('click', () => {
+  clear();
   // The button is gone: the keyboard goes back to the filters.
   handcycle.focus({ preventScroll: true });
 });
@@ -398,14 +410,39 @@ function listInstead(): void {
   close(false);
 }
 
+const EVERYONE = around(ORGANIZATIONS.filter(isPlaced));
+/** Room for the marks, and for the buttons over the top of the map. */
+const EVERYONE_PADDING = { top: 76, bottom: 40, left: 36, right: 36 };
+/** Sea shown past the edge of the world, so a mark near it is whole. */
+const PAST_EDGE = 40;
+
+/**
+ * Keeps the world in view. MapLibre's own rule also has it fill the map's
+ * height, and then a phone can't show everyone at once.
+ */
+const keepWorld: TransformConstrainFunction = (center, zoom) => {
+  const { clientWidth: width, clientHeight: height } = mapBox;
+  const farthest = Math.log2(Math.min(width * 0.9, height * 1.6) / WORLD_AT_ZOOM_0);
+  const kept = Math.max(zoom, farthest);
+  const world = WORLD_AT_ZOOM_0 * 2 ** kept;
+  const within = (at: number, size: number) => {
+    const half = (size / 2 - PAST_EDGE) / world;
+    return half >= 0.5 ? 0.5 : Math.min(Math.max(at, half), 1 - half);
+  };
+  const { x, y } = MercatorCoordinate.fromLngLat(center);
+  const { lng, lat } = new MercatorCoordinate(within(x, width), within(y, height)).toLngLat();
+  return { center: new LngLat(lng, lat), zoom: kept };
+};
+
 function start(): void {
   try {
     map = new MapLibreMap({
       container: mapBox,
       style: STYLE,
-      bounds: LOWER_48,
-      fitBoundsOptions: { padding: 12 },
-      minZoom: 1,
+      bounds: EVERYONE,
+      fitBoundsOptions: { padding: EVERYONE_PADDING },
+      minZoom: -2,
+      transformConstrain: keepWorld,
       maxZoom: CLOSEST,
       maxPitch: 0,
       dragRotate: false,
@@ -517,5 +554,11 @@ function start(): void {
 }
 
 find('larger').hidden = !framed;
-filter();
+// Always everyone at first, also when the browser brings the page back as it was left.
+clear();
 start();
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  clear();
+  map?.fitBounds(EVERYONE, { padding: EVERYONE_PADDING, animate: false });
+});
