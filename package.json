@@ -9,6 +9,7 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "images": "node scripts/images.mjs",
+    "handcycles": "node scripts/handcycles.mjs",
     "dev": "node scripts/images.mjs && astro dev",
     "build": "node scripts/images.mjs && astro build",
     "preview": "astro preview",

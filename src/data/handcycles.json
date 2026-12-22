@@ -1,0 +1,1634 @@
+[
+ {
+  "name": "Top End",
+  "make": "Top End",
+  "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "top-end-e-force-3",
+    "name": "E-Force 3",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-e-force-3",
+    "website": "https://topendsportsllc.com/e-force-3-handcycle/",
+    "price": "$12,199+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The E-Force 3 handcycle was developed to provide an OEM power add-on that is a no nonsense, get in and go, experience.",
+    "picture": "/handcycles/top-end-e-force-3.webp"
+   },
+   {
+    "id": "top-end-excelerator",
+    "name": "Excelerator",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-excelerator",
+    "website": "https://topendsportsllc.com/top-end-excelerator-handcycle/",
+    "price": "$4,999+",
+    "quad": "Yes",
+    "style": "Delta Recreational",
+    "about": "Experience freedom on wheels with the Top End Excelerator Handcycle. Unleash your inner athlete and enjoy the thrill of adaptive cycling. Get ready to conquer the road with the Excelerator Handcycle.",
+    "picture": "/handcycles/top-end-excelerator.webp"
+   },
+   {
+    "id": "top-end-excelerator-xlt",
+    "name": "Excelerator XLT",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-excelerator-xlt",
+    "price": "Discontinued (buy used)",
+    "style": "Delta Recreational",
+    "maxRider": "250 lb",
+    "about": "An older upright handcycle, discontinued but common on the used market. The rear wheels come off for transport."
+   },
+   {
+    "id": "top-end-force-3",
+    "name": "Force 3",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-force-3",
+    "website": "https://topendsportsllc.com/force-3-handcycle/",
+    "price": "$5,999+",
+    "quad": "Yes",
+    "style": "Delta Gravel",
+    "about": "Elevate your active lifestyle with our high-performance handcycle. Explore the world with ease and efficiency while staying fit and mobile. Discover the perfect blend of function and freedom – get rolling today!",
+    "picture": "/handcycles/top-end-force-3.webp"
+   },
+   {
+    "id": "top-end-force-3-dual-motor",
+    "name": "Force 3 Dual Motor",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-force-3-dual-motor",
+    "price": "$7,000",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The dual motor Force 3 is a custom modified Top End Force 3 (older model) that has two direct drive motors in the rear. This provides excellent traction when going up hills as well as regen braking that can electronically limit downhill speed.",
+    "picture": "/handcycles/top-end-force-3-dual-motor.webp"
+   },
+   {
+    "id": "top-end-force-3-original",
+    "name": "Force 3 Original",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-force-3-original",
+    "website": "https://www.1800wheelchair.com/product/top-end-force-3-handcycle?utm_source=google&utm_medium=cpc&utm_campaign=%5BPL%5D_PMX_%7C_POWER_CHAIRS_%7C_MCONV&gad_source=1&gad_campaignid=21957201315&gbraid=0AAAAAD_tvHrgguE9dqJhHzNUmX7SxKLar&gclid=CjwKCAjwyMnNBhBNEiwA-Kcgu2TMKbk07T8ZUP73eamjrPGV5Yi6010SBLZ4UQiqNjaKTOe4Xw5xTRoCiAYQAvD_BwE",
+    "price": "$6,299.0+",
+    "quad": "Yes",
+    "style": "Delta Gravel",
+    "about": "Arguably the most popular handcycle for many years. The Top End Force 3 was redesigned in 2023 , but there are many of these original designs in various programs or used online.",
+    "picture": "/handcycles/top-end-force-3-original.webp"
+   },
+   {
+    "id": "top-end-force-g",
+    "name": "Force G",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-force-g",
+    "website": "https://topendsportsllc.com/force-g-handcycle/",
+    "price": "$7,999+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "The Top End Force G Handcycle offers adaptive athletes an exhilarating experience to unleash their potential with speed and freedom.",
+    "picture": "/handcycles/top-end-force-g.webp"
+   },
+   {
+    "id": "top-end-force-r",
+    "name": "Force R",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-force-r",
+    "website": "https://www.ebay.com/itm/336117110929",
+    "price": "$9,999+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "The Force R is the road bike for handcycles that predates teh RX. It is no longer sold, but available at some handcycling locations.",
+    "picture": "/handcycles/top-end-force-r.webp"
+   },
+   {
+    "id": "top-end-force-rx",
+    "name": "Force RX",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-force-rx",
+    "website": "https://topendsportsllc.com/force-rx-handcycle/",
+    "price": "$9,999+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "The Force RX is the road bike for handcycles.",
+    "picture": "/handcycles/top-end-force-rx.webp"
+   },
+   {
+    "id": "top-end-lil-excelerators",
+    "name": "Lil' Excelerators",
+    "wiki": "https://wiki.ablebodied.org/books/top-end-3HZ/page/top-end-lil-excelerators",
+    "website": "https://topendsportsllc.com/lil-excelerator-handcycles/",
+    "price": "$4,999+",
+    "quad": "Yes",
+    "style": "Delta Recreational",
+    "about": "Unlock boundless adventures with the Top End Lil Excelerator Handcycle for Youth.",
+    "picture": "/handcycles/top-end-lil-excelerators.webp"
+   }
+  ]
+ },
+ {
+  "name": "Bowhead",
+  "make": "Bowhead",
+  "wiki": "https://wiki.ablebodied.org/books/bowhead",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "bowhead-ranger",
+    "name": "Ranger",
+    "wiki": "https://wiki.ablebodied.org/books/bowhead/page/bowhead-ranger",
+    "website": "https://www.bowheadcorp.com/bowhead-ranger",
+    "price": "$18,999+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "The Bowhead Ranger is the ultimate all-terrain adaptive bike offering stability and style for every adventurer.",
+    "picture": "/handcycles/bowhead-ranger.webp"
+   },
+   {
+    "id": "bowhead-reach",
+    "name": "Reach",
+    "wiki": "https://wiki.ablebodied.org/books/bowhead/page/bowhead-reach",
+    "website": "https://www.bowheadcorp.com/bowhead-reach",
+    "price": "$16,999+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "Designed to explore, built to perform, the Reach is the Swiss Army Knife of adaptive bikes, built for pushing limits on trails and enjoying everyday adventures.",
+    "picture": "/handcycles/bowhead-reach.webp"
+   },
+   {
+    "id": "bowhead-rogue",
+    "name": "Rogue",
+    "wiki": "https://wiki.ablebodied.org/books/bowhead/page/bowhead-rogue",
+    "website": "https://www.bowheadcorp.com/bowhead-rogue",
+    "price": "$13,999+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "about": "Redefining the standard of excellence in adaptive bikes. The Rogue is built to deliver adventure with unmatched stability and performance. Whether you're tacking trails or cruising scenic paths, the Rogue is engineered for riders who want to experience the thrill of cycling with confidence and ease.",
+    "picture": "/handcycles/bowhead-rogue.webp"
+   },
+   {
+    "id": "bowhead-rogue-g2",
+    "name": "Rogue G2",
+    "wiki": "https://wiki.ablebodied.org/books/bowhead/page/bowhead-rogue-g2",
+    "website": "https://www.bowheadcorp.com/rogue-g2",
+    "price": "Quote from Bowhead",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "weight": "58.5 kg (FS) / 52.17 (hardtail), with 2 batteries + roll bar",
+    "about": "The successor to the original Rogue, available as a hardtail or with full suspension (140 mm front, 115 mm rear). The mid-drive motor has a throttle for getting started, and there are kids' sizes for ages 8 and up.",
+    "picture": "/handcycles/bowhead-rogue-g2.webp"
+   },
+   {
+    "id": "bowhead-rx",
+    "name": "RX",
+    "wiki": "https://wiki.ablebodied.org/books/bowhead/page/bowhead-rx",
+    "website": "https://www.bowheadcorp.com/bowhead-rx",
+    "price": "$17,999+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "about": "The Bowhead RX is an adaptive bike game changer, offering the ultimate cardio and exploration experience through its cutting-edge Bosch E-bike technology and SRAM wireless shifting.",
+    "picture": "/handcycles/bowhead-rx.webp"
+   }
+  ]
+ },
+ {
+  "name": "Reactive Adaptations",
+  "make": "Reactive Adaptations",
+  "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "reactive-adaptations-bomber-e2v",
+    "name": "Bomber",
+    "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations/page/reactive-adaptations-bomber-e2v",
+    "website": "https://reactiveadaptations.com/mako-recumbent-offroad-handcycle/",
+    "price": "$11,950+",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Prone",
+    "about": "With reinforced tubing joints in areas of high stress throughout the frame, the Bomber RS has been built to withstand even the toughest tests on the trail, in the backcountry and yet stay lightweight and agile. The Bomber’s rear suspension provides improved ride quality, downhill speed control and improved traction uphill. The 24” wheels provide increased ground clearance, improved traction, increased speed, and a smoother ride. The replaceable derailleur hanger improves reliability on the trail and longevity for the frame when facing those close calls with rocks and logs.",
+    "picture": "/handcycles/reactive-adaptations-bomber-e2v.webp"
+   },
+   {
+    "id": "reactive-adaptations-bomber-rs",
+    "name": "Bomber RS",
+    "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations/page/reactive-adaptations-bomber-rs",
+    "website": "https://bike-on.com/shop/p/reactive-adaptions-bomber",
+    "price": "$$11,950+",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Prone",
+    "about": "The Reactive Adaptations Bomber RS is a prone-position off-road handcycle built for backcountry trail riding. Rear-wheel drive with a rear suspension system delivers superior uphill grip and downhill stability. 24\" wheels with Velocity hubs provide enhanced ground clearance and traction. The lightweight reinforced-tubing frame includes a replaceable derailleur hanger for trail durability. A carbon fiber/fiberglass hybrid seat pan with 3\" diagonal adjustment range accommodates riders of varying heights. Brakes: Tektro Auriga hydraulic disc with Tektro Wave rotors. Steering via a single mountain bike handlebar. Handcrafted in Colorado.",
+    "picture": "/handcycles/reactive-adaptations-bomber-rs.webp"
+   },
+   {
+    "id": "reactive-adaptations-hammerhead",
+    "name": "Hammerhead",
+    "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations/page/reactive-adaptations-hammerhead",
+    "website": "https://bike-on.com/shop/p/reactive-adaptions-hammerhead",
+    "price": "$$15,100+",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Prone",
+    "about": "The Reactive Adaptations Hammerhead is a full-suspension prone-position off-road handcycle handcrafted in Colorado. It features Fox Float front and rear shocks for superior trail control, rear-wheel drive, and 26\" Velocity Blunt 35 rims with Maxxis Minion 2.3\" tires for maximum traction and ground clearance. Drivetrain is a Rohloff 14-speed internal gear hub for a massive gear range. Brakes: Tektro HD-E745 hydraulic disc. Steering via mountain bike handlebar plus a chest pad for secondary control. Aluminum frame with reinforced joints and a replaceable derailleur hanger. Adjustable carbon fiber seat pan.",
+    "picture": "/handcycles/reactive-adaptations-hammerhead.webp"
+   },
+   {
+    "id": "reactive-adaptations-mako",
+    "name": "Mako",
+    "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations/page/reactive-adaptations-mako",
+    "website": "https://bike-on.com/shop/p/reactive-adaptions-mako",
+    "price": "$$17,800+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "about": "The Reactive Adaptations Mako is a full-suspension recumbent off-road handcycle with electric assist, built for riders who prefer a recumbent position over prone. It features full suspension at all three wheels, rear-wheel drive, a Bafang BBSO2 750W mid-drive motor, and a Rohloff Speedhub 14-speed drivetrain (526% gear range). Front wheels are 24\" for ground clearance; rear tire is 27.5\"×2.8\" for traction and a smooth ride. Carbon fiber seat pan available in 16\" or 18\" widths with 3\" fore/aft adjustment. Foot tray adjusts 6\" horizontally and 3.5\" vertically. Steering via crankset or handlebars. Quad grips and brakes available for accessibility. Handcrafted in Colorado.",
+    "picture": "/handcycles/reactive-adaptations-mako.webp"
+   },
+   {
+    "id": "nuke",
+    "name": "Nuke",
+    "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations/page/nuke",
+    "website": "https://reactiveadaptations.com/nuke-recumbent-offroad-handcycle/",
+    "price": "$12,800+",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "about": "The NUKE Off Road Recumbent handcycle is a unique, capable, rear wheel drive recumbent handcycle with rear suspension.",
+    "picture": "/handcycles/nuke.webp"
+   },
+   {
+    "id": "reactive-adaptations-stinger",
+    "name": "Stinger",
+    "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations/page/reactive-adaptations-stinger",
+    "website": "https://bike-on.com/shop/p/reactive-adaptions-stinger",
+    "price": "$$9,500+",
+    "offRoad": "Yes",
+    "style": "Recumbent Trike",
+    "about": "The Reactive Adaptations Stinger is a recumbent off-road trike built for adaptive riders seeking rugged trail performance with a comfortable seated position. It features a high-mounted derailleur to avoid trail debris, 26\" fat tires for superior traction, and an ADI Active Contour seat with a carbon fiber pan (16\" wide, 11\" deep; seatback 15\" wide, 20\" tall). Optional 14-speed Rohloff Speedhub for hill-climbing range. Brakes: Tektro hydraulic disc. Powder-coated frame. Dimensions: ~74\" long, 36\" wide, 30\" tall. Minimum inseam: 27\". Fully customizable for individual rider needs.",
+    "picture": "/handcycles/reactive-adaptations-stinger.webp"
+   },
+   {
+    "id": "reactive-adaptations-wildcat-t1",
+    "name": "Wildcat T1",
+    "wiki": "https://wiki.ablebodied.org/books/reactive-adaptations/page/reactive-adaptations-wildcat-t1",
+    "website": "https://bike-on.com/shop/p/reactive-adaptions-wildcat",
+    "price": "$$8,000+",
+    "offRoad": "Yes",
+    "style": "Tadpole",
+    "about": "The Reactive Adaptations Wildcat T1 is a custom-built off-road handcycle designed for kids and young riders, engineered in Crested Butte, Colorado. Its tadpole frame design and adjustable crankset (6\" vertical range) grow with the child, while foot slings adjust ~10\" fore/aft for a versatile fit. Drivetrain: Shimano Alfine 8-speed internal hub with a 22-tooth crankset and 32-tooth gear. Brakes: TRP E745 and E740 hydraulic disc front (180mm rotors) and hydraulic rear (160mm rotor). 12\" wide seat with 1\" foam cushion and washable cover. Lightweight, durable construction for confident trail riding.",
+    "picture": "/handcycles/reactive-adaptations-wildcat-t1.webp"
+   }
+  ]
+ },
+ {
+  "name": "Lasher",
+  "make": "Lasher",
+  "wiki": "https://wiki.ablebodied.org/books/lasher",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "lasher-arc",
+    "name": "Arc",
+    "wiki": "https://wiki.ablebodied.org/books/lasher/page/lasher-arc",
+    "website": "https://lashersport.com/arc/",
+    "price": "$9,995+",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The Lasher Sport ARC (All Road Cycle) is an adaptable handcycle designed for modern gravel and urban riding, featuring 6 inches of ground clearance to tackle various terrains.",
+    "picture": "/handcycles/lasher-arc.webp"
+   },
+   {
+    "id": "lasher-arc-e",
+    "name": "Arc-E",
+    "wiki": "https://wiki.ablebodied.org/books/lasher/page/lasher-arc-e",
+    "website": "https://lashersport.com/arce/",
+    "price": "$14,995+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The Lasher Sport ARCe (All Road Cycle) eAMTB is an electric assist handcycle designed for versatile modern gravel and urban riding, featuring a powerful 750-watt motor and up to a 1200wh battery.",
+    "picture": "/handcycles/lasher-arc-e.webp"
+   },
+   {
+    "id": "lasher-arc-e-youth",
+    "name": "Arc-E Youth",
+    "wiki": "https://wiki.ablebodied.org/books/lasher/page/lasher-arc-e-youth",
+    "price": "$11,600+",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "weight": "60.0 lb",
+    "about": "A smaller Arc-E for young riders, with a 500 W motor that works by assist or throttle. Lasher's website has gone offline, so check that it is still available."
+   },
+   {
+    "id": "lasher-ath-fs",
+    "name": "ATH-FS",
+    "wiki": "https://wiki.ablebodied.org/books/lasher/page/lasher-ath-fs",
+    "website": "https://lashersport.com/ath-fs2/",
+    "price": "$14,995+",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "about": "The Lasher ATH-FS features full suspension and a lightweight magnesium frame, enabling riders to enjoy an authentic off-road handcycle experience across diverse terrains with multiple wheel and tire options.",
+    "picture": "/handcycles/lasher-ath-fs.webp"
+   },
+   {
+    "id": "lasher-ath-fse",
+    "name": "ATH-FSe",
+    "wiki": "https://wiki.ablebodied.org/books/lasher/page/lasher-ath-fse",
+    "website": "https://lashersport.com/ath-fse/",
+    "price": "$20,995+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "about": "The Lasher ATH-FSe is equipped with full suspension, 1000 watt E-assisted motor with a throttle and is the most universally accessible aMTB on the market.",
+    "picture": "/handcycles/lasher-ath-fse.webp"
+   }
+  ]
+ },
+ {
+  "name": "Sport-On",
+  "make": "Sport-On",
+  "wiki": "https://wiki.ablebodied.org/books/sport-on",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "sport-on-explorer",
+    "name": "Explorer",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-explorer",
+    "website": "https://sport-on.com/en/catalog/explorer/",
+    "price": "$13,399+",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Prone",
+    "about": "A unique handcycle providing unparalleled opportunities for mountain biking and hiking to people with disabilities, designed for extreme off-road conditions to access mountains, hiking trails, beaches, and Bike Parks.",
+    "picture": "/handcycles/sport-on-explorer.webp"
+   },
+   {
+    "id": "sport-on-explorer-ultimate",
+    "name": "Explorer Ultimate",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-explorer-ultimate",
+    "website": "https://bike-on.com/shop/p/sport-on-explorer-ultimate",
+    "price": "$22,538",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Prone",
+    "about": "The top version of the Explorer, ridden kneeling, with Öhlins suspension front and rear and a motor with both assist and throttle.",
+    "picture": "/handcycles/sport-on-explorer-ultimate.webp"
+   },
+   {
+    "id": "sport-on-fat-explorer",
+    "name": "Fat Explorer",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-fat-explorer",
+    "website": "https://bike-on.com/shop/p/sport-on-fat-explorer",
+    "price": "$19,879",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Prone",
+    "about": "An Explorer on 4\" fat tires, ridden kneeling, with full suspension and a 750 W assist motor.",
+    "picture": "/handcycles/sport-on-fat-explorer.webp"
+   },
+   {
+    "id": "sport-on-fat-jeetrike",
+    "name": "Fat Jeetrike",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-fat-jeetrike",
+    "website": "https://bike-on.com/shop/p/sport-on-fat-jeetrike",
+    "price": "$19,975",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "about": "A Jeetrike on 4\" fat tires. You sit upright, the rear wheel drives, and it suits quad riders.",
+    "picture": "/handcycles/sport-on-fat-jeetrike.webp"
+   },
+   {
+    "id": "sport-on-jeetrike",
+    "name": "Jeetrike",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-jeetrike",
+    "website": "https://sport-on.com/en/catalog/jeetrike/",
+    "price": "$15,299+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "about": "Jeetrike is a mountain handbike offering power, comfort, and extreme grip, featuring full independent suspension, powerful electric assist, and robust brakes for an amazing experience on mountain trails.",
+    "picture": "/handcycles/sport-on-jeetrike.webp"
+   },
+   {
+    "id": "sport-on-quantum",
+    "name": "Quantum",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-quantum",
+    "website": "https://newmobility.com/handcycle-gear-guide/",
+    "price": "$16,795",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "about": "A full-suspension trike that leans into turns like a bicycle. A lever locks the lean when you want it to stay upright.",
+    "picture": "/handcycles/sport-on-quantum.webp"
+   },
+   {
+    "id": "sport-on-troublemaker",
+    "name": "Troublemaker",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-troublemaker",
+    "website": "https://sport-on.com/en/catalog/troublemaker/",
+    "price": "$4,995+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The Troublemaker is a handcycle designed for children aged 8-14, allowing them to ride safely on roads, bike paths, and light off-road terrain.",
+    "picture": "/handcycles/sport-on-troublemaker.webp"
+   },
+   {
+    "id": "sport-on-xcr",
+    "name": "XCR",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-xcr",
+    "website": "https://sport-on.com/en/catalog/xcr/",
+    "price": "$6,399+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "Versatile and sensible – these two words perfectly describe this model.",
+    "picture": "/handcycles/sport-on-xcr.webp"
+   },
+   {
+    "id": "sport-on-xcr-gravel",
+    "name": "XCR Gravel",
+    "wiki": "https://wiki.ablebodied.org/books/sport-on/page/sport-on-xcr-gravel",
+    "website": "https://sport-on.com/en/catalog/xcr-gravel-2/",
+    "price": "+",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The XCR GRAVEL was created for demanding users who want a light, fast, and agile handbike that relies solely on muscle power, without battery dependence.",
+    "picture": "/handcycles/sport-on-xcr-gravel.webp"
+   }
+  ]
+ },
+ {
+  "name": "Maddiline",
+  "make": "Maddiline",
+  "wiki": "https://wiki.ablebodied.org/books/maddiline",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "maddiline-carbide2",
+    "name": "Carbide2",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-carbide2",
+    "website": "https://www.maddiline.com/it/handbike/carbide2-it",
+    "price": "On request",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "A racing recumbent with a carbon frame and an adjustable aluminum fork. There is a version for quad riders with an elbow brake."
+   },
+   {
+    "id": "maddiline-carbide3",
+    "name": "Carbide3",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-carbide3",
+    "website": "https://bike-on.com/shop/p/maddiline-carbide",
+    "price": "$25,900+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "The Maddiline Carbide3 is a world-first adjustable carbon race handcycle featuring a revolutionary fork that adjusts both height and reach for a truly personalized fit. Built with a full carbon frame and fork, it offers a thru-axle system for maximum stiffness, 3D-printed ergonomic handgrips, a carbon brake lever for race-ready control, high-performance disc brakes, and adaptive options for tetraplegic athletes including elbow shifting and braking. Electronic drivetrains from SRAM and Shimano available. Weight: 10.6–11.2 kg.",
+    "picture": "/handcycles/maddiline-carbide3.webp"
+   },
+   {
+    "id": "maddiline-crosswind",
+    "name": "Crosswind",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-crosswind",
+    "website": "https://bike-on.com/shop/p/maddiline-crosswind",
+    "price": "$13,500 (sale)",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "A gravel delta with a 750 W Bafang motor. It is not on Maddiline's current model list, so what is for sale is likely the last of the stock.",
+    "picture": "/handcycles/maddiline-crosswind.webp"
+   },
+   {
+    "id": "maddiline-cwx",
+    "name": "CWX",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-cwx",
+    "website": "https://bike-on.com/shop/p/maddiline-cwx",
+    "price": "$14,800+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "about": "The Maddiline CWX is an aluminum alloy e-assist handcycle combining elegance with performance. It features an adjustable fork for custom height and length, dual RockShox Monarch rear suspension, a clean single bent-tube frame, Bafang motor options (250W–750W), and battery mounted on the backrest in single or dual configurations. Equipped with 220mm hydraulic disc brakes and Tektro rear brakes with integrated parking brake. Full adaptive options for tetraplegic riders including elbow and chin controls. Tire sizes from 27.5\"x1.75\" to 2.6\".",
+    "picture": "/handcycles/maddiline-cwx.webp"
+   },
+   {
+    "id": "maddiline-pro-evo",
+    "name": "Pro Evo",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-pro-evo",
+    "website": "https://bike-on.com/shop/p/maddiline-pro-evo",
+    "price": "$10900+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "The Maddiline Pro Evo is an aluminum alloy handcycle with an adjustable fork for precise height and length customization. Available in two configurations: the Pro Evo Hybrid GCM and the Pro Evo GCM. Riders can choose between a higher comfort position with backrest support or a lower aerodynamic race position with side rods. Offers rim or disc brake options, a secure parking brake, and full electronic or mechanical drivetrain choices including Shimano Di2 and SRAM AXS. Adaptive options for quadriplegic riders include chin and elbow-mounted controls. Wheel sizes from 20\" to 27.5\".",
+    "picture": "/handcycles/maddiline-pro-evo.webp"
+   },
+   {
+    "id": "maddiline-race-xxe",
+    "name": "Race-X/XE",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-race-xxe",
+    "website": "https://bike-on.com/shop/p/maddiline-race-xe",
+    "price": "$9900+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The Maddiline Race-X/XE is an Italian-made aluminum alloy handcycle available in manual (Race-X) and pedal-assist (Race-XE) versions. It features an adjustable fork for height and length, a sleek single bent-tube frame, ergonomic backrest, and batteries mounted on a welded plate at the frame base. The XE variant supports Bafang motors from 250W to 750W with 36V or 48V battery options and dual battery capability. Equipped with 220mm Tektro hydraulic front disc brakes, dual rear parking brakes, and full adaptive options for tetraplegic riders. Tire sizes from 27.5\"x1.75\" to 2.6\".",
+    "picture": "/handcycles/maddiline-race-xxe.webp"
+   },
+   {
+    "id": "maddiline-sterrato",
+    "name": "Sterrato",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-sterrato",
+    "website": "https://bike-on.com/shop/p/maddiline-sterrato",
+    "price": "$14,100+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "about": "The Maddiline Sterrato is an Italian-crafted aluminum alloy gravel and off-road handcycle with e-assist capability. It features an innovative adjustable fork, a thru-axle system for enhanced frame stiffness and wheel alignment, and a unique rear axle system allowing quick switching between 27.5\" and 20\" wheels for terrain versatility. Battery is mounted on a welded plate that doubles as the seat base. Supports Bafang and OLI Sport Plus motors up to 750W with dual battery option. Adaptive drivetrain options for tetraplegic riders. Tektro hydraulic disc brakes with parking brake. Available in two wheelbase configurations.",
+    "picture": "/handcycles/maddiline-sterrato.webp"
+   },
+   {
+    "id": "maddiline-xtrail",
+    "name": "XTrail",
+    "wiki": "https://wiki.ablebodied.org/books/maddiline/page/maddiline-xtrail",
+    "website": "https://bike-on.com/shop/p/maddiline-xtrail-xtrail-xe",
+    "price": "$14800+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "about": "The Maddiline XTrail is a rugged Italian-made off-road handcycle built for adventure on any terrain. Its aluminum alloy frame features dual rear RockShox Monarch suspension for absorbing trail impacts, an adjustable fork for personalized fit, and a low upright backrest for dynamic and efficient pedaling. Available with Bafang e-assist motors (250W–750W) and dual battery option. Tektro hydraulic disc brakes front and rear with integrated parking brake. Wide 27.5\" tires up to 2.6\" wide. Geometry: 230cm length, 160cm wheelbase, 70cm width.",
+    "picture": "/handcycles/maddiline-xtrail.webp"
+   }
+  ]
+ },
+ {
+  "name": "Stricker Handbikes",
+  "make": "Stricker",
+  "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "stricker-city-7",
+    "name": "City 7",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-city-7",
+    "website": "https://www.stricker-handbikes.de/en/products/city-7",
+    "price": "$3,917",
+    "eAssist": "Optional",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "12.0 kg",
+    "maxRider": "120 kg (more on request)",
+    "about": "A manual attachment with a 7-speed hub that clamps on and off quickly. It lifts the wheelchair's front casters, which helps on gravel, dirt paths and cobbles.",
+    "picture": "/handcycles/stricker-city-7.webp"
+   },
+   {
+    "id": "stricker-city-11",
+    "name": "City 11",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-city-11",
+    "website": "https://www.stricker-handbikes.de/en/products/city-11",
+    "price": "$4,236",
+    "eAssist": "Optional",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "12.0 kg",
+    "maxRider": "120 kg",
+    "about": "A manual wheelchair attachment with an 11-speed hub, for roads and light trails.",
+    "picture": "/handcycles/stricker-city-11.webp"
+   },
+   {
+    "id": "stricker-city-compact",
+    "name": "City Compact",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-city-compact",
+    "website": "https://www.stricker-handbikes.de/en/products/city-compact",
+    "price": "$2,615",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "13.0 kg",
+    "maxRider": "120 kg",
+    "about": "Stricker's lowest-priced crank attachment. The handlebar folds in three steps, so it fits in a small car.",
+    "picture": "/handcycles/stricker-city-compact.webp"
+   },
+   {
+    "id": "stricker-city-kid",
+    "name": "City Kid",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-city-kid",
+    "website": "https://www.stricker-handbikes.de/en/products/city-kid",
+    "price": "$3,544",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "12.0 kg",
+    "maxRider": "120 kg",
+    "about": "A manual wheelchair attachment for children, with an adjustable axle distance and crank length so it can grow with them.",
+    "picture": "/handcycles/stricker-city-kid.webp"
+   },
+   {
+    "id": "stricker-city-max",
+    "name": "City Max",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-city-max",
+    "website": "https://www.stricker-handbikes.de/en/products/city-max",
+    "price": "$3,977",
+    "eAssist": "Optional",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "15.0 kg",
+    "maxRider": "120 kg",
+    "about": "A manual attachment geared for hilly and mountainous ground, with a disc brake as well as a V-brake.",
+    "picture": "/handcycles/stricker-city-max.webp"
+   },
+   {
+    "id": "stricker-city-youth",
+    "name": "City Youth",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-city-youth",
+    "website": "https://www.stricker-handbikes.de/en/products/city-youth",
+    "price": "$3,442",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "11.5 kg",
+    "maxRider": "120 kg",
+    "about": "A manual wheelchair attachment sized for teenagers, with a 5-speed hub.",
+    "picture": "/handcycles/stricker-city-youth.webp"
+   },
+   {
+    "id": "stricker-lipo",
+    "name": "Lipo",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-lipo",
+    "website": "https://bike-on.com/shop/p/stricker-lipo-smart-tetra",
+    "price": "$6,300+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "16.5 kg (transport)",
+    "maxRider": "120 kg",
+    "about": "The Lipo Smart is a hybrid attachment: you crank and a hub motor helps, for about 40 km per battery. The Tetra version adds chin controls, a coaster brake and special grips. Dealers still sell it, but it is no longer on Stricker's own product list, and the Smart Dynamic looks like its replacement.",
+    "picture": "/handcycles/stricker-lipo.webp"
+   },
+   {
+    "id": "stricker-lupo",
+    "name": "Lupo",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-lupo",
+    "eAssist": "Optional",
+    "style": "Delta Recreational",
+    "weight": "18 kg (manual equipment)",
+    "about": "Stricker's only complete handcycle, a recumbent rather than an attachment. It may be discontinued, as Stricker's site shows no complete handcycles at the moment."
+   },
+   {
+    "id": "stricker-smart-dynamic",
+    "name": "Smart Dynamic",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-smart-dynamic",
+    "website": "https://www.stricker-handbikes.de/en/products/smart-dynamic",
+    "price": "$7,186+",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "27 kg total / 23 transport",
+    "maxRider": "120 kg",
+    "about": "A hybrid attachment whose motor responds to how hard you crank, with traction control for climbing on loose ground. It comes in para and tetra versions.",
+    "picture": "/handcycles/stricker-smart-dynamic.webp"
+   },
+   {
+    "id": "stricker-smart-free",
+    "name": "Smart Free",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-smart-free",
+    "website": "https://www.stricker-handbikes.de/en/products/smart-free",
+    "price": "On request",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "style": "Attachable",
+    "weight": "23 kg (transport, w/o battery)",
+    "maxRider": "120 kg",
+    "about": "A hybrid attachment with no chain: the cranks control the motor electronically, and you choose the effort and cadence digitally. Cranking backwards puts it in reverse.",
+    "picture": "/handcycles/stricker-smart-free.webp"
+   },
+   {
+    "id": "stricker-smart-wild",
+    "name": "Smart Wild",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-smart-wild",
+    "website": "https://www.stricker-handbikes.de/en/products/lipo-smart-wild",
+    "price": "$8,024",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "style": "Attachable",
+    "weight": "30 kg total / 26 transport",
+    "maxRider": "120 kg",
+    "about": "Stricker's off-road attachment, with a 1500 W motor and wide off-road tires for mountain trails, gravel and mud. It is heavy, and not meant for public roads.",
+    "picture": "/handcycles/stricker-smart-wild.webp"
+   },
+   {
+    "id": "stricker-ultra",
+    "name": "Ultra",
+    "wiki": "https://wiki.ablebodied.org/books/stricker-handbikes/page/stricker-ultra",
+    "website": "https://www.stricker-handbikes.de/en/products/ultra",
+    "price": "$3,941",
+    "eAssist": "Optional",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "12.5 kg",
+    "maxRider": "120 kg",
+    "about": "A sporty manual attachment with 24 speeds, for roads and light trails.",
+    "picture": "/handcycles/stricker-ultra.webp"
+   }
+  ]
+ },
+ {
+  "name": "Freedom Ryder",
+  "make": "Freedom Ryder",
+  "wiki": "https://wiki.ablebodied.org/books/freedom-ryder",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "freedom-ryder-e1",
+    "name": "E1",
+    "wiki": "https://wiki.ablebodied.org/books/freedom-ryder/page/freedom-ryder-e1",
+    "website": "https://freedomryder.com/products/e1-handcycle",
+    "price": "$6349+",
+    "eAssist": "Yes",
+    "style": "Delta Gravel",
+    "about": "The Freedom Ryder E1 is an electric-assist handcycle built for real-world performance on paths, bike lanes, and mixed surfaces. It features a 500W hub motor with 55 Nm torque, a removable 48V 14Ah battery offering 30–70 miles of range per charge, and a thumb throttle for extra assist on starts or climbs. Frame combines 7075 aircraft-grade aluminum (rear) and chromoly steel (front), stress-tested at 500 lbs for 400,000+ cycles. Wide adjustment range includes footrests with up to 8\" in/out positioning and a multi-position crankset. Equipped with a 1×9 Shimano drivetrain, 180mm disc brake, and memory foam seat. Arrives 75% assembled. Weight: 64 lbs with battery. Available in Green, Silver, and Blue.",
+    "picture": "/handcycles/freedom-ryder-e1.webp"
+   }
+  ]
+ },
+ {
+  "name": "HandBikeGarage.it",
+  "make": "HandBikeGarage.it",
+  "wiki": "https://wiki.ablebodied.org/books/handbikegarageit",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "handbikegarageit-scrambler",
+    "name": "Scrambler",
+    "wiki": "https://wiki.ablebodied.org/books/handbikegarageit/page/handbikegarageit-scrambler",
+    "website": "https://handbikegarage.it/",
+    "price": "$9,000+",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "about": "The Scrambler Handbike is a robust, electric-assist handcycle featuring a powerful OLI Sport 85Nm 36V motor, 11-speed digital gearing, full suspension, and high ground clearance for off-road adventures.",
+    "picture": "/handcycles/handbikegarageit-scrambler.webp"
+   }
+  ]
+ },
+ {
+  "name": "Quadrix",
+  "make": "Quadrix",
+  "wiki": "https://wiki.ablebodied.org/books/quadrix",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "quadrix-quadrix-axess-e3",
+    "name": "Axess e3",
+    "wiki": "https://wiki.ablebodied.org/books/quadrix/page/quadrix-quadrix-axess-e3",
+    "website": "https://quadrix-team.com/en/produits/quadrix-axess-e3/",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "The Quadrix Axess e3 is an ideal all-terrain wheelchair equipped with a powerful and silent electric motor and automatic motor brake, making walking, hiking, and discovering new trails accessible for everyone to enjoy the great outdoors.",
+    "picture": "/handcycles/quadrix-quadrix-axess-e3.webp"
+   },
+   {
+    "id": "quadrix-quadrix-axess-touch-e3",
+    "name": "Axess Touch e3",
+    "wiki": "https://wiki.ablebodied.org/books/quadrix/page/quadrix-quadrix-axess-touch-e3",
+    "website": "https://quadrix-team.com/en/produits/quadrix-axess-touch/",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "The Quadrix Axess Touch e3 is an all-terrain wheelchair designed for walking and hiking, featuring a removable joystick and powerful electric motorization.",
+    "picture": "/handcycles/quadrix-quadrix-axess-touch-e3.webp"
+   },
+   {
+    "id": "quadrix-quadrix-hands",
+    "name": "Hand's",
+    "wiki": "https://wiki.ablebodied.org/books/quadrix/page/quadrix-quadrix-hands",
+    "website": "https://quadrix-team.com/en/produits/quadrix-hands/",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "Take a chairlift, ski lift or gondola up and down the trails and slopes of your favourite resorts with the HAND'S all-terrain wheelchair!",
+    "picture": "/handcycles/quadrix-quadrix-hands.webp"
+   },
+   {
+    "id": "quadrix-quadrix-ibex-e3",
+    "name": "Ibex e3",
+    "wiki": "https://wiki.ablebodied.org/books/quadrix/page/quadrix-quadrix-ibex-e3",
+    "website": "https://quadrix-team.com/en/produits/quadrix-ibex-e3/",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "The Quadrix Ibex e3 is a versatile all-terrain chair designed for committed downhill, competition, and trekking, offering precision riding and the thrill of descents.",
+    "picture": "/handcycles/quadrix-quadrix-ibex-e3.webp"
+   },
+   {
+    "id": "quadrix-quadrix-watts-e3",
+    "name": "Watt's e3",
+    "wiki": "https://wiki.ablebodied.org/books/quadrix/page/quadrix-quadrix-watts-e3",
+    "website": "https://quadrix-team.com/en/produits/quadrix-watts-e3/",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "The Quadrix Watt's e3 is an exceptional all-terrain electric wheelchair designed for outdoor enthusiasts, offering powerful and silent motorization for diverse terrains, up to 60 km of autonomy, and climbing capabilities up to 1200 meters.",
+    "picture": "/handcycles/quadrix-quadrix-watts-e3.webp"
+   }
+  ]
+ },
+ {
+  "name": "Ti Arrow",
+  "make": "TiArrow",
+  "wiki": "https://wiki.ablebodied.org/books/ti-arrow",
+  "first": true,
+  "handcycles": [
+   {
+    "id": "tiarrow-gravel-s",
+    "name": "Gravel S",
+    "wiki": "https://wiki.ablebodied.org/books/ti-arrow/page/tiarrow-gravel-s",
+    "website": "https://bike-on.com/shop/p/tiarrow-gravel-s",
+    "price": "$11,050",
+    "offRoad": "Yes",
+    "style": "Delta Gravel",
+    "weight": "32 lb (New Mobility)",
+    "about": "A titanium gravel recumbent with electronic shifting, slightly longer than the Kebnekaise.",
+    "picture": "/handcycles/tiarrow-gravel-s.webp"
+   },
+   {
+    "id": "tiarrow-kebnekaise",
+    "name": "Kebnekaise",
+    "wiki": "https://wiki.ablebodied.org/books/ti-arrow/page/tiarrow-kebnekaise",
+    "website": "https://bike-on.com/shop/p/tiarrow-keb",
+    "price": "$11,050",
+    "style": "Delta Gravel",
+    "weight": "just under 30 lb",
+    "about": "A titanium recumbent for touring and recreational rides, with an adjustable back support, in standard and long sizes.",
+    "picture": "/handcycles/tiarrow-kebnekaise.webp"
+   }
+  ]
+ },
+ {
+  "name": "BATEC Mobility",
+  "make": "BATEC",
+  "wiki": "https://wiki.ablebodied.org/books/batec-mobility",
+  "handcycles": [
+   {
+    "id": "batec-hibrid-2",
+    "name": "Hibrid 2",
+    "wiki": "https://wiki.ablebodied.org/books/batec-mobility/page/batec-hibrid-2",
+    "website": "https://batec-mobility.com/en/handbike/batec-hibrid-2/",
+    "price": "$10,295",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "20.6 kg (w/o battery)",
+    "maxRider": "110 kg",
+    "about": "A hybrid attachment that clamps onto your own wheelchair: you crank with your arms while a strong motor helps. It suits roads and gentle, compact trails, and comes in versions for both para and quad riders.",
+    "picture": "/handcycles/batec-hibrid-2.webp"
+   }
+  ]
+ },
+ {
+  "name": "Carbonbike",
+  "make": "Carbonbike",
+  "wiki": "https://wiki.ablebodied.org/books/carbonbike",
+  "handcycles": [
+   {
+    "id": "carbonbike-k1k2-kneeler",
+    "name": "K1/K2 Kneeler",
+    "wiki": "https://wiki.ablebodied.org/books/carbonbike/page/carbonbike-k1k2-kneeler",
+    "website": "https://www.amplife.co/products/carbonbike-k1-k2-kneeler-handcycle",
+    "price": "$18,475",
+    "style": "Delta Road",
+    "about": "A carbon racing handcycle ridden kneeling, for amputees and riders with an incomplete spinal cord injury.",
+    "picture": "/handcycles/carbonbike-k1k2-kneeler.webp"
+   },
+   {
+    "id": "carbonbike-r-2020",
+    "name": "R-2020",
+    "wiki": "https://wiki.ablebodied.org/books/carbonbike/page/carbonbike-r-2020",
+    "website": "https://www.amplife.co/products/carbonbike-r-2020-handcycle",
+    "price": "$19,975",
+    "style": "Delta Road",
+    "about": "A recumbent racing handcycle with a carbon frame and a deep aero fork.",
+    "picture": "/handcycles/carbonbike-r-2020.webp"
+   },
+   {
+    "id": "carbonbike-vento",
+    "name": "Vento",
+    "wiki": "https://wiki.ablebodied.org/books/carbonbike/page/carbonbike-vento",
+    "website": "https://www.amplife.co/products/carbonbike-vento-handcycle",
+    "price": "$21,250",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "A full-carbon racing recumbent, with adaptations available for quad riders.",
+    "picture": "/handcycles/carbonbike-vento.webp"
+   },
+   {
+    "id": "carbonbike-vento-pro",
+    "name": "Vento Pro",
+    "wiki": "https://wiki.ablebodied.org/books/carbonbike/page/carbonbike-vento-pro",
+    "website": "https://www.amplife.co/products/carbonbike-vento-pro-handcycle",
+    "price": "$25,950+",
+    "style": "Delta Road",
+    "about": "A Vento built to the rider's own measurements.",
+    "picture": "/handcycles/carbonbike-vento-pro.webp"
+   },
+   {
+    "id": "carbonbike-vento-pro-tetra",
+    "name": "Vento Pro Tetra",
+    "wiki": "https://wiki.ablebodied.org/books/carbonbike/page/carbonbike-vento-pro-tetra",
+    "website": "https://www.amplife.co/products/carbonbike-vento-pro-tetra-h1-h2-handcycle",
+    "price": "$26,950+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "The custom-built Vento Pro set up for quad riders racing in the H1 and H2 classes.",
+    "picture": "/handcycles/carbonbike-vento-pro-tetra.webp"
+   },
+   {
+    "id": "carbonbike-vento-tetra",
+    "name": "Vento Tetra",
+    "wiki": "https://wiki.ablebodied.org/books/carbonbike/page/carbonbike-vento-tetra",
+    "website": "https://www.amplife.co/products/carbonbike-vento-tetra-h1-h2-handcycle",
+    "price": "$22,250+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "about": "The Vento set up for quad riders racing in the H1 and H2 classes.",
+    "picture": "/handcycles/carbonbike-vento-tetra.webp"
+   }
+  ]
+ },
+ {
+  "name": "CHC",
+  "make": "CHC",
+  "wiki": "https://wiki.ablebodied.org/books/chc",
+  "handcycles": [
+   {
+    "id": "chc-handcycle",
+    "name": "Handcycle",
+    "wiki": "https://wiki.ablebodied.org/books/chc/page/chc-handcycle",
+    "eAssist": "Yes",
+    "style": "Delta Recreational",
+    "about": "An e-assist handcycle that is easy to step into, shown at Taipei Cycle in 2024 with crash-warning and tracking features. We have not confirmed where it is sold."
+   }
+  ]
+ },
+ {
+  "name": "Decathlon",
+  "make": "Decathlon",
+  "wiki": "https://wiki.ablebodied.org/books/decathlon",
+  "handcycles": [
+   {
+    "id": "decathlon-hb500-adjustable-handbike",
+    "name": "HB500 Adjustable Handbike",
+    "wiki": "https://wiki.ablebodied.org/books/decathlon/page/decathlon-hb500-adjustable-handbike",
+    "website": "https://www.decathlon.ie/p/341912-215022-adjustable-handbike-hb500.html",
+    "price": "€2,550",
+    "style": "Delta Recreational",
+    "weight": "21.1 kg",
+    "maxRider": "120 kg",
+    "about": "An adjustable handcycle with an upright seat for city and road rides, sold in Decathlon stores in Europe. It is one of the lowest-priced new handcycles.",
+    "picture": "/handcycles/decathlon-hb500-adjustable-handbike.webp"
+   }
+  ]
+ },
+ {
+  "name": "Exotek",
+  "make": "Exotek",
+  "wiki": "https://wiki.ablebodied.org/books/exotek",
+  "handcycles": [
+   {
+    "id": "exotek-exogravity",
+    "name": "Exogravity",
+    "wiki": "https://wiki.ablebodied.org/books/exotek/page/exotek-exogravity",
+    "website": "https://exotek.no/",
+    "price": "$16,753+",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "weight": "49.0 kg / 108.0 lb",
+    "about": "A four-wheel adaptive downhill bike with no motor and no cranks. It has long suspension and big brakes for bike parks, and you need a lift or shuttle to get back up.",
+    "picture": "/handcycles/exotek-exogravity.webp"
+   }
+  ]
+ },
+ {
+  "name": "Freedom Concepts",
+  "make": "Freedom Concepts",
+  "wiki": "https://wiki.ablebodied.org/books/freedom-concepts",
+  "handcycles": [
+   {
+    "id": "freedom-concepts-defier",
+    "name": "Defier",
+    "wiki": "https://wiki.ablebodied.org/books/freedom-concepts/page/freedom-concepts-defier",
+    "website": "https://freedomconcepts.com/product/expedition-series/defier/",
+    "style": "Delta Recreational",
+    "about": "A semi-recumbent handcycle for riders aged 10 and up."
+   },
+   {
+    "id": "freedom-concepts-expedition-ehdu",
+    "name": "Expedition EHDU",
+    "wiki": "https://wiki.ablebodied.org/books/freedom-concepts/page/freedom-concepts-expedition-ehdu",
+    "website": "https://freedomconcepts.com/product/expedition-series/ehdu12/",
+    "style": "Delta Recreational",
+    "about": "An upright handcycle in three sizes: EHDU12 for ages 4 to 8, EHDU16 for ages 7 to 14, and EHDU20 for ages 14 and up. Foot pedals can be added."
+   },
+   {
+    "id": "freedom-concepts-strae-sport",
+    "name": "STRAE Sport",
+    "wiki": "https://wiki.ablebodied.org/books/freedom-concepts/page/freedom-concepts-strae-sport",
+    "website": "https://freedomconcepts.com/product/strae-series/strae-sport/",
+    "style": "Delta Road",
+    "about": "A sporty recumbent for teenagers and adults, aimed at competitive riding."
+   }
+  ]
+ },
+ {
+  "name": "Greenspeed",
+  "make": "Greenspeed",
+  "wiki": "https://wiki.ablebodied.org/books/greenspeed",
+  "handcycles": [
+   {
+    "id": "greenspeed-hand-magnum",
+    "name": "Hand Magnum",
+    "wiki": "https://wiki.ablebodied.org/books/greenspeed/page/greenspeed-hand-magnum",
+    "price": "About AU$6,000 (out of stock)",
+    "style": "Tadpole",
+    "maxRider": "400 lb capacity",
+    "about": "A folding recumbent tadpole with a high weight limit. Both dealers we found are out of stock, so it may only be available used or to order.",
+    "picture": "/handcycles/greenspeed-hand-magnum.webp"
+   }
+  ]
+ },
+ {
+  "name": "Hase Bikes",
+  "make": "Hase",
+  "wiki": "https://wiki.ablebodied.org/books/hase-bikes",
+  "handcycles": [
+   {
+    "id": "hase-kettwiesel-handbike",
+    "name": "Kettwiesel Handbike",
+    "wiki": "https://wiki.ablebodied.org/books/hase-bikes/page/hase-kettwiesel-handbike",
+    "style": "Delta Recreational",
+    "weight": "24.0 kg",
+    "maxRider": "140 kg",
+    "about": "A recumbent touring delta. This is the earlier version without a motor."
+   }
+  ]
+ },
+ {
+  "name": "HP Velotechnik",
+  "make": "HP Velotechnik",
+  "wiki": "https://wiki.ablebodied.org/books/hp-velotechnik",
+  "handcycles": [
+   {
+    "id": "hp-velotechnik-hands-on-cycle",
+    "name": "Hands-On-Cycle",
+    "wiki": "https://wiki.ablebodied.org/books/hp-velotechnik/page/hp-velotechnik-hands-on-cycle",
+    "price": "€2,490+ on top of the trike",
+    "eAssist": "Optional",
+    "style": "Tadpole",
+    "about": "A hand-crank option for HP Velotechnik's Scorpion fs 20 and Gekko fx 26 recumbent trikes. The price is for the option, on top of the trike, and dates from 2021.",
+    "picture": "/handcycles/hp-velotechnik-hands-on-cycle.webp"
+   }
+  ]
+ },
+ {
+  "name": "Jetbike",
+  "make": "Jetbike",
+  "wiki": "https://wiki.ablebodied.org/books/jetbike",
+  "handcycles": [
+   {
+    "id": "jetbike-alfa",
+    "name": "Alfa",
+    "wiki": "https://wiki.ablebodied.org/books/jetbike/page/jetbike-alfa",
+    "website": "https://bike-on.com/shop/p/jetbike-alfa-duo",
+    "price": "Quote; demo Alfa Duo $15,900",
+    "style": "Delta Road",
+    "about": "A carbon recumbent, sold in Mono and Duo versions.",
+    "picture": "/handcycles/jetbike-alfa.webp"
+   },
+   {
+    "id": "jetbike-gamma",
+    "name": "Gamma",
+    "wiki": "https://wiki.ablebodied.org/books/jetbike/page/jetbike-gamma",
+    "website": "https://bike-on.com/shop/p/discount-jetbike-gamma-mono",
+    "price": "$15,900 (demo)",
+    "style": "Delta Road",
+    "about": "A carbon recumbent in a Mono version. The price is for a demo bike sold without a warranty.",
+    "picture": "/handcycles/jetbike-gamma.webp"
+   }
+  ]
+ },
+ {
+  "name": "Oracing",
+  "make": "Oracing",
+  "wiki": "https://wiki.ablebodied.org/books/oracing",
+  "handcycles": [
+   {
+    "id": "oracing-nat-m",
+    "name": "NAT-M",
+    "wiki": "https://wiki.ablebodied.org/books/oracing/page/oracing-nat-m",
+    "price": "€6,489 + VAT",
+    "eAssist": "Optional",
+    "offRoad": "Optional",
+    "suspension": "Optional",
+    "style": "Delta Road",
+    "about": "An aluminum recumbent that takes road or all-terrain tires, with optional rear suspension and electric drive. It may be discontinued, as Oracing's website is gone."
+   },
+   {
+    "id": "oracing-nat-r",
+    "name": "NAT-R",
+    "wiki": "https://wiki.ablebodied.org/books/oracing/page/oracing-nat-r",
+    "price": "€7,194 + VAT",
+    "eAssist": "Optional",
+    "style": "Delta Road",
+    "weight": "12.5-13 kg",
+    "about": "An aluminum racing recumbent, with an optional electric drive. It may be discontinued, as Oracing's website is gone."
+   }
+  ]
+ },
+ {
+  "name": "Orange Bikes",
+  "make": "Orange",
+  "wiki": "https://wiki.ablebodied.org/books/orange-bikes",
+  "handcycles": [
+   {
+    "id": "orange-phase-ad3-factory",
+    "name": "Phase AD3 Factory",
+    "wiki": "https://wiki.ablebodied.org/books/orange-bikes/page/orange-phase-ad3-factory",
+    "website": "https://orangebikes.com/pages/phase-ad3",
+    "price": "$20,000+",
+    "eAssist": "Motor only",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "weight": "~30 kg (earlier build per Pinkbike)",
+    "about": "A three-wheel adaptive mountain bike you sit up on, driven by a thumb throttle rather than cranks. It has 180 mm of travel in front and 170 mm in the rear, and each one is built and tuned for its rider.",
+    "picture": "/handcycles/orange-phase-ad3-factory.webp"
+   }
+  ]
+ },
+ {
+  "name": "Orthotec",
+  "make": "Orthotec",
+  "wiki": "https://wiki.ablebodied.org/books/orthotec",
+  "handcycles": [
+   {
+    "id": "orthotec-ot-foxx-k1",
+    "name": "OT FOXX K1",
+    "wiki": "https://wiki.ablebodied.org/books/orthotec/page/orthotec-ot-foxx-k1",
+    "website": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
+    "price": "CHF 17,824+ excl. VAT",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "weight": "53 kg (with 2 batteries)",
+    "about": "A full-suspension off-road tadpole for riders with reduced core stability, built by PRO ACTIV. It has a powerful mid-drive motor with a thumb throttle, and packs down for transport.",
+    "picture": "/handcycles/orthotec-ot-foxx-k1.webp"
+   },
+   {
+    "id": "orthotec-ot-foxx-k1t",
+    "name": "OT FOXX K1T",
+    "wiki": "https://wiki.ablebodied.org/books/orthotec/page/orthotec-ot-foxx-k1t",
+    "website": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
+    "price": "On request",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "about": "The OT FOXX for quad riders: the brakes and gears are worked with your elbows, and the motor through the backrest.",
+    "picture": "/handcycles/orthotec-ot-foxx-k1t.webp"
+   }
+  ]
+ },
+ {
+  "name": "Pacific Cycles",
+  "make": "Pacific Cycles",
+  "wiki": "https://wiki.ablebodied.org/books/pacific-cycles",
+  "handcycles": [
+   {
+    "id": "pacific-cycles-e-handy",
+    "name": "E-HANDY",
+    "wiki": "https://wiki.ablebodied.org/books/pacific-cycles/page/pacific-cycles-e-handy",
+    "website": "https://northamerica.pacific-cycles.com/post/introducing-2025-e-handy-a-new-era-of-freedom-and-mobility-arriving-june-2025",
+    "price": "$4,500",
+    "eAssist": "Yes",
+    "style": "Delta Recreational",
+    "weight": "29.0 kg / 63.9 lb",
+    "maxRider": "242.5 lb (110 kg)",
+    "about": "A folding upright handcycle with a front hub motor. It folds to half its size.",
+    "picture": "/handcycles/pacific-cycles-e-handy.webp"
+   },
+   {
+    "id": "pacific-cycles-handy",
+    "name": "HANDY",
+    "wiki": "https://wiki.ablebodied.org/books/pacific-cycles/page/pacific-cycles-handy",
+    "website": "https://www.pacific-cycles.com/handy-foldable",
+    "style": "Delta Recreational",
+    "weight": "21.5 kg",
+    "maxRider": "110 kg incl. luggage",
+    "about": "A folding upright handcycle with 24 speeds and no motor. It folds into two parts.",
+    "picture": "/handcycles/pacific-cycles-handy.webp"
+   }
+  ]
+ },
+ {
+  "name": "Praschberger",
+  "make": "Praschberger",
+  "wiki": "https://wiki.ablebodied.org/books/praschberger",
+  "handcycles": [
+   {
+    "id": "praschberger-speedbike-comp-cc",
+    "name": "Speedbike Comp CC",
+    "wiki": "https://wiki.ablebodied.org/books/praschberger/page/praschberger-speedbike-comp-cc",
+    "website": "https://praschberger.com/speedbike-comp-cc-2/",
+    "eAssist": "Optional",
+    "offRoad": "Yes",
+    "suspension": "Optional",
+    "style": "Delta Off-road",
+    "about": "A cross-country delta that Praschberger calls its most off-road-capable Speedbike. Suspension and e-assist are optional.",
+    "picture": "/handcycles/praschberger-speedbike-comp-cc.webp"
+   },
+   {
+    "id": "praschberger-speedbike-comp-s",
+    "name": "Speedbike Comp S",
+    "wiki": "https://wiki.ablebodied.org/books/praschberger/page/praschberger-speedbike-comp-s",
+    "website": "https://praschberger.com/en/speedbike-comp-s/",
+    "price": "$9,950",
+    "eAssist": "Optional",
+    "style": "Delta Road",
+    "weight": "~16 kg",
+    "about": "A light, road-focused handcycle, with a choice of two front frames and optional e-assist.",
+    "picture": "/handcycles/praschberger-speedbike-comp-s.webp"
+   },
+   {
+    "id": "praschberger-speedbike-ibex",
+    "name": "Speedbike Ibex",
+    "wiki": "https://wiki.ablebodied.org/books/praschberger/page/praschberger-speedbike-ibex",
+    "website": "https://praschberger.com/speedbike-ibex/",
+    "price": "$10,450 (sale)",
+    "eAssist": "Optional",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "weight": "from ~42 kg",
+    "about": "An off-road delta with independent rear suspension and a carbon backrest, fitted to the rider. E-assist is optional.",
+    "picture": "/handcycles/praschberger-speedbike-ibex.webp"
+   }
+  ]
+ },
+ {
+  "name": "PRO ACTIV",
+  "make": "PRO ACTIV",
+  "wiki": "https://wiki.ablebodied.org/books/pro-activ",
+  "handcycles": [
+   {
+    "id": "pro-activ-foxx",
+    "name": "FOXX",
+    "wiki": "https://wiki.ablebodied.org/books/pro-activ/page/pro-activ-foxx",
+    "website": "https://www.proactiv-gmbh.de/handbikes/kompaktbikes/foxx-offroad-bike/",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Tadpole",
+    "weight": "52.0 kg",
+    "about": "A full-suspension off-road tadpole you ride lying back, with 100 mm of travel in front and 140 mm in the rear and a powerful mid-drive motor. Orthotec sells the same platform in Switzerland as the OT FOXX K1.",
+    "picture": "/handcycles/pro-activ-foxx.webp"
+   },
+   {
+    "id": "pro-activ-nj1-adaptivbike",
+    "name": "NJ1 Adaptivbike",
+    "wiki": "https://wiki.ablebodied.org/books/pro-activ/page/pro-activ-nj1-adaptivbike",
+    "website": "https://www.proactiv-gmbh.de/handbikes/adaptivbikes/nj1-adaptivbike/",
+    "eAssist": "Optional",
+    "style": "Attachable",
+    "weight": "8.3 kg",
+    "about": "A light manual attachment for your own wheelchair, with a 20\" or 24\" front wheel and a choice of disc, rim or coaster brake. It can be upgraded with e-assist.",
+    "picture": "/handcycles/pro-activ-nj1-adaptivbike.webp"
+   },
+   {
+    "id": "pro-activ-nj1-e-assistant",
+    "name": "NJ1 e-assistant",
+    "wiki": "https://wiki.ablebodied.org/books/pro-activ/page/pro-activ-nj1-e-assistant",
+    "price": "€6,880 excl. VAT, adapter extra",
+    "eAssist": "Yes",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "15.9 kg (w/o battery)",
+    "maxRider": "120 kg (HD up to 200 kg)",
+    "about": "The e-assist version of the NJ1 wheelchair attachment, with a quiet hub motor that recovers energy when braking. Options for quad riders include chin-controlled electronic shifting and a back-pedal brake."
+   }
+  ]
+ },
+ {
+  "name": "Reset",
+  "make": "Reset",
+  "wiki": "https://wiki.ablebodied.org/books/reset",
+  "handcycles": [
+   {
+    "id": "reset-ranger",
+    "name": "Ranger",
+    "wiki": "https://wiki.ablebodied.org/books/reset/page/reset-ranger",
+    "website": "https://resetbike.at/ranger/",
+    "price": "After a consultation",
+    "eAssist": "Motor only",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "A-ATV",
+    "about": "An electric downhill trike you sit upright on, with a carbon seat and 195 mm of rear travel. It is driven by the motor rather than by cranks.",
+    "picture": "/handcycles/reset-ranger.webp"
+   },
+   {
+    "id": "reset-scout",
+    "name": "Scout",
+    "wiki": "https://wiki.ablebodied.org/books/reset/page/reset-scout",
+    "website": "https://resetbike.at/scout/",
+    "price": "€9,950+",
+    "eAssist": "Yes",
+    "offRoad": "Yes",
+    "suspension": "Yes",
+    "style": "Delta Off-road",
+    "about": "An e-assist delta with independent suspension, for everyday rides and trails. It has high ground clearance and a tight turning circle, and can carry your wheelchair or crutches.",
+    "picture": "/handcycles/reset-scout.webp"
+   }
+  ]
+ },
+ {
+  "name": "Rio Mobility",
+  "make": "Rio Mobility",
+  "wiki": "https://wiki.ablebodied.org/books/rio-mobility",
+  "handcycles": [
+   {
+    "id": "rio-mobility-dragonfly-20",
+    "name": "Dragonfly 2.0",
+    "wiki": "https://wiki.ablebodied.org/books/rio-mobility/page/rio-mobility-dragonfly-20",
+    "website": "https://riomobility.com/products/dragonfly",
+    "price": "$2,099",
+    "style": "Attachable",
+    "weight": "10.5 kg / 23.0 lb",
+    "maxRider": "127 kg (280 lb) incl. chair",
+    "about": "A light, compact manual attachment that turns your wheelchair into a handcycle for the road, with an 8-speed hub and a small 12.5\" wheel.",
+    "picture": "/handcycles/rio-mobility-dragonfly-20.webp"
+   },
+   {
+    "id": "rio-mobility-edragonfly-20",
+    "name": "eDragonfly 2.0",
+    "wiki": "https://wiki.ablebodied.org/books/rio-mobility/page/rio-mobility-edragonfly-20",
+    "website": "https://riomobility.com/products/edragonfly",
+    "price": "$2,599",
+    "eAssist": "Yes",
+    "style": "Attachable",
+    "weight": "14.0 kg / 31.0 lb",
+    "maxRider": "127 kg (280 lb) incl. chair",
+    "about": "The e-assist version of the Dragonfly attachment, with a 250 W motor and a range of about 12 to 15 miles.",
+    "picture": "/handcycles/rio-mobility-edragonfly-20.webp"
+   }
+  ]
+ },
+ {
+  "name": "Sun Bicycles",
+  "make": "Sun",
+  "wiki": "https://wiki.ablebodied.org/books/sun-bicycles",
+  "handcycles": [
+   {
+    "id": "sun-ht-3-hand-trike",
+    "name": "HT-3 Hand Trike",
+    "wiki": "https://wiki.ablebodied.org/books/sun-bicycles/page/sun-ht-3-hand-trike",
+    "website": "https://www.utahtrikes.com/PROD-11617622.html",
+    "price": "$1,449+",
+    "style": "Delta Recreational",
+    "weight": "59.0 lb",
+    "maxRider": "300 lb",
+    "about": "A simple recumbent hand trike with a 3-speed hub, and the lowest-priced new handcycle we have found in the US.",
+    "picture": "/handcycles/sun-ht-3-hand-trike.webp"
+   }
+  ]
+ },
+ {
+  "name": "Sunrise Medical",
+  "make": "Sunrise Medical",
+  "wiki": "https://wiki.ablebodied.org/books/sunrise-medical",
+  "handcycles": [
+   {
+    "id": "sunrise-medical-attitude-hybrid",
+    "name": "Attitude Hybrid",
+    "wiki": "https://wiki.ablebodied.org/books/sunrise-medical/page/sunrise-medical-attitude-hybrid",
+    "website": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-hybrid",
+    "price": "Dealer quote",
+    "eAssist": "Yes",
+    "style": "Attachable",
+    "weight": "19.7 kg",
+    "maxRider": "100 kg",
+    "about": "A Quickie / Empulse hybrid attachment: you crank and a 250 W motor helps, for up to 60 km, or 110 km with the larger battery.",
+    "picture": "/handcycles/sunrise-medical-attitude-hybrid.webp"
+   },
+   {
+    "id": "sunrise-medical-attitude-junior",
+    "name": "Attitude Junior",
+    "wiki": "https://wiki.ablebodied.org/books/sunrise-medical/page/sunrise-medical-attitude-junior",
+    "website": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-junior",
+    "price": "Dealer quote",
+    "style": "Attachable",
+    "weight": "14.5 kg",
+    "about": "A manual wheelchair attachment for children.",
+    "picture": "/handcycles/sunrise-medical-attitude-junior.webp"
+   },
+   {
+    "id": "sunrise-medical-attitude-manual",
+    "name": "Attitude Manual",
+    "wiki": "https://wiki.ablebodied.org/books/sunrise-medical/page/sunrise-medical-attitude-manual",
+    "website": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-manual",
+    "price": "Dealer quote",
+    "style": "Attachable",
+    "weight": "14.5 kg",
+    "about": "A manual attachment that docks to Quickie wheelchairs at four points.",
+    "picture": "/handcycles/sunrise-medical-attitude-manual.webp"
+   },
+   {
+    "id": "sunrise-medical-shark-rs",
+    "name": "Shark RS",
+    "wiki": "https://wiki.ablebodied.org/books/sunrise-medical/page/sunrise-medical-shark-rs",
+    "price": "€7,948 + VAT",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "weight": "from 12.9 kg",
+    "maxRider": "125 kg",
+    "about": "A low, light racing handcycle whose frame wraps around the rider. It may be discontinued, as Sunrise Medical's UK site lists only the Shark RT."
+   },
+   {
+    "id": "sunrise-medical-shark-rt",
+    "name": "Shark RT",
+    "wiki": "https://wiki.ablebodied.org/books/sunrise-medical/page/sunrise-medical-shark-rt",
+    "website": "https://www.sunrisemedical.co.uk/sports/rgk/sports-wheelchairs/shark-rt",
+    "price": "£7,995+",
+    "quad": "Yes",
+    "style": "Delta Road",
+    "weight": "from 14.9 kg",
+    "maxRider": "125 kg",
+    "about": "A recumbent touring handcycle for people new to handcycling. It is sold under the RGK, Quickie and Sopur names, depending on the country.",
+    "picture": "/handcycles/sunrise-medical-shark-rt.webp"
+   }
+  ]
+ },
+ {
+  "name": "Ti-Trikes",
+  "make": "Ti-Trikes",
+  "wiki": "https://wiki.ablebodied.org/books/ti-trikes",
+  "handcycles": [
+   {
+    "id": "ti-trikes-t-450-handcycle",
+    "name": "T-450 Handcycle",
+    "wiki": "https://wiki.ablebodied.org/books/ti-trikes/page/ti-trikes-t-450-handcycle",
+    "style": "Tadpole",
+    "maxRider": "450 lb incl. cargo (20\" rear); 250 lb (26\" rear)",
+    "about": "A titanium recumbent tadpole with 20 gears and a high weight limit. The retailer lists it as discontinued.",
+    "picture": "/handcycles/ti-trikes-t-450-handcycle.webp"
+   }
+  ]
+ },
+ {
+  "name": "Triride",
+  "make": "Triride",
+  "wiki": "https://wiki.ablebodied.org/books/triride",
+  "handcycles": [
+   {
+    "id": "triride-tribike-e",
+    "name": "Tribike E",
+    "wiki": "https://wiki.ablebodied.org/books/triride/page/triride-tribike-e",
+    "website": "https://www.trirideitalia.com/en/handbike/tribike-e/",
+    "price": "Dealer quote",
+    "eAssist": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "12.5 kg (transport)",
+    "about": "A hybrid attachment for your own wheelchair: you crank and an electric motor helps, for up to 100 km.",
+    "picture": "/handcycles/triride-tribike-e.webp"
+   },
+   {
+    "id": "triride-tribike-e-plus",
+    "name": "Tribike E Plus",
+    "wiki": "https://wiki.ablebodied.org/books/triride/page/triride-tribike-e-plus",
+    "website": "https://www.trirideitalia.com/en/handbike/tribike-e-plus/",
+    "price": "Dealer quote",
+    "eAssist": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "12.5 kg (transport)",
+    "about": "The Tribike E with stronger, regenerative braking.",
+    "picture": "/handcycles/triride-tribike-e-plus.webp"
+   },
+   {
+    "id": "triride-tribike-manual",
+    "name": "Tribike Manual",
+    "wiki": "https://wiki.ablebodied.org/books/triride/page/triride-tribike-manual",
+    "website": "https://www.trirideitalia.com/en/handbike/tribike-manuale/",
+    "price": "Dealer quote",
+    "eAssist": "Optional",
+    "quad": "Yes",
+    "offRoad": "Light trails",
+    "style": "Attachable",
+    "weight": "9.5 kg (transport from 7.5)",
+    "about": "A light manual wheelchair attachment with city or cross tires. It can be converted to e-assist later with Triride's Dolomite Kit, and customized for quad riders.",
+    "picture": "/handcycles/triride-tribike-manual.webp"
+   }
+  ]
+ },
+ {
+  "name": "Utah Trikes",
+  "make": "Utah Trikes",
+  "wiki": "https://wiki.ablebodied.org/books/utah-trikes",
+  "handcycles": [
+   {
+    "id": "utah-trikes-hand-and-foot-cycle",
+    "name": "Hand and Foot Cycle",
+    "wiki": "https://wiki.ablebodied.org/books/utah-trikes/page/utah-trikes-hand-and-foot-cycle",
+    "website": "https://www.utahtrikes.com/PROD-11618318.html",
+    "price": "$3,299",
+    "style": "Delta Recreational",
+    "weight": "78.0 lb",
+    "about": "A Sun HT-3 converted by Utah Trikes so you can pedal with your hands and your feet, for riders with some leg function or one weaker side.",
+    "picture": "/handcycles/utah-trikes-hand-and-foot-cycle.webp"
+   }
+  ]
+ },
+ {
+  "name": "Varna Cycles",
+  "make": "Varna",
+  "wiki": "https://wiki.ablebodied.org/books/varna-cycles",
+  "handcycles": [
+   {
+    "id": "varna-liberator",
+    "name": "Liberator",
+    "wiki": "https://wiki.ablebodied.org/books/varna-cycles/page/varna-liberator",
+    "website": "https://www.varnacycles.com/products",
+    "price": "CA$3,150",
+    "style": "Delta Road",
+    "weight": "50 lb (varies)",
+    "about": "A steel recumbent with an adjustable molded seat and a lifetime frame warranty.",
+    "picture": "/handcycles/varna-liberator.webp"
+   },
+   {
+    "id": "varna-ii",
+    "name": "Varna II",
+    "wiki": "https://wiki.ablebodied.org/books/varna-cycles/page/varna-ii",
+    "website": "https://www.varnacycles.com/products",
+    "price": "CA$3,800",
+    "style": "Delta Recreational",
+    "weight": "39.0 lb",
+    "maxRider": "250 lb",
+    "about": "A semi-recumbent steel handcycle for riders from 4'5\" to 6'5\", with a youth version.",
+    "picture": "/handcycles/varna-ii.webp"
+   }
+  ]
+ }
+]
