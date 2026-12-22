@@ -313,7 +313,9 @@ function finished(title: string, say: string, byEmail?: Update) {
   }
   form.hidden = true;
   after.hidden = false;
-  heading.focus();
+  // At once: the page is suddenly shorter, and a smooth scroll from its foot can stop short.
+  after.scrollIntoView({ behavior: 'instant' });
+  heading.focus({ preventScroll: true });
 }
 
 form.addEventListener('submit', async (event) => {
