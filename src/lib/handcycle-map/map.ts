@@ -1,6 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   type GeoJSONSource,
+  LngLatBounds,
   Map as MapLibreMap,
   type MapMouseEvent,
   Marker,
@@ -25,6 +26,7 @@ import {
   featuresOf,
   foldByState,
   gather,
+  hasHandcycle,
   isPlaced,
   type Organization,
   STATES_APART_FROM,
@@ -67,11 +69,14 @@ const panelBack = find<HTMLButtonElement>('panel-back');
 
 const types = new Set<string>(TYPES.map((type) => type.id));
 const offers = new Set<string>();
+const handcycle = find<HTMLSelectElement>('handcycle');
 
 function shown(): Organization[] {
   return ORGANIZATIONS.filter(
     (o) =>
-      types.has(o.type) && [...offers].every((offer) => o.offers?.some((each) => each === offer)),
+      types.has(o.type) &&
+      [...offers].every((offer) => o.offers?.some((each) => each === offer)) &&
+      (!handcycle.value || hasHandcycle(o, handcycle.value)),
   );
 }
 
@@ -142,15 +147,16 @@ function details(o: Organization): HTMLElement {
     row.append(...o.offers.map((offer) => element('span', 'offer', words[offer])));
     made.append(row);
   }
+  if (o.cycling) made.append(element('p', '', o.cycling));
   if (o.about) made.append(element('p', '', o.about));
   made.append(
     ...fact(o.type === 'program' ? 'Handcycles they have' : 'Handcycles', o.handcycles ?? []),
     ...fact(o.handcycles?.length ? 'Also makes' : 'Makes', o.makes ?? []),
   );
   const links = element('p', 'links');
+  if (o.wiki) links.append(link(o.wiki, 'Wiki page'));
   if (o.website) links.append(link(o.website, 'Website'));
   if (o.phone) links.append(link(`tel:${o.phone.replace(/[^\d+]/g, '')}`, `Call ${o.phone}`));
-  if (o.wiki) links.append(link(o.wiki, 'On the wiki'));
   if (isPlaced(o)) {
     const query = o.exact ? `${o.name}, ${where}` : `${o.name}, ${cityOf(o)}`;
     links.append(
@@ -287,6 +293,16 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-type], 
     filter();
   });
 }
+
+handcycle.addEventListener('change', () => {
+  filter();
+  // Nobody with it in view: show where they are.
+  const [first] = placed;
+  if (!map || !first || inView().length > 0) return;
+  const around = new LngLatBounds();
+  for (const o of placed) around.extend([o.longitude, o.latitude]);
+  map.fitBounds(around, { padding: 64, maxZoom: 8, linear: true });
+});
 
 areaButton.addEventListener('click', () => {
   open({ ...several(inView()), note: 'In the part of the map you are looking at.' }, areaButton);

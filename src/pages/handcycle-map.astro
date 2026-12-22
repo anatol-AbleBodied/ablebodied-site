@@ -2,6 +2,7 @@
 import '@fontsource-variable/roboto/index.css';
 import data from '../data/handcycle-map.json';
 import { TYPES } from '../lib/handcycle-map/layers';
+import { hasHandcycle, isOf, type Organization } from '../lib/handcycle-map/places';
 import { SITE } from '../lib/site';
 
 /** Fills its window with the map, so it can also be framed on wiki.ablebodied.org. */
@@ -13,6 +14,17 @@ const counted = TYPES.map((type) => ({
   ...type,
   count: data.filter((organization) => organization.type === type.id).length,
 }));
+const organizations = data as Organization[];
+const brands = [...new Set(organizations.flatMap(({ brand }) => brand ?? []))].sort();
+/** Models at a program. A version of a listed one is found with it, a make alone among the makes. */
+const named = [
+  ...new Set(organizations.flatMap((o) => (o.type === 'program' ? (o.handcycles ?? []) : []))),
+]
+  .filter((name) => !brands.includes(name))
+  .sort();
+const models = named.filter((name) => !named.some((other) => other !== name && isOf(name, other)));
+const having = (name: string) =>
+  organizations.filter((organization) => hasHandcycle(organization, name)).length;
 const offers = [
   { id: 'lessons', label: 'Lessons' },
   { id: 'rentals', label: 'Rentals' },
@@ -61,6 +73,15 @@ const offers = [
           ))
         }
       </div>
+      <select id="handcycle" aria-label="Handcycle" autocomplete="off">
+        <option value="">Any handcycle</option>
+        <optgroup label="Models at programs that list them">
+          {models.map((name) => <option value={name}>{`${name} (${having(name)})`}</option>)}
+        </optgroup>
+        <optgroup label="All from one maker">
+          {brands.map((name) => <option value={name}>{`${name} (${having(name)})`}</option>)}
+        </optgroup>
+      </select>
     </div>
     <main>
       <div id="map"></div>
@@ -215,6 +236,17 @@ const offers = [
   .dot svg {
     width: 15px;
     height: 15px;
+  }
+  select {
+    min-height: 40px;
+    max-width: 100%;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    /* 16px: iOS zooms in on anything smaller. */
+    font: inherit;
+    color: var(--ink);
   }
   .count {
     color: var(--soft);
