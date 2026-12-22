@@ -53,7 +53,8 @@ and needs no key.
 https://ablebodied.org/update/ is where people send changes to an organization
 or a handcycle. Answers become rows in the "Form updates" tab of the handcycling
 spreadsheet, for somebody to check; nothing on the wiki or map changes by
-itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one.
+itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one, and
+`?name=...` on an organization that has a wiki page but isn't on the map.
 
 - **Saving answers**: `scripts/update-form.gs` runs in the spreadsheet (the
   steps are at its top). Its address goes in `updateForm` in `src/lib/site.ts`.
