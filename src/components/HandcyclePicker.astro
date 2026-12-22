@@ -21,7 +21,10 @@ const facts = (one: Maker['handcycles'][number]) =>
       ? 'e-assist'
       : one.eAssist === 'Optional'
         ? 'optional e-assist'
-        : one.eAssist?.toLowerCase(),
+        : one.eAssist === 'Motor only'
+          ? 'motor only'
+          : '',
+    one.quad === 'Yes' ? 'quad options' : '',
   ]
     .filter(Boolean)
     .join(' · ');

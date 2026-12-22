@@ -5,6 +5,7 @@
 import organizations from '../../data/handcycle-map.json';
 import details from '../../data/organization-details.json';
 import type { Organization } from '../handcycle-map/places';
+import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
 import { picker } from './picker';
 
@@ -63,7 +64,10 @@ const ORGANIZATIONS = (organizations as Organization[])
   })
   .sort((a, b) => a.organization.name.localeCompare(b.organization.name));
 
-const handcycles = picker(get('handcycles'));
+const asks = asker({ eAssist: get<HTMLInputElement>('o-eAssist'), quads: get<HTMLInputElement>('o-quads') }, () =>
+  handcycles.chosen(),
+);
+const handcycles = picker(get('handcycles'), asks.write, asks.ask);
 const handcycle = picker(get('handcycle'), () => {
   const [name] = handcycle.chosen();
   if (name) editHandcycle(name);
@@ -81,7 +85,10 @@ function start(kind: About, subject: Omit<Subject, 'before'>, values: Values, sa
     else field.value = String(value);
     field.removeAttribute('aria-invalid');
   }
-  if (kind === 'Organization') handcycles.choose(subject.handcycles);
+  if (kind === 'Organization') {
+    asks.start(subject.handcycles);
+    handcycles.choose(subject.handcycles);
+  }
   const before = Object.fromEntries(fieldsOf(kind).map((field) => [field.name, valueOf(field)]));
   subjects[kind] = { ...subject, before };
   const found = sections[kind].querySelector('.found');
