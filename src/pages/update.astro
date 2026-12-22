@@ -15,6 +15,8 @@ interface Field {
   /** Across both columns. */
   wide?: boolean;
   hint?: string;
+  /** Lines of text, this many to start with. */
+  rows?: number;
   /** Suggestions: other text is allowed. */
   list?: string[];
   /** Only these. */
@@ -31,11 +33,16 @@ const organization: Field[] = [
   { name: 'website', label: 'Website', type: 'url' },
   { name: 'phone', label: 'Phone', type: 'tel' },
   { name: 'publicEmail', label: 'Public e-mail', type: 'email' },
-  { name: 'social', label: 'Social media links' },
+  { name: 'page', label: 'Handcycling page', type: 'url', hint: 'The page about their handcycling, if they have one' },
+  { name: 'calendar', label: 'Events calendar', type: 'url' },
   { name: 'street', label: 'Street address', wide: true },
   { name: 'city', label: 'City' },
   { name: 'region', label: 'State or province' },
   { name: 'country', label: 'Country' },
+  { name: 'locations', label: 'Other places with lessons or handcycles', wide: true, rows: 2, hint: 'Such as Sebastopol, CA' },
+  { name: 'prices', label: 'Prices', rows: 3, hint: 'Of lessons, rentals and membership' },
+  { name: 'hours', label: 'Hours', rows: 3 },
+  { name: 'social', label: 'Social media links', wide: true, rows: 3, hint: 'One on each line' },
 ];
 const handcycle: Field[] = [
   { name: 'maker', label: 'Manufacturer', list: MAKERS.map((maker) => maker.name), required: true },
@@ -98,11 +105,23 @@ const handcycle: Field[] = [
             <label for="o-others">Any handcycles that aren’t in the list?</label>
             <input id="o-others" name="others" data-label="Other handcycles" type="text" />
           </div>
+          <div class="fields">
+            <div class="field">
+              <label for="o-eAssist">Which ones have e-assist?</label>
+              <input id="o-eAssist" name="eAssist" data-label="With e-assist" type="text" />
+            </div>
+            <div class="field">
+              <label for="o-quads">Which ones are adapted for quads?</label>
+              <input id="o-quads" name="quads" data-label="Adapted for quads" type="text" />
+            </div>
+          </div>
           <fieldset class="offers">
             <legend>What they offer</legend>
-            <label><input type="checkbox" name="lessons" data-label="Lessons" /> Lessons</label>
-            <label><input type="checkbox" name="rentals" data-label="Rentals" /> Rentals</label>
-            <label><input type="checkbox" name="events" data-label="Events" /> Handcycle events</label>
+            <label><input type="checkbox" name="lessons" data-label="Lessons" /> Lessons, one to one or in a group</label>
+            <label><input type="checkbox" name="rentals" data-label="Rentals" /> Handcycles to rent or borrow</label>
+            <label><input type="checkbox" name="events" data-label="Events" /> Events with handcycles</label>
+            <label><input type="checkbox" name="sells" data-label="Sells handcycles" /> Handcycles for sale</label>
+            <label><input type="checkbox" name="members" data-label="Members only" /> Handcycles for members only</label>
           </fieldset>
           <h2>Details</h2>
           <div class="fields">
@@ -114,9 +133,15 @@ const handcycle: Field[] = [
                     <option value="">Not sure</option>
                     {field.options.map((option) => <option>{option}</option>)}
                   </select>
+                ) : field.rows ? (
+                  <textarea id={`o-${field.name}`} name={field.name} data-label={field.label} rows={field.rows} aria-describedby={field.hint && `o-${field.name}-hint`} />
                 ) : (
-                  <input id={`o-${field.name}`} name={field.name} data-label={field.label} type={field.type ?? 'text'} required={field.required} />
+                  <input
+                    id={`o-${field.name}`} name={field.name} data-label={field.label} type={field.type ?? 'text'}
+                    required={field.required} aria-describedby={field.hint && `o-${field.name}-hint`}
+                  />
                 )}
+                {field.hint && <small id={`o-${field.name}-hint`}>{field.hint}</small>}
               </div>
             ))}
             <div class="field wide">

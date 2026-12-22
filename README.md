@@ -61,7 +61,9 @@ itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one.
 - **Handcycles and pictures** come from the wiki. After adding some there, run
   `pnpm handcycles` and commit what it changes. The manufacturers listed first
   are at the top of `scripts/handcycles.mjs`.
-- **Organizations** are the map's.
+- **Organizations** are the map's. What only their wiki pages say (prices, hours,
+  social media and so on) comes from there: run `pnpm organizations` and commit
+  what it changes.
 
 ## Old addresses
 

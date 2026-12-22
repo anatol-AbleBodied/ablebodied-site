@@ -1,5 +1,6 @@
 /** Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one. */
 import organizations from '../../data/handcycle-map.json';
+import details from '../../data/organization-details.json';
 import type { Organization } from '../handcycle-map/places';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
 import { picker } from './picker';
@@ -116,6 +117,7 @@ function editOrganization(organization: Organization) {
     'Organization',
     { id, wiki, handcycles: listed },
     {
+      ...(details as Record<string, Values>)[id],
       name,
       type: TYPES[type],
       website: organization.website ?? '',
