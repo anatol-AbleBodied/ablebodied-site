@@ -1,0 +1,440 @@
+import 'maplibre-gl/dist/maplibre-gl.css';
+import {
+  type GeoJSONSource,
+  Map as MapLibreMap,
+  type MapMouseEvent,
+  Marker,
+  setWorkerUrl,
+} from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import data from '../../data/handcycle-map.json';
+import {
+  addLayers,
+  fitSpread,
+  LAYER_IDS,
+  pick,
+  SOURCE,
+  STATE_HEIGHT,
+  STATE_REACH,
+  STATE_SOURCE,
+  STATE_WIDTH,
+  TYPES,
+} from './layers';
+import {
+  apart,
+  featuresOf,
+  foldByState,
+  gather,
+  isPlaced,
+  type Organization,
+  STATES_APART_FROM,
+  STATES_FROM,
+  spotsOf,
+} from './places';
+
+/**
+ * The handcycle map's page: the map, its filters and its panel. Works like the
+ * SCI Club's (TheSciClub, src/routes/map/club-map.tsx), for organizations only.
+ */
+
+setWorkerUrl(workerUrl);
+
+const ORGANIZATIONS = [...(data as Organization[])].sort((a, b) => a.name.localeCompare(b.name));
+const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const LOWER_48: [number, number, number, number] = [-125, 24.5, -66.9, 49.5];
+/** Half a 44px target around a tap. */
+const REACH = 22;
+
+const framed = window.self !== window.top;
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const find = <T extends HTMLElement>(id: string): T => {
+  const element = document.getElementById(id);
+  if (!element) throw new Error(`No #${id}`);
+  return element as T;
+};
+const mapBox = find('map');
+const areaButton = find<HTMLButtonElement>('area');
+const unplacedButton = find<HTMLButtonElement>('unplaced');
+const locateButton = find<HTMLButtonElement>('locate');
+const notice = find('notice');
+const panel = find('panel');
+const panelTitle = find('panel-title');
+const panelBody = find('panel-body');
+const panelBack = find<HTMLButtonElement>('panel-back');
+
+// What the filters keep.
+
+const types = new Set<string>(TYPES.map((type) => type.id));
+const offers = new Set<string>();
+
+function shown(): Organization[] {
+  return ORGANIZATIONS.filter(
+    (o) =>
+      types.has(o.type) && [...offers].every((offer) => o.offers?.some((each) => each === offer)),
+  );
+}
+
+let placed = shown().filter(isPlaced);
+
+// The panel: one place, everything at a tapped spot, or a list.
+
+interface View {
+  title: string;
+  organizations: Organization[];
+  /** Said above the list. */
+  note?: string;
+}
+let views: View[] = [];
+/** The map could not be shown: the panel is the page. */
+let noMap = false;
+/** What to give the keyboard back to. */
+let openedFrom: HTMLElement | null = null;
+
+function element<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className = '',
+  text = '',
+): HTMLElementTagNameMap[K] {
+  const made = document.createElement(tag);
+  if (className) made.className = className;
+  if (text) made.textContent = text;
+  return made;
+}
+
+function link(href: string, text: string): HTMLAnchorElement {
+  const made = element('a', '', text);
+  made.href = href;
+  if (href.startsWith('http')) {
+    made.target = '_blank';
+    made.rel = 'noopener';
+  }
+  return made;
+}
+
+const typeOf = (o: Organization) => TYPES.find((type) => type.id === o.type) ?? TYPES[0];
+const cityOf = (o: Organization) =>
+  [o.city, o.region, o.country === 'USA' ? '' : o.country].filter(Boolean).join(', ');
+
+function tag(o: Organization): HTMLElement {
+  const made = element('span', 'tag', typeOf(o).one);
+  made.style.setProperty('--type', typeOf(o).color);
+  return made;
+}
+
+function fact(label: string, items: string[]): HTMLElement[] {
+  if (items.length === 0) return [];
+  const list = element('ul', 'facts');
+  list.append(...items.map((item) => element('li', '', item)));
+  return [element('h3', '', label), list];
+}
+
+function details(o: Organization): HTMLElement {
+  const made = element('div', 'details');
+  made.append(tag(o));
+  const where = [o.street, cityOf(o)].filter(Boolean).join(', ');
+  if (where) made.append(element('p', '', where));
+  if (isPlaced(o) && !o.exact)
+    made.append(element('p', 'small', 'The pin shows the town, not the address.'));
+  const words = { lessons: 'Lessons', rentals: 'Rentals', events: 'Rides and events' };
+  if (o.offers?.length) {
+    const row = element('p', 'offers');
+    row.append(...o.offers.map((offer) => element('span', 'offer', words[offer])));
+    made.append(row);
+  }
+  if (o.about) made.append(element('p', '', o.about));
+  made.append(
+    ...fact(o.type === 'program' ? 'Handcycles they have' : 'Handcycles', o.handcycles ?? []),
+    ...fact(o.handcycles?.length ? 'Also makes' : 'Makes', o.makes ?? []),
+  );
+  const links = element('p', 'links');
+  if (o.website) links.append(link(o.website, 'Website'));
+  if (o.phone) links.append(link(`tel:${o.phone.replace(/[^\d+]/g, '')}`, `Call ${o.phone}`));
+  if (o.wiki) links.append(link(o.wiki, 'On the wiki'));
+  if (isPlaced(o)) {
+    const query = o.exact ? `${o.name}, ${where}` : `${o.name}, ${cityOf(o)}`;
+    links.append(
+      link(
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`,
+        'Directions',
+      ),
+    );
+  }
+  if (links.childElementCount > 0) made.append(links);
+  return made;
+}
+
+function row(o: Organization): HTMLElement {
+  const made = element('li');
+  const button = element('button', 'row');
+  button.type = 'button';
+  button.append(element('strong', '', o.name), tag(o));
+  const city = cityOf(o);
+  if (city) button.append(element('span', 'small', city));
+  button.addEventListener('click', () => {
+    views.push({ title: o.name, organizations: [o] });
+    draw();
+  });
+  made.append(button);
+  return made;
+}
+
+function draw(focus = true): void {
+  const view = views.at(-1);
+  panel.hidden = !view;
+  panelBack.hidden = views.length < 2;
+  if (!view) {
+    if (openedFrom?.isConnected && !openedFrom.hidden) openedFrom.focus({ preventScroll: true });
+    openedFrom = null;
+    return;
+  }
+  panelTitle.textContent = view.title;
+  const [only] = view.organizations;
+  if (only && view.organizations.length === 1 && view.title === only.name) {
+    panelBody.replaceChildren(details(only));
+  } else {
+    const list = element('ul', 'rows');
+    list.append(...view.organizations.map(row));
+    panelBody.replaceChildren(...(view.note ? [element('p', 'small', view.note)] : []), list);
+  }
+  panelBody.scrollTop = 0;
+  if (focus) panelTitle.focus({ preventScroll: true });
+}
+
+function open(view: View, from: HTMLElement | null): void {
+  views = [view];
+  openedFrom = from;
+  draw();
+}
+
+function close(focus = true): void {
+  // With no map, the list stays.
+  views = noMap ? [{ title: 'Handcycling organizations', organizations: shown() }] : [];
+  draw(focus);
+}
+
+const several = (organizations: Organization[]): View => {
+  const [only] = organizations;
+  return only && organizations.length === 1
+    ? { title: only.name, organizations }
+    : { title: `${organizations.length} organizations`, organizations };
+};
+
+find('panel-close').addEventListener('click', () => close());
+panelBack.addEventListener('click', () => {
+  views.pop();
+  draw();
+});
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && views.length > 0) close();
+});
+
+// The filters, the button that counts what is in view, and the list of the rest.
+
+let map: MapLibreMap | null = null;
+/** Set once the style is in and the pins can be drawn. */
+let ready = false;
+let farZoom = STATES_APART_FROM;
+
+const inView = (): Organization[] => {
+  if (!map) return placed;
+  const bounds = map.getBounds();
+  return placed.filter((o) => bounds.contains([o.longitude, o.latitude]));
+};
+
+function count(): void {
+  const here = inView().length;
+  areaButton.textContent =
+    here === 0
+      ? 'No organizations in this area'
+      : `${here} ${here === 1 ? 'organization' : 'organizations'} in this area`;
+  areaButton.disabled = here === 0;
+}
+
+function drawPins(): void {
+  if (!map || !ready) return;
+  const features = featuresOf(spotsOf(placed));
+  map.getSource<GeoJSONSource>(SOURCE)?.setData(features);
+  const states = foldByState(features);
+  map
+    .getSource<GeoJSONSource>(STATE_SOURCE)
+    ?.setData(
+      farZoom < STATES_FROM
+        ? gather(states, farZoom, STATE_WIDTH, STATE_HEIGHT)
+        : apart(states, farZoom, STATE_WIDTH, STATE_HEIGHT, STATE_REACH),
+    );
+}
+
+function filter(): void {
+  const kept = shown();
+  placed = kept.filter(isPlaced);
+  const rest = kept.length - placed.length;
+  unplacedButton.hidden = rest === 0;
+  unplacedButton.textContent = `Not on the map (${rest})`;
+  // The keyboard stays on the filter just pressed.
+  openedFrom = null;
+  close(false);
+  drawPins();
+  count();
+}
+
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-type], [data-offer]')) {
+  const { type, offer } = button.dataset;
+  const [chosen, value] = type ? [types, type] : [offers, offer ?? ''];
+  button.addEventListener('click', () => {
+    if (!chosen.delete(value)) chosen.add(value);
+    button.setAttribute('aria-pressed', String(chosen.has(value)));
+    filter();
+  });
+}
+
+areaButton.addEventListener('click', () => {
+  open({ ...several(inView()), note: 'In the part of the map you are looking at.' }, areaButton);
+});
+unplacedButton.addEventListener('click', () => {
+  open(
+    {
+      title: 'Not on the map',
+      note: 'We couldn’t confirm where these are based.',
+      organizations: shown().filter((o) => !isPlaced(o)),
+    },
+    unplacedButton,
+  );
+});
+
+// The map.
+
+function say(text: string): void {
+  notice.textContent = text;
+  notice.hidden = !text;
+}
+
+/** No WebGL2, or no answer from the map's server: everything it would show, as a list. */
+function listInstead(): void {
+  noMap = true;
+  document.body.classList.add('no-map');
+  say('The map can’t be shown just now, so here is the list.');
+  close(false);
+}
+
+function start(): void {
+  try {
+    map = new MapLibreMap({
+      container: mapBox,
+      style: STYLE,
+      bounds: LOWER_48,
+      fitBoundsOptions: { padding: 12 },
+      minZoom: 1,
+      maxZoom: 18,
+      maxPitch: 0,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      rollEnabled: false,
+      renderWorldCopies: false,
+      attributionControl: false,
+      // On the wiki's page, scrolling past the map must not zoom it.
+      cooperativeGestures: framed,
+      reduceMotion: still,
+      fadeDuration: still ? 0 : 300,
+      locale: { 'Map.Title': 'Map of handcycling organizations' },
+    });
+  } catch {
+    listInstead();
+    return;
+  }
+  const made = map;
+  made.on('error', ({ error }) => {
+    if (!ready && !noMap && 'url' in error && error.url === STYLE) listInstead();
+  });
+  made.touchZoomRotate.disableRotation();
+  made.keyboard.disableRotation();
+  made.once('style.load', () => {
+    addLayers(made);
+    ready = true;
+    moved();
+    drawPins();
+  });
+
+  const moved = () => {
+    count();
+    const zoom = Math.min(Math.floor(made.getZoom() * 2) / 2, STATES_APART_FROM);
+    if (zoom === farZoom) return;
+    farZoom = zoom;
+    drawPins();
+  };
+  made.on('moveend', moved);
+  made.on('resize', count);
+  made.on('movestart', () => {
+    if (!noMap) say('');
+  });
+
+  const near = ({ x, y }: { x: number; y: number }) =>
+    ready
+      ? made.queryRenderedFeatures(
+          [
+            [x - REACH, y - REACH],
+            [x + REACH, y + REACH],
+          ],
+          { layers: LAYER_IDS },
+        )
+      : [];
+  made.on('click', (event: MapMouseEvent) => {
+    const hits = near(event.point);
+    if (hits.length === 0) {
+      close();
+      return;
+    }
+    // A bubble of places apart zooms in around them; one place opens the panel.
+    pick(made, hits)
+      .then(({ keys, spread, atLeast }) => {
+        if (spread) {
+          close();
+          fitSpread(made, spread, atLeast);
+          return;
+        }
+        const here = placed.filter((o) => keys.has(`${o.latitude},${o.longitude}`));
+        if (here.length > 0) open(several(here), made.getCanvas());
+      })
+      .catch(() => undefined);
+  });
+  let pointing = 0;
+  made.on('mousemove', (event: MapMouseEvent) => {
+    pointing ||= requestAnimationFrame(() => {
+      pointing = 0;
+      made.getCanvas().style.cursor = near(event.point).length > 0 ? 'pointer' : '';
+    });
+  });
+
+  find('zoom-in').addEventListener('click', () => made.easeTo({ zoom: made.getZoom() + 1 }));
+  find('zoom-out').addEventListener('click', () => made.easeTo({ zoom: made.getZoom() - 1 }));
+
+  // Inside another site's page the browser allows it only if that page does.
+  const policy = (
+    document as Document & { featurePolicy?: { allowsFeature: (name: string) => boolean } }
+  ).featurePolicy;
+  locateButton.hidden =
+    !('geolocation' in navigator) || (framed && !policy?.allowsFeature('geolocation'));
+  let here: Marker | null = null;
+  locateButton.addEventListener('click', () => {
+    say('Finding where you are…');
+    // Kept in this page only: never sent, never stored.
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        say('');
+        const at: [number, number] = [coords.longitude, coords.latitude];
+        here ??= new Marker({ element: element('div', 'here') }).setLngLat(at).addTo(made);
+        here.setLngLat(at);
+        made.easeTo({ center: at, zoom: Math.max(made.getZoom(), 8) });
+      },
+      () => {
+        say('Couldn’t find where you are. You can move the map by hand.');
+      },
+      { timeout: 10000, maximumAge: 60000 },
+    );
+  });
+}
+
+find('larger').hidden = !framed;
+filter();
+start();
