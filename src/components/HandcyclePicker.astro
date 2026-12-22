@@ -1,0 +1,95 @@
+---
+import { MAKERS, fullName, unknownModel, type Maker } from '../lib/update-form/catalog';
+
+/** A drop-down of every handcycle with its picture, by manufacturer. src/lib/update-form/picker.ts runs it. */
+interface Props {
+  id: string;
+  /** Tick any number, or choose one. */
+  many?: boolean;
+  label: string;
+}
+const { id, many = false, label } = Astro.props;
+const groups: { title?: string; makers: Maker[] }[] = [
+  { makers: MAKERS.filter((maker) => maker.first) },
+  { title: 'Other manufacturers', makers: MAKERS.filter((maker) => !maker.first) },
+];
+const type = many ? 'checkbox' : 'radio';
+const facts = (one: Maker['handcycles'][number]) =>
+  [
+    one.style,
+    one.eAssist === 'Yes'
+      ? 'e-assist'
+      : one.eAssist === 'Optional'
+        ? 'optional e-assist'
+        : one.eAssist?.toLowerCase(),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+---
+
+<div class="picker" id={id} data-label={label}>
+  <button type="button" class="open" aria-expanded="false" aria-controls={`${id}-list`}>
+    <span class="open-text">{label}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+  </button>
+  <div class="list" id={`${id}-list`} hidden>
+    <div class="search">
+      <input type="search" aria-label="Search handcycles" placeholder="Search by model or manufacturer" autocomplete="off" />
+    </div>
+    <div class="scroll">
+      {
+        groups.map(({ title, makers }) => {
+          const inside = makers.map((maker) => (
+            <details class="maker" open={!title}>
+              <summary>
+                <span>{maker.name}</span>
+                <span class="ticked" />
+              </summary>
+              <div class="tiles">
+                {maker.handcycles.map((one) => (
+                  <label class="tile" data-find={`${maker.name} ${one.name} ${one.style ?? ''}`.toLowerCase()}>
+                    <input type={type} name={`${id}-choice`} value={fullName(maker, one)} data-id={one.id} />
+                    {one.picture ? (
+                      <img src={one.picture} alt="" width="320" height="240" loading="lazy" />
+                    ) : (
+                      <span class="no-picture">No picture yet</span>
+                    )}
+                    <span class="words">
+                      <strong>{one.name}</strong>
+                      <small>{facts(one)}</small>
+                    </span>
+                  </label>
+                ))}
+                {many && (
+                  <label class="tile unknown" data-find={maker.name.toLowerCase()}>
+                    <input type="checkbox" name={`${id}-choice`} value={unknownModel(maker)} />
+                    <span class="words">
+                      <strong>Not sure which model</strong>
+                      <small>or another {maker.name}</small>
+                    </span>
+                  </label>
+                )}
+              </div>
+            </details>
+          ));
+          return title ? (
+            <details class="others">
+              <summary>
+                <span>
+                  {title} <small>({makers.length})</small>
+                </span>
+                <span class="ticked" />
+              </summary>
+              {inside}
+            </details>
+          ) : (
+            inside
+          );
+        })
+      }
+      <p class="none" hidden>No handcycle by that name.</p>
+    </div>
+    {many && <div class="foot"><button type="button" class="done">Done</button></div>}
+  </div>
+  {many && <ul class="chosen" aria-label="Chosen handcycles" />}
+</div>

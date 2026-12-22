@@ -1,0 +1,612 @@
+---
+import Base from '../layouts/Base.astro';
+import HandcyclePicker from '../components/HandcyclePicker.astro';
+import { MAKERS } from '../lib/update-form/catalog';
+import { SITE } from '../lib/site';
+
+const styles = [...new Set(MAKERS.flatMap((maker) => maker.handcycles.map((one) => one.style)))]
+  .filter((style) => style !== undefined)
+  .sort();
+interface Field {
+  name: string;
+  label: string;
+  type?: 'url' | 'tel' | 'email';
+  required?: boolean;
+  /** Across both columns. */
+  wide?: boolean;
+  hint?: string;
+  /** Suggestions: other text is allowed. */
+  list?: string[];
+  /** Only these. */
+  options?: string[];
+}
+const organization: Field[] = [
+  { name: 'name', label: 'Name', wide: true, required: true },
+  {
+    name: 'type',
+    label: 'What it is',
+    wide: true,
+    options: ['Handcycling program', 'Handcycle maker', 'Maker of other adaptive equipment'],
+  },
+  { name: 'website', label: 'Website', type: 'url' },
+  { name: 'phone', label: 'Phone', type: 'tel' },
+  { name: 'publicEmail', label: 'Public e-mail', type: 'email' },
+  { name: 'social', label: 'Social media links' },
+  { name: 'street', label: 'Street address', wide: true },
+  { name: 'city', label: 'City' },
+  { name: 'region', label: 'State or province' },
+  { name: 'country', label: 'Country' },
+];
+const handcycle: Field[] = [
+  { name: 'maker', label: 'Manufacturer', list: MAKERS.map((maker) => maker.name), required: true },
+  { name: 'model', label: 'Model', required: true },
+  { name: 'style', label: 'Style', options: styles },
+  { name: 'price', label: 'Price', hint: 'With the currency, such as $5,999' },
+  { name: 'eAssist', label: 'E-assist', options: ['No', 'Yes', 'Optional', 'Motor only'] },
+  { name: 'quad', label: 'Options for quads', options: ['No', 'Yes'] },
+  { name: 'offRoad', label: 'Off-road', options: ['No', 'Light trails', 'Optional', 'Yes'] },
+  { name: 'suspension', label: 'Suspension', options: ['No', 'Optional', 'Yes'] },
+  { name: 'weight', label: 'Weight' },
+  { name: 'maxRider', label: 'Max rider weight' },
+  { name: 'website', label: 'Product page', type: 'url', wide: true },
+  {
+    name: 'photo',
+    label: 'Link to a better picture',
+    type: 'url',
+    wide: true,
+    hint: 'One we may use, such as from the maker’s site or a shared photo',
+  },
+];
+---
+
+<Base
+  title="Update the handcycling wiki"
+  description="Tell us what has changed at a handcycling organization or with a handcycle, so the Able Bodied Wiki and map stay right."
+>
+  <div class="page">
+    <h1>Update the wiki and map</h1>
+    <p>
+      Tell us what’s new or wrong. We check every update before it goes on the
+      <a href={SITE.wiki}>Able Bodied Wiki</a> and the <a href="/handcycle-map/">handcycling map</a>.
+    </p>
+
+    <noscript><p><b>This form needs JavaScript turned on.</b> You can also write to {SITE.email}.</p></noscript>
+
+    <form id="update" data-endpoint={SITE.updateForm} data-email={SITE.email} novalidate hidden>
+      <fieldset class="kinds">
+        <legend>What are you updating?</legend>
+        <label><input type="radio" name="about" value="Organization" checked /> An organization</label>
+        <label><input type="radio" name="about" value="Handcycle" /> A handcycle</label>
+      </fieldset>
+
+      <section data-about="Organization">
+        <div class="field combo">
+          <label for="which">Which organization?</label>
+          <input
+            id="which" type="text" role="combobox" autocomplete="off" aria-expanded="false"
+            aria-controls="which-list" aria-autocomplete="list" placeholder="Type a name, city or state"
+          />
+          <ul id="which-list" role="listbox" aria-label="Organizations" hidden></ul>
+        </div>
+        <div class="rest" hidden>
+          <p class="found"></p>
+          <div class="field" id="have">
+            <span class="name">Handcycles they have</span>
+            <HandcyclePicker id="handcycles" many label="Choose handcycles" />
+          </div>
+          <div class="field">
+            <label for="o-others">Any handcycles that aren’t in the list?</label>
+            <input id="o-others" name="others" data-label="Other handcycles" type="text" />
+          </div>
+          <fieldset class="offers">
+            <legend>What they offer</legend>
+            <label><input type="checkbox" name="lessons" data-label="Lessons" /> Lessons</label>
+            <label><input type="checkbox" name="rentals" data-label="Rentals" /> Rentals</label>
+            <label><input type="checkbox" name="events" data-label="Events" /> Handcycle events</label>
+          </fieldset>
+          <h2>Details</h2>
+          <div class="fields">
+            {organization.map((field) => (
+              <div class:list={['field', { wide: field.wide }]}>
+                <label for={`o-${field.name}`}>{field.label}</label>
+                {field.options ? (
+                  <select id={`o-${field.name}`} name={field.name} data-label={field.label}>
+                    <option value="">Not sure</option>
+                    {field.options.map((option) => <option>{option}</option>)}
+                  </select>
+                ) : (
+                  <input id={`o-${field.name}`} name={field.name} data-label={field.label} type={field.type ?? 'text'} required={field.required} />
+                )}
+              </div>
+            ))}
+            <div class="field wide">
+              <label for="o-about">About it</label>
+              <textarea id="o-about" name="description" data-label="About" rows="5"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-about="Handcycle" hidden>
+        <div class="field">
+          <span class="name">Which handcycle?</span>
+          <HandcyclePicker id="handcycle" label="Choose a handcycle" />
+          <button type="button" class="link" id="new-handcycle">It isn’t in the list: add a new one</button>
+        </div>
+        <div class="rest" hidden>
+          <p class="found"></p>
+          <div class="fields">
+            {handcycle.map((field) => (
+              <div class:list={['field', { wide: field.wide }]}>
+                <label for={`h-${field.name}`}>{field.label}</label>
+                {field.options ? (
+                  <select id={`h-${field.name}`} name={field.name} data-label={field.label}>
+                    <option value="">Not listed</option>
+                    {field.options.map((option) => <option>{option}</option>)}
+                  </select>
+                ) : (
+                  <input
+                    id={`h-${field.name}`} name={field.name} data-label={field.label} type={field.type ?? 'text'}
+                    required={field.required} list={field.list && `h-${field.name}-list`}
+                    aria-describedby={field.hint && `h-${field.name}-hint`}
+                  />
+                )}
+                {field.list && <datalist id={`h-${field.name}-list`}>{field.list.map((one) => <option value={one} />)}</datalist>}
+                {field.hint && <small id={`h-${field.name}-hint`}>{field.hint}</small>}
+              </div>
+            ))}
+            <div class="field wide">
+              <label for="h-about">About it</label>
+              <textarea id="h-about" name="description" data-label="About" rows="5"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="finish" hidden>
+        <div class="field">
+          <label for="note">Anything else we should know?</label>
+          <textarea id="note" rows="3"></textarea>
+        </div>
+        <h2>About you</h2>
+        <p>Optional, in case we have a question. We don’t publish it.</p>
+        <div class="fields">
+          <div class="field"><label for="by">Your name</label><input id="by" type="text" autocomplete="name" /></div>
+          <div class="field"><label for="email">Your e-mail</label><input id="email" type="email" autocomplete="email" /></div>
+        </div>
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input id="trap" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <p id="problem" role="alert" hidden></p>
+        <button type="submit" class="btn" id="send">Send update</button>
+      </section>
+    </form>
+
+    <section id="after" hidden>
+      <h2 tabindex="-1"></h2>
+      <p class="say"></p>
+      <div class="by-email" hidden>
+        <p><a class="btn" id="mail">Open the e-mail</a> <button type="button" class="link" id="copy">Copy the text instead</button></p>
+        <pre></pre>
+      </div>
+      <button type="button" class="link" id="again">Send another update</button>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import '../lib/update-form/form';
+</script>
+
+<style is:global>
+  /* Global: chips and suggestions are made by src/lib/update-form/. */
+  .page {
+    width: min(100% - 32px, 820px);
+    margin: 32px auto 64px;
+    font: 1rem/1.5 var(--roboto);
+
+    [hidden] {
+      display: none !important;
+    }
+    h2 {
+      margin: 32px 0 8px;
+      font-size: 1.375rem;
+    }
+    h2:focus {
+      outline: none;
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    fieldset {
+      min-width: 0;
+      margin: 0 0 24px;
+      padding: 0;
+      border: 0;
+    }
+    legend,
+    .field > label,
+    .name {
+      display: block;
+      margin-bottom: 6px;
+      padding: 0;
+      font-weight: 500;
+      color: var(--dark);
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    .field small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.875rem;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+    input:not([type='checkbox'], [type='radio']),
+    select,
+    textarea,
+    .open {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid #858b95;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--dark);
+      font: inherit;
+    }
+    textarea {
+      display: block;
+      resize: vertical;
+    }
+    input[type='checkbox'],
+    input[type='radio'] {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--link);
+    }
+    [aria-invalid='true'] {
+      border-color: #b3261e !important;
+      box-shadow: 0 0 0 1px #b3261e;
+    }
+    .link {
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--link);
+      font: inherit;
+      text-align: left;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .btn {
+      border: 0;
+      padding: 17px 32px;
+      background: var(--link);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    #problem {
+      color: #b3261e;
+      font-weight: 500;
+    }
+    .trap {
+      position: absolute;
+      left: -9999px;
+    }
+    .found:empty {
+      display: none;
+    }
+    pre {
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--page);
+      font: 0.9375rem/1.5 var(--roboto);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .kinds label,
+    .offers label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      margin: 0 8px 8px 0;
+      padding: 8px 18px 8px 14px;
+      border: 1px solid #858b95;
+      border-radius: 24px;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    .kinds label:has(:checked),
+    .offers label:has(:checked) {
+      border-color: var(--link);
+      background: #eaf4fb;
+    }
+
+    .combo {
+      position: relative;
+    }
+    #which-list {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      max-height: 340px;
+      margin: 4px 0 0;
+      padding: 4px;
+      overflow-y: auto;
+      border: 1px solid #858b95;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+      list-style: none;
+    }
+    #which-list li {
+      padding: 9px 12px;
+      border-radius: 6px;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    #which-list li small {
+      display: block;
+      color: #5b616b;
+      font-size: 0.875rem;
+    }
+    #which-list li:hover,
+    #which-list [aria-selected='true'] {
+      background: #eaf4fb;
+    }
+    #which-list .new {
+      color: var(--link);
+      font-weight: 500;
+    }
+
+    /* The handcycle drop-down */
+    .open {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .open svg {
+      flex: none;
+      width: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    .open[aria-expanded='true'] {
+      border-radius: 8px 8px 0 0;
+    }
+    .open[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+    .list {
+      border: 1px solid #858b95;
+      border-top: 0;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+    }
+    .search {
+      padding: 10px;
+      border-bottom: 1px solid #d5dae1;
+    }
+    .scroll {
+      position: relative;
+      max-height: min(560px, 62vh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .scroll summary {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-bottom: 1px solid #d5dae1;
+      background: #f1f4f8;
+      color: var(--dark);
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+    .scroll summary::-webkit-details-marker {
+      display: none;
+    }
+    .scroll summary::before {
+      content: '';
+      flex: none;
+      width: 8px;
+      height: 8px;
+      margin: 0 4px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(-45deg);
+    }
+    .scroll [open] > summary::before {
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .scroll summary small {
+      display: inline;
+      margin: 0;
+      font-weight: 400;
+    }
+    .others > summary {
+      background: #dde5ee;
+    }
+    .others[open] > summary {
+      position: static;
+    }
+    .ticked {
+      margin-left: auto;
+      color: var(--link);
+      font-size: 0.875rem;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      padding: 12px;
+    }
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #d5dae1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--dark);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .tile:hover {
+      border-color: #858b95;
+    }
+    .tile:has(:checked) {
+      border-color: var(--link);
+      background: #eaf4fb;
+      box-shadow: 0 0 0 1px var(--link);
+    }
+    .tile:has(:focus-visible) {
+      outline: 3px solid #e0a100;
+      outline-offset: 2px;
+    }
+    .tile input {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      outline: none;
+    }
+    .tile img,
+    .no-picture {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      background: #fff;
+    }
+    .no-picture {
+      display: grid;
+      place-items: center;
+      background: #f1f4f8;
+      color: #5b616b;
+      font-size: 0.875rem;
+    }
+    .words {
+      padding: 8px 10px 10px;
+      line-height: 1.3;
+    }
+    .words strong {
+      display: block;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+    .words small {
+      margin: 2px 0 0;
+      color: #5b616b;
+    }
+    .unknown {
+      justify-content: center;
+      border-style: dashed;
+    }
+    .unknown .words {
+      padding: 10px 10px 10px 38px;
+    }
+    .unknown input {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .none {
+      padding: 20px 14px;
+    }
+    .foot {
+      padding: 10px;
+      border-top: 1px solid #d5dae1;
+      text-align: right;
+    }
+    .done {
+      min-height: 44px;
+      padding: 8px 28px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--link);
+      color: #fff;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chosen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .chosen:empty {
+      display: none;
+    }
+    .chosen li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding-left: 12px;
+      border: 1px solid #d5dae1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--dark);
+      overflow: hidden;
+    }
+    .chosen li:has(img) {
+      padding-left: 6px;
+    }
+    .chosen img {
+      width: 48px;
+      height: 36px;
+    }
+    .chosen button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      color: #5b616b;
+      font-size: 1.375rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .page .fields {
+      grid-template-columns: 1fr;
+    }
+    .page .tiles {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+    }
+    .page .kinds label {
+      display: flex;
+      margin-right: 0;
+    }
+  }
+</style>
