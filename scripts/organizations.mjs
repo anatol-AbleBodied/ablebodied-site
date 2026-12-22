@@ -24,6 +24,11 @@ const SECTIONS = {
   'lesson locations': 'locations',
   'pricing info': 'prices',
   'hours of operation': 'hours',
+  'local trails and routes': 'trails',
+  'local trails / routes': 'trails',
+  'nearby accessible lodging': 'lodging',
+  'nearby lodging': 'lodging',
+  'other info': 'other',
 };
 
 const hrefs = (html) => [...html.matchAll(/href="(https?:[^"]+)"/g)].map(([, href]) => text(href));
