@@ -10,6 +10,7 @@
   "scripts": {
     "images": "node scripts/images.mjs",
     "handcycles": "node scripts/handcycles.mjs",
+    "organizations": "node scripts/organizations.mjs",
     "dev": "node scripts/images.mjs && astro dev",
     "build": "node scripts/images.mjs && astro build",
     "preview": "astro preview",

@@ -187,7 +187,7 @@ export function foldByState(data: Features): Features {
   return { type: 'FeatureCollection', features: [...bubbles, ...alone] };
 }
 
-const WORLD_AT_ZOOM_0 = 512;
+export const WORLD_AT_ZOOM_0 = 512;
 
 /** For farthest out: marks that would cover each other at this zoom become one bubble. */
 export function gather(data: Features, zoom: number, width: number, height: number): Features {

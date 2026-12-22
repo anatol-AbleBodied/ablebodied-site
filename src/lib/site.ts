@@ -12,7 +12,7 @@ export const SITE = {
   mailingAddress: ['Able Bodied Inc.', '1968 S. Coast Hwy #3742', 'Laguna Beach, CA 92651'],
   wiki: 'https://wiki.ablebodied.org',
   /** Where /update/ sends its answers: the web app address of scripts/update-form.gs. Empty: by e-mail. */
-  updateForm: '',
+  updateForm: 'https://script.google.com/macros/s/AKfycbyiY526OKk4za0hsRONaZoML7Q_Z_l6UYx2gKFhDHZQum0uHqg6S2P4N24TmOBKNqULpQ/exec',
   shareImage: '/wp-content/uploads/2024/06/Monster-All-Wheel-Drive-Handcycle.jpg',
   facebookPage: 'https://www.facebook.com/profile.php?id=61560849573322',
   social: [
