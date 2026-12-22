@@ -1,11 +1,14 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   type GeoJSONSource,
+  LngLat,
   LngLatBounds,
   Map as MapLibreMap,
   type MapMouseEvent,
   Marker,
+  MercatorCoordinate,
   setWorkerUrl,
+  type TransformConstrainFunction,
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import data from '../../data/handcycle-map.json';
@@ -31,9 +34,11 @@ import {
   hasHandcycle,
   isPlaced,
   type Organization,
+  type Placed,
   STATES_APART_FROM,
   STATES_FROM,
   spotsOf,
+  WORLD_AT_ZOOM_0,
 } from './places';
 
 /**
@@ -45,7 +50,6 @@ setWorkerUrl(workerUrl);
 
 const ORGANIZATIONS = [...(data as Organization[])].sort((a, b) => a.name.localeCompare(b.name));
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
-const LOWER_48: [number, number, number, number] = [-125, 24.5, -66.9, 49.5];
 /** Half a 44px target around a tap. */
 const REACH = 22;
 
@@ -60,6 +64,7 @@ const find = <T extends HTMLElement>(id: string): T => {
 const mapBox = find('map');
 const areaButton = find<HTMLButtonElement>('area');
 const unplacedButton = find<HTMLButtonElement>('unplaced');
+const clearButton = find<HTMLButtonElement>('clear');
 const locateButton = find<HTMLButtonElement>('locate');
 const notice = find('notice');
 const panel = find('panel');
@@ -72,14 +77,31 @@ const panelBack = find<HTMLButtonElement>('panel-back');
 const types = new Set<string>(TYPES.map((type) => type.id));
 const offers = new Set<string>();
 const handcycle = find<HTMLSelectElement>('handcycle');
+const typeButtons = document.querySelectorAll<HTMLButtonElement>('[data-type]');
+const offerButtons = document.querySelectorAll<HTMLButtonElement>('[data-offer]');
+const isOn = (button: HTMLButtonElement) => button.getAttribute('aria-pressed') === 'true';
 
-function shown(): Organization[] {
-  return ORGANIZATIONS.filter(
-    (o) =>
-      types.has(o.type) &&
-      [...offers].every((offer) => o.offers?.some((each) => each === offer)) &&
-      (!handcycle.value || hasHandcycle(o, handcycle.value)),
-  );
+const isType = (o: Organization) => types.has(o.type);
+const isOffering = (o: Organization) =>
+  [...offers].every((offer) => o.offers?.some((each) => each === offer));
+const isRiding = (o: Organization) => !handcycle.value || hasHandcycle(o, handcycle.value);
+
+const shown = (): Organization[] =>
+  ORGANIZATIONS.filter((o) => isType(o) && isOffering(o) && isRiding(o));
+
+const isFiltered = () => types.size < TYPES.length || offers.size > 0 || handcycle.value !== '';
+
+/** Why the filters leave nobody. */
+function nobody(): string {
+  if (types.size === 0) return 'Programs and makers are all switched off';
+  const chosen = [
+    ...(types.size < TYPES.length
+      ? TYPES.filter((type) => types.has(type.id)).map((type) => type.label)
+      : []),
+    ...[...offerButtons].filter(isOn).map((button) => button.textContent.trim()),
+    ...(handcycle.value ? [handcycle.value] : []),
+  ];
+  return `No organizations match ${new Intl.ListFormat('en').format(chosen)}`;
 }
 
 let placed = shown().filter(isPlaced);
@@ -225,7 +247,9 @@ function open(view: View, from: HTMLElement | null): void {
 
 function close(focus = true): void {
   // With no map, the list stays.
-  views = noMap ? [{ title: 'Handcycling organizations', organizations: shown() }] : [];
+  const kept = noMap ? shown() : [];
+  const note = kept.length === 0 ? { note: nobody() } : {};
+  views = noMap ? [{ title: 'Handcycling organizations', organizations: kept, ...note }] : [];
   draw(focus);
 }
 
@@ -260,10 +284,15 @@ const inView = (): Organization[] => {
 
 function count(): void {
   const here = inView().length;
-  areaButton.textContent =
-    here === 0
-      ? 'No organizations in this area'
-      : `${here} ${here === 1 ? 'organization' : 'organizations'} in this area`;
+  if (here > 0) {
+    areaButton.textContent = `${here} ${here === 1 ? 'organization' : 'organizations'} in this area`;
+  } else if (!isFiltered()) {
+    areaButton.textContent = 'No organizations in this area';
+  } else if (placed.length > 0) {
+    areaButton.textContent = 'No matches in this area';
+  } else {
+    areaButton.textContent = unplacedButton.hidden ? nobody() : 'No matches on the map';
+  }
   areaButton.disabled = here === 0;
 }
 
@@ -281,12 +310,31 @@ function drawPins(): void {
     );
 }
 
+/** Each choice's count is what choosing it would leave, with the other filters as they are. */
+function countChoices(): void {
+  const forType = ORGANIZATIONS.filter((o) => isOffering(o) && isRiding(o));
+  for (const button of typeButtons) {
+    const number = button.querySelector('.count');
+    if (number)
+      number.textContent = String(forType.filter((o) => o.type === button.dataset.type).length);
+  }
+  const forHandcycle = ORGANIZATIONS.filter((o) => isType(o) && isOffering(o));
+  for (const option of handcycle.options) {
+    if (!option.value) continue;
+    const having = forHandcycle.filter((o) => hasHandcycle(o, option.value)).length;
+    option.textContent = `${option.value} (${having})`;
+  }
+}
+
 function filter(): void {
   const kept = shown();
   placed = kept.filter(isPlaced);
   const rest = kept.length - placed.length;
   unplacedButton.hidden = rest === 0;
   unplacedButton.textContent = `Not on the map (${rest})`;
+  clearButton.hidden = !isFiltered();
+  handcycle.classList.toggle('on', handcycle.value !== '');
+  countChoices();
   // The keyboard stays on the filter just pressed.
   openedFrom = null;
   close(false);
@@ -294,7 +342,7 @@ function filter(): void {
   count();
 }
 
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-type], [data-offer]')) {
+for (const button of [...typeButtons, ...offerButtons]) {
   const { type, offer } = button.dataset;
   const [chosen, value] = type ? [types, type] : [offers, offer ?? ''];
   button.addEventListener('click', () => {
@@ -304,14 +352,33 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-type], 
   });
 }
 
+function around(places: Placed[]): LngLatBounds {
+  const bounds = new LngLatBounds();
+  for (const o of places) bounds.extend([o.longitude, o.latitude]);
+  return bounds;
+}
+
 handcycle.addEventListener('change', () => {
   filter();
   // Nobody with it in view: show where they are.
   const [first] = placed;
   if (!map || !first || inView().length > 0) return;
-  const around = new LngLatBounds();
-  for (const o of placed) around.extend([o.longitude, o.latitude]);
-  map.fitBounds(around, { padding: 64, maxZoom: 8, linear: true });
+  map.fitBounds(around(placed), { padding: 64, maxZoom: 8, linear: true });
+});
+
+function clear(): void {
+  for (const type of TYPES) types.add(type.id);
+  offers.clear();
+  handcycle.value = '';
+  for (const button of typeButtons) button.setAttribute('aria-pressed', 'true');
+  for (const button of offerButtons) button.setAttribute('aria-pressed', 'false');
+  filter();
+}
+
+clearButton.addEventListener('click', () => {
+  clear();
+  // The button is gone: the keyboard goes back to the filters.
+  handcycle.focus({ preventScroll: true });
 });
 
 areaButton.addEventListener('click', () => {
@@ -343,14 +410,39 @@ function listInstead(): void {
   close(false);
 }
 
+const EVERYONE = around(ORGANIZATIONS.filter(isPlaced));
+/** Room for the marks, and for the buttons over the top of the map. */
+const EVERYONE_PADDING = { top: 76, bottom: 40, left: 36, right: 36 };
+/** Sea shown past the edge of the world, so a mark near it is whole. */
+const PAST_EDGE = 40;
+
+/**
+ * Keeps the world in view. MapLibre's own rule also has it fill the map's
+ * height, and then a phone can't show everyone at once.
+ */
+const keepWorld: TransformConstrainFunction = (center, zoom) => {
+  const { clientWidth: width, clientHeight: height } = mapBox;
+  const farthest = Math.log2(Math.min(width * 0.9, height * 1.6) / WORLD_AT_ZOOM_0);
+  const kept = Math.max(zoom, farthest);
+  const world = WORLD_AT_ZOOM_0 * 2 ** kept;
+  const within = (at: number, size: number) => {
+    const half = (size / 2 - PAST_EDGE) / world;
+    return half >= 0.5 ? 0.5 : Math.min(Math.max(at, half), 1 - half);
+  };
+  const { x, y } = MercatorCoordinate.fromLngLat(center);
+  const { lng, lat } = new MercatorCoordinate(within(x, width), within(y, height)).toLngLat();
+  return { center: new LngLat(lng, lat), zoom: kept };
+};
+
 function start(): void {
   try {
     map = new MapLibreMap({
       container: mapBox,
       style: STYLE,
-      bounds: LOWER_48,
-      fitBoundsOptions: { padding: 12 },
-      minZoom: 1,
+      bounds: EVERYONE,
+      fitBoundsOptions: { padding: EVERYONE_PADDING },
+      minZoom: -2,
+      transformConstrain: keepWorld,
       maxZoom: CLOSEST,
       maxPitch: 0,
       dragRotate: false,
@@ -462,5 +554,11 @@ function start(): void {
 }
 
 find('larger').hidden = !framed;
-filter();
+// Always everyone at first, also when the browser brings the page back as it was left.
+clear();
 start();
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  clear();
+  map?.fitBounds(EVERYONE, { padding: EVERYONE_PADDING, animate: false });
+});

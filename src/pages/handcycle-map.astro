@@ -68,6 +68,9 @@ const offers = [
         {
           offers.map((offer) => (
             <button type="button" class="chip" data-offer={offer.id} aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
               {offer.label}
             </button>
           ))
@@ -89,6 +92,7 @@ const offers = [
       <div class="corner">
         <button type="button" id="area" class="pill">Loading the map…</button>
         <button type="button" id="unplaced" class="pill" hidden></button>
+        <button type="button" id="clear" class="pill" hidden>Clear filters</button>
       </div>
       <div class="buttons">
         <a id="larger" href="/handcycle-map/" target="_blank" aria-label="Open a larger map" hidden>
@@ -216,12 +220,23 @@ const offers = [
   }
   .chip[aria-pressed='true'] {
     border-color: var(--ink);
-    background: #eef2f7;
-    color: var(--ink);
+    background: var(--ink);
+    color: #fff;
     font-weight: 500;
+  }
+  .chip[aria-pressed='true'] .count {
+    color: inherit;
   }
   .chip[aria-pressed='false'] .dot {
     opacity: 0.45;
+  }
+  .chip > svg {
+    width: 18px;
+    height: 18px;
+    margin-left: -3px;
+  }
+  .chip[aria-pressed='false'] > svg {
+    display: none;
   }
   .dot {
     display: grid;
@@ -248,6 +263,15 @@ const offers = [
     font: inherit;
     color: var(--ink);
   }
+  select.on {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+  select :is(option, optgroup) {
+    background: #fff;
+    color: var(--ink);
+  }
   .count {
     color: var(--soft);
     font-weight: 400;
@@ -266,7 +290,8 @@ const offers = [
   #map {
     width: 100%;
     height: 100%;
-    background: #f2f3f0;
+    /* The street map's sea: a tall screen shows past the top and bottom of the world. */
+    background: #c2c8ca;
   }
   .corner {
     position: absolute;
@@ -275,7 +300,8 @@ const offers = [
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    max-width: calc(100% - 20px);
+    /* Clear of the zoom buttons. */
+    max-width: calc(100% - 76px);
   }
   .pill {
     min-height: 40px;
@@ -291,12 +317,15 @@ const offers = [
     color: var(--soft);
     cursor: default;
   }
+  #clear {
+    color: var(--link);
+  }
   #notice {
     position: absolute;
     bottom: 40px;
     left: 10px;
     z-index: 1;
-    max-width: calc(100% - 84px);
+    max-width: calc(100% - 20px);
     margin: 0;
     padding: 8px 14px;
     border-radius: 10px;
@@ -306,8 +335,8 @@ const offers = [
   }
   .buttons {
     position: absolute;
+    top: 10px;
     right: 10px;
-    bottom: max(10px, env(safe-area-inset-bottom));
     border: 1px solid var(--line);
     border-radius: 12px;
     background: #fff;
@@ -336,7 +365,7 @@ const offers = [
     display: flex;
     flex-wrap: wrap;
     gap: 0 6px;
-    max-width: calc(100% - 70px);
+    max-width: calc(100% - 8px);
     margin: 0;
     padding: 0 6px;
     border-radius: 4px;
@@ -488,7 +517,8 @@ const offers = [
 
   /* No WebGL2: the list alone. */
   .no-map #map,
-  .no-map .corner,
+  .no-map #area,
+  .no-map #unplaced,
   .no-map .buttons,
   .no-map .credit,
   .no-map #panel-close {
@@ -497,6 +527,10 @@ const offers = [
   .no-map main {
     display: flex;
     flex-direction: column;
+  }
+  .no-map .corner {
+    position: static;
+    padding: 10px 10px 0;
   }
   .no-map #notice,
   .no-map #panel {
