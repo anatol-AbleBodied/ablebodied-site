@@ -34,6 +34,7 @@ const DETAILS = {
   Price: 'price',
   'Has e-assist': 'eAssist',
   'Quad options': 'quad',
+  'Quad/Tetra': 'quad',
   'Off-road': 'offRoad',
   Suspension: 'suspension',
   Style: 'style',
@@ -54,8 +55,8 @@ function parse(html, wiki) {
     const field = DETAILS[text(label)];
     if (!field || value === undefined) continue;
     const said = field === 'website' ? text(value.match(/href="([^"]+)"/)?.[1]) : text(value);
-    // Some pages have "UNKNOWN+" for a price.
-    if (said && !said.startsWith('UNKNOWN')) handcycle[field] = said === '✓' ? 'Yes' : said;
+    // Some pages have "UNKNOWN+" for a price, or "Not known yet. Update" with a link to the form.
+    if (said && !/^(UNKNOWN|Not known)/.test(said)) handcycle[field] = said === '✓' ? 'Yes' : said;
   }
   const paragraphs = body.slice(0, body.indexOf('Details:')).match(/<p[\s\S]*?<\/p>/g) ?? [];
   handcycle.about = paragraphs.map(text).filter(Boolean).join(' ');
@@ -95,6 +96,10 @@ async function shrink(picture, file) {
     .toFile(path.join(PICTURES, file));
 }
 
+/** Pages the form knew already: links to it carry their ids. */
+const known = new Set(
+  JSON.parse(fs.readFileSync(DATA, 'utf8')).flatMap((maker) => maker.handcycles.map(({ id }) => id)),
+);
 const shelf = await read(`${WIKI}/shelves/handcycle-manufacturers`);
 fs.rmSync(PICTURES, { recursive: true, force: true });
 fs.mkdirSync(PICTURES, { recursive: true });
@@ -113,9 +118,10 @@ const makers = await each(
       const model = modelOf(handcycle.name, name);
       return { picture, handcycle: { id: slug.toLowerCase(), ...handcycle, name: model } };
     }, 3)) {
-      // Some are on the wiki twice: keep the page that says more.
+      // Some are on the wiki twice: keep the page the form knew, else the one that says more.
       const other = byModel.get(page.handcycle.name);
-      const says = ({ handcycle, picture }) => Object.keys(handcycle).length + (picture ? 1 : 0);
+      const says = ({ handcycle, picture }) =>
+        (known.has(handcycle.id) ? 100 : 0) + Object.keys(handcycle).length + (picture ? 1 : 0);
       if (!other || says(page) > says(other)) byModel.set(page.handcycle.name, page);
     }
     const kept = [...byModel.values()].sort((a, b) =>
