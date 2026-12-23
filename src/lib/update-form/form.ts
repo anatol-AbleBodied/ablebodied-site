@@ -10,7 +10,7 @@ import details from '../../data/organization-details.json';
 import offered from '../../data/organization-sports.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
-import { MAKERS, fullName, handcyclesOf } from './catalog';
+import { MAKERS, fullName, handcyclesOf, isIt } from './catalog';
 import { MOST, type Photo, photos } from './photos';
 import { picker } from './picker';
 import { type Ride, rides } from './rides';
@@ -312,7 +312,7 @@ function editHandcycle(name: string) {
   for (const maker of MAKERS) {
     const one = maker.handcycles.find((handcycle) => fullName(maker, handcycle) === name);
     if (!one) continue;
-    const { id, wiki, name: model, about: description = '', picture: _, ...details } = one;
+    const { id, wiki, name: model, about: description = '', picture: _, was: __, called: ___, ...details } = one;
     start(
       'Handcycle',
       { id, wiki, handcycles: [] },
@@ -708,7 +708,7 @@ if (named && !organization && id && /^[\w-]{1,60}$/.test(id)) {
 if (wanted || asked.has('handcycles')) ofKind('Handcycle');
 for (const maker of MAKERS)
   for (const one of maker.handcycles)
-    if (one.id === wanted) {
+    if (isIt(one, wanted)) {
       handcycle.choose([fullName(maker, one)]);
       editHandcycle(fullName(maker, one));
     }

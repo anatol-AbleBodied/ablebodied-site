@@ -1,34 +1,13 @@
-// Reading wiki.ablebodied.org's public pages, for handcycles.mjs and organizations.mjs.
-export async function get(url) {
-  for (let attempt = 1; ; attempt++) {
-    const response = await fetch(url).catch(() => undefined);
-    if (response?.ok) return response;
-    if (attempt === 4) throw new Error(`${url}: ${response?.status ?? 'no answer'}`);
-    await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
-  }
-}
-export const read = async (url) => (await get(url)).text();
+// Reading the wiki's data, for handcycles.mjs and organizations.mjs. The wiki is the `wiki` folder of the
+// TheSciClub repository: give a checkout's as the script's argument.
+import fs from 'node:fs';
+import path from 'node:path';
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ' };
-export const text = (html = '') =>
-  html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&(amp|lt|gt|quot|nbsp);/g, (_, name) => ENTITIES[name])
-    .replace(/\s+/g, ' ')
-    .trim();
+export const SITE = 'https://wiki.ablebodied.org';
+const folder = process.argv[2];
+if (!folder || !fs.existsSync(path.join(folder, 'data/handcycles.json')))
+  throw new Error('Give the wiki folder of a TheSciClub checkout, such as: pnpm handcycles ../TheSciClub/wiki');
 
-/** Runs `work` on each of `items`, a few at a time, and keeps their order. */
-export async function each(items, work, atOnce = 6) {
-  const results = [];
-  let next = 0;
-  const worker = async () => {
-    while (next < items.length) {
-      const index = next++;
-      results[index] = await work(items[index]);
-    }
-  };
-  await Promise.all(Array.from({ length: atOnce }, worker));
-  return results;
-}
+export const read = (name) => JSON.parse(fs.readFileSync(path.join(folder, 'data', `${name}.json`), 'utf8'));
+/** A file that the wiki serves, by its address there. */
+export const served = (address) => path.join(folder, 'public', address);

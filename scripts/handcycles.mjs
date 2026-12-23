@@ -1,156 +1,143 @@
-// Collects every handcycle on wiki.ablebodied.org's Handcycle Manufacturers
-// shelf for the update form: its maker, page, details and a small copy of its
-// picture. Writes src/data/handcycles.json and public/handcycles/.
-// Run it again after handcycles are added to the wiki: pnpm handcycles
+// Collects every handcycle on the wiki for the update form: its maker, page,
+// details and a small copy of its picture. Writes src/data/handcycles.json and
+// public/handcycles/. Run it again after handcycles are added to the wiki:
+//   pnpm handcycles ../TheSciClub/wiki
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { each, get, read, text } from './wiki.mjs';
+import { SITE, read, served } from './wiki.mjs';
 
-const WIKI = 'https://wiki.ablebodied.org';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA = path.join(ROOT, 'src/data/handcycles.json');
 const PICTURES = path.join(ROOT, 'public/handcycles');
 const PICTURE = { width: 320, height: 240 };
 
-/** The wiki's first manufacturers, listed first in the form. Every other goes under "Other". */
+/** Listed first in the form. Every other maker goes under "Other". By the wiki's ids. */
 const FIRST = [
-  'Top End',
-  'Bowhead',
-  'Reactive Adaptations',
-  'Lasher',
-  'Sport-On',
-  'Maddiline',
-  'Stricker Handbikes',
-  'Freedom Ryder',
-  'HandBikeGarage.it',
-  'Quadrix',
-  'Ti Arrow',
+  'top-end',
+  'bowhead',
+  'reactive-adaptations',
+  'lasher',
+  'sport-on',
+  'maddiline',
+  'stricker-handbikes',
+  'freedom-ryder',
+  'handbikegarage-it',
+  'quadrix',
+  'tiarrow',
 ];
-
-/** Rows of a page's Details table, and what the form calls them. */
-const DETAILS = {
-  'Product Page': 'website',
-  Price: 'price',
-  'Has e-assist': 'eAssist',
-  'Quad options': 'quad',
-  'Quad/Tetra': 'quad',
-  'Off-road': 'offRoad',
-  Suspension: 'suspension',
-  Style: 'style',
-  Weight: 'weight',
-  'Max rider weight': 'maxRider',
+const STYLES = {
+  'a-atv': 'A-ATV',
+  'delta-off-road': 'Delta Off-road',
 };
+/** "gravity": no motor and no cranks, it only rolls downhill. */
+const E_ASSIST = { yes: 'Yes', no: 'No', option: 'Optional', motor: 'Motor only', gravity: 'No' };
+/** Pedaled by foot: the form knows them, but doesn't offer them as an organization's handcycles. */
+const BY_FOOT = 'recumbent-trike';
 
-const links = (html, pattern) => [...new Set([...html.matchAll(pattern)].map(([, slug]) => slug))];
-const heading = (html) => text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]);
+const plain = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+const title = (id) =>
+  STYLES[id] ?? id.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 
-function parse(html, wiki) {
-  const from = html.indexOf('id="bkmrk-page-title"');
-  const body = html.slice(html.lastIndexOf('<h1', from), html.indexOf('component="pointer"', from));
-  const handcycle = { name: heading(body), wiki };
-  const table = body.match(/Details:[\s\S]*?<table[\s\S]*?<\/table>/)?.[0] ?? '';
-  for (const [row] of table.matchAll(/<tr[\s\S]*?<\/tr>/g)) {
-    const [label, value] = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, cell]) => cell);
-    const field = DETAILS[text(label)];
-    if (!field || value === undefined) continue;
-    const said = field === 'website' ? text(value.match(/href="([^"]+)"/)?.[1]) : text(value);
-    // Some pages have "UNKNOWN+" for a price, or "Not known yet. Update" with a link to the form.
-    if (said && !/^(UNKNOWN|Not known)/.test(said)) handcycle[field] = said === '✓' ? 'Yes' : said;
-  }
-  const paragraphs = body.slice(0, body.indexOf('Details:')).match(/<p[\s\S]*?<\/p>/g) ?? [];
-  handcycle.about = paragraphs.map(text).filter(Boolean).join(' ');
-  const picture = body.match(/<img[^>]*\ssrc="([^"]+)"/)?.[1];
-  return { handcycle, picture: picture && text(picture) };
+/** How the maker's name may begin a handcycle's: "Stricker" for Stricker Handbikes. */
+function makeOf(maker, names) {
+  const words = maker.split(' ');
+  const makes = words.map((_, index) => words.slice(0, words.length - index).join(' '));
+  const uses = (make) => names.filter((name) => name.toLowerCase().startsWith(`${make.toLowerCase()} `)).length;
+  return makes.sort((a, b) => uses(b) - uses(a))[0];
 }
 
-/** How the maker's name may begin a handcycle's: "Ti Arrow", "TiArrow", "Ti". */
-const makesOf = (maker) => [maker, maker.replaceAll(' ', ''), maker.split(' ')[0]];
-
-/** The one its pages use most: "Stricker" for Stricker Handbikes. */
-function makeOf(names, maker) {
-  const uses = (make) => names.filter((name) => name.startsWith(`${make} `)).length;
-  return makesOf(maker).sort((a, b) => uses(b) - uses(a))[0];
+/** "Top End Force 3" is Top End's "Force 3". A bare numeral keeps the make: "Varna II". */
+function modelOf(name, make) {
+  if (!name.toLowerCase().startsWith(`${make.toLowerCase()} `)) return name;
+  const model = name.slice(make.length + 1);
+  return /^[IVX]+$/.test(model) ? name : model;
 }
 
-/** "Quadrix Quadrix Hand's" is Quadrix's "Hand's". A bare numeral keeps the make: "Varna II". */
-function modelOf(name, maker) {
-  const makes = makesOf(maker);
-  let model = name;
-  for (;;) {
-    const make = makes.find((words) => model.toLowerCase().startsWith(`${words.toLowerCase()} `));
-    if (!make) return model;
-    const rest = model.slice(make.length + 1);
-    if (/^[IVX]+$/.test(rest)) return model;
-    model = rest;
-  }
-}
+const fullName = (maker, { name }) => (name.startsWith(`${maker.make} `) ? name : `${maker.make} ${name}`);
 
-async function shrink(picture, file) {
-  const original = Buffer.from(await (await get(new URL(picture, WIKI))).arrayBuffer());
-  await sharp(original, { failOn: 'none' })
-    .rotate()
-    .flatten({ background: '#fff' })
-    .resize({ ...PICTURE, fit: 'contain', background: '#fff' })
-    .webp({ quality: 74 })
-    .toFile(path.join(PICTURES, file));
-}
-
-/** Pages the form knew already: links to it carry their ids. */
-const known = new Set(
-  JSON.parse(fs.readFileSync(DATA, 'utf8')).flatMap((maker) => maker.handcycles.map(({ id }) => id)),
+const before = new Map(
+  JSON.parse(fs.readFileSync(DATA, 'utf8')).flatMap((maker) =>
+    maker.handcycles.map((one) => [one.id, { ...one, full: fullName(maker, one) }]),
+  ),
 );
-const shelf = await read(`${WIKI}/shelves/handcycle-manufacturers`);
+/** Where the addresses of the wiki's first version lead now. */
+const moved = new Map(
+  [...fs.readFileSync(served('_redirects'), 'utf8').matchAll(/^\/\S+\/page\/(\S+) \/handcycle\/([\w-]+)/gm)].map(
+    ([, from, to]) => [from.toLowerCase(), to],
+  ),
+);
+
+const names = new Map(read('makers').map(({ slug, name }) => [slug, name]));
+const byMaker = Map.groupBy(read('handcycles'), ({ maker }) => maker);
+const every = new Set([...byMaker.values()].flat().map(({ slug }) => slug));
+const lost = [...before.keys()].filter((id) => !every.has(id) && !every.has(moved.get(id)));
+if (lost.length) console.warn(`No longer on the wiki: ${lost.join(', ')}`);
+
+function handcycleOf(one, make) {
+  if (one.eAssist && !E_ASSIST[one.eAssist]) throw new Error(`${one.slug}: what is e-assist "${one.eAssist}"?`);
+  const known = before.get(one.slug);
+  // The models it had on the form before, under other ids: links and the map's data still use those.
+  const earlier = [...before.values()].filter(({ id }) => id !== one.slug && moved.get(id) === one.slug);
+  const also = [known, ...earlier].filter(Boolean);
+  const was = [...new Set([...also.flatMap(({ was = [] }) => was), ...earlier.map(({ id }) => id)])];
+  const called = [...new Set(also.flatMap(({ full, called = [] }) => [...called, full]))].filter(
+    (name) => plain(name) !== plain(one.name),
+  );
+  const details = {
+    website: one.link,
+    price: one.price ?? (one.gone ? 'No longer sold' : undefined),
+    eAssist: E_ASSIST[one.eAssist],
+    // The wiki only says yes, and the riding surface is part of its style.
+    quad: one.quad ? 'Yes' : (known ?? earlier[0])?.quad,
+    offRoad: (known ?? earlier[0])?.offRoad,
+    suspension: one.suspension ? 'Yes' : (known ?? earlier[0])?.suspension,
+    style: title(one.style),
+    weight: one.specs?.Weight,
+    maxRider: one.specs?.['Max rider weight'],
+    about: one.about,
+  };
+  return {
+    id: one.slug,
+    name: modelOf(one.name, make),
+    wiki: `${SITE}/handcycle/${one.slug}`,
+    ...Object.fromEntries(Object.entries(details).filter(([, value]) => value)),
+    ...(one.style === BY_FOOT && one.specs?.['Pedaled with'] ? { byFoot: true } : {}),
+    ...(was.length ? { was } : {}),
+    ...(called.length ? { called } : {}),
+    picture: `/handcycles/${one.slug}.webp`,
+  };
+}
+
 fs.rmSync(PICTURES, { recursive: true, force: true });
 fs.mkdirSync(PICTURES, { recursive: true });
-const makers = await each(
-  links(shelf, /\/books\/([\w-]+)"/g),
-  async (book) => {
-    const html = await read(`${WIKI}/books/${book}`);
-    const name = heading(html);
-    const pages = links(html, new RegExp(`/books/${book}/page/([\\w-]+)"`, 'g'));
-    const names = [];
-    const byModel = new Map();
-    for (const page of await each(pages, async (slug) => {
-      const wiki = `${WIKI}/books/${book}/page/${slug}`;
-      const { handcycle, picture } = parse(await read(wiki), wiki);
-      names.push(handcycle.name);
-      const model = modelOf(handcycle.name, name);
-      return { picture, handcycle: { id: slug.toLowerCase(), ...handcycle, name: model } };
-    }, 3)) {
-      // Some are on the wiki twice: keep the page the form knew, else the one that says more.
-      const other = byModel.get(page.handcycle.name);
-      const says = ({ handcycle, picture }) =>
-        (known.has(handcycle.id) ? 100 : 0) + Object.keys(handcycle).length + (picture ? 1 : 0);
-      if (!other || says(page) > says(other)) byModel.set(page.handcycle.name, page);
-    }
-    const kept = [...byModel.values()].sort((a, b) =>
-      a.handcycle.name.localeCompare(b.handcycle.name, 'en', { numeric: true }),
-    );
-    for (const { handcycle, picture } of kept) {
-      if (!picture) continue;
-      await shrink(picture, `${handcycle.id}.webp`);
-      handcycle.picture = `/handcycles/${handcycle.id}.webp`;
-    }
-    return {
-      name,
-      make: makeOf(names, name),
-      wiki: `${WIKI}/books/${book}`,
-      ...(FIRST.includes(name) ? { first: true } : {}),
-      handcycles: kept.map(({ handcycle }) => handcycle),
-    };
-  },
-  4,
-);
-const missing = FIRST.filter((name) => !makers.some((maker) => maker.name === name));
-if (missing.length) throw new Error(`Not on the wiki's shelf: ${missing.join(', ')}`);
+const makers = [];
+for (const [id, handcycles] of byMaker) {
+  const name = names.get(id);
+  if (!name) throw new Error(`No maker "${id}" on the wiki`);
+  const make = makeOf(name, handcycles.map((one) => one.name));
+  for (const { slug, picture } of handcycles)
+    await sharp(served(picture), { failOn: 'none' })
+      .rotate()
+      .flatten({ background: '#fff' })
+      .resize({ ...PICTURE, fit: 'contain', background: '#fff' })
+      .webp({ quality: 74 })
+      .toFile(path.join(PICTURES, `${slug}.webp`));
+  makers.push({
+    id,
+    name,
+    make,
+    wiki: `${SITE}/maker/${id}`,
+    ...(FIRST.includes(id) ? { first: true } : {}),
+    handcycles: handcycles
+      .map((one) => handcycleOf(one, make))
+      .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })),
+  });
+}
+const missing = FIRST.filter((id) => !byMaker.has(id));
+if (missing.length) throw new Error(`Not on the wiki: ${missing.join(', ')}`);
 
-const rank = ({ name }) => (FIRST.includes(name) ? FIRST.indexOf(name) : FIRST.length);
+const rank = ({ id }) => (FIRST.includes(id) ? FIRST.indexOf(id) : FIRST.length);
 makers.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 fs.writeFileSync(DATA, `${JSON.stringify(makers, null, 1)}\n`);
-const all = makers.flatMap((maker) => maker.handcycles);
-console.log(
-  `${all.length} handcycles by ${makers.length} makers; no picture: ${
-    all.filter(({ picture }) => !picture).map(({ name }) => name).join(', ') || 'none'
-  }`,
-);
+console.log(`${every.size} handcycles by ${makers.length} makers`);
