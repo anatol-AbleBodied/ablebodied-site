@@ -11,7 +11,7 @@ import offered from '../../data/organization-sports.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
-import { type Photo, photos } from './photos';
+import { MOST, type Photo, photos } from './photos';
 import { picker } from './picker';
 import { type Ride, rides } from './rides';
 import { OTHERS, SPORTS } from './sports';
@@ -240,7 +240,7 @@ function show() {
     if (rest) rest.hidden = !subjects[name];
   }
   finish.hidden = !subjects[kind];
-  if (page.classList.contains('only-photos')) return;
+  if (photosAsked) return;
   get('photos-title').textContent = kind === 'Organization' ? 'Other photos' : 'Photos';
   get('photos-say').textContent =
     kind === 'Organization'
@@ -452,7 +452,7 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
   const offers = sports();
   const now = offers.includes('cycling') ? handcycles.chosen() : subject.handcycles;
   const others = OTHERS.filter(({ id }) => offers.includes(id));
-  const name = kind === 'Organization' ? value('o-name') : `${value('h-maker')} ${value('h-model')}`;
+  const name = kind === 'Organization' ? value('o-name') : `${value('h-maker')} ${value('h-model')}`.trim();
   return {
     about: kind,
     ...(id ? { id } : {}),
@@ -498,6 +498,9 @@ function askOther() {
 }
 affiliation.addEventListener('change', askOther);
 askOther();
+
+/** Set while the form asks for photos only. */
+let photosAsked: Asked | undefined;
 
 function complain(text: string, field?: HTMLElement) {
   problem.textContent = text;
@@ -551,9 +554,10 @@ form.addEventListener('submit', async (event) => {
   const subject = subjects[kind];
   if (!subject || send.disabled) return;
   problem.hidden = true;
+  if (photosAsked && !(await pictures.chosen()).length) return complain('Please add a photo first.');
   const checked = [
-    ...shownFields(kind),
-    ...(kind === 'Organization' && sports().includes('cycling') ? recommended.links() : []),
+    ...(photosAsked ? [] : shownFields(kind)),
+    ...(!photosAsked && kind === 'Organization' && sports().includes('cycling') ? recommended.links() : []),
     ...aboutYou,
   ];
   // Spaces alone are no name.
@@ -581,7 +585,7 @@ form.addEventListener('submit', async (event) => {
   const { added: more = [], removed = [] } = update.handcycles ?? {};
   if (!update.changes.length && !more.length && !removed.length && !added.length && !update.note)
     return complain(
-      page.classList.contains('only-photos') ? 'Please add a photo first.' : 'Nothing is different yet. Change something above, add a photo, or write us a note.',
+      'Nothing is different yet. Change something above, add a photo, or write us a note.',
     );
 
   const endpoint = form.dataset.endpoint;
@@ -606,14 +610,14 @@ form.addEventListener('submit', async (event) => {
       left = left.slice(AT_ONCE);
     }
     await post(endpoint, left.length ? { ...update, ...sending(left) } : update);
-    finished('Thank you!', page.classList.contains('only-photos')
+    finished('Thank you!', photosAsked
         ? 'We got your photos and will check them soon.'
         : `We got your update about ${update.name} and will check it soon.`);
     get<HTMLTextAreaElement>('note').value = '';
     pictures.clear();
-    if (page.classList.contains('only-photos')) {
-      pictures.of(update.shown?.[0]?.of ?? '');
-      get('again').textContent = 'Send more photos of it';
+    if (photosAsked) {
+      pictures.of(photosAsked.item, photosAsked.sport);
+      get('again').textContent = 'Send more photos';
       return;
     }
     delete subjects[kind];
@@ -625,7 +629,7 @@ form.addEventListener('submit', async (event) => {
         : 'Your update isn’t lost. Please e-mail it to us instead.', update);
   } finally {
     send.disabled = false;
-    send.textContent = page.classList.contains('only-photos') ? 'Send photos' : 'Send update';
+    send.textContent = photosAsked ? 'Send photos' : 'Send update';
   }
 });
 
@@ -647,19 +651,30 @@ get('again').addEventListener('click', () => {
 
 // ---- Only photos of one thing ----
 
-/** Leaves only the photos, for people who were asked for some of one thing there. */
-function onlyPhotos(item: string) {
-  const name = get<HTMLInputElement>('o-name').value;
+interface Asked {
+  title: string;
+  hint: string;
+  /** What each photo shows, if not simply what the update is about. */
+  item: string;
+  sport?: string;
+  /** What else can be changed here, if anything is known of it. */
+  more?: string;
+}
+
+/** Leaves only the photos, for people who were asked for some of one thing. */
+function onlyPhotos(now: Asked) {
+  photosAsked = now;
   page.classList.add('only-photos');
-  get('photos-title').textContent = `Photos of the ${item} at ${name}`;
-  pictures.of(item);
-  // One that is not on the map has nothing else here to change.
-  get('all').hidden = !organization;
-  get('all').textContent = `Update something else about ${name}`;
+  get('photos-title').textContent = now.title;
+  get('photos-hint').textContent = `${now.hint} You can send up to ${MOST} at a time.`;
+  pictures.of(now.item, now.sport);
+  get('all').hidden = !now.more;
+  get('all').textContent = `Add details or correct something about ${now.more}`;
   send.textContent = 'Send photos';
 }
 
 function everything() {
+  photosAsked = undefined;
   page.classList.remove('only-photos');
   show();
     get('all').hidden = true;
@@ -674,25 +689,78 @@ get('all').addEventListener('click', () => {
 
 form.hidden = false;
 const asked = new URLSearchParams(location.search);
+/** A name in the address, as plain words. */
+const inAddress = (key: string) => asked.get(key)?.trim().slice(0, 120) ?? '';
+const toPhotos = location.hash === '#photos';
+const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ofKind = (kind: About) =>
+  ((form.querySelector(`[name="about"][value="${kind}"]`) as HTMLInputElement).checked = true);
 const organization = ORGANIZATIONS.find((one) => one.organization.id === asked.get('org'));
 if (organization) editOrganization(organization.organization);
 const named = asked.get('name');
-const item = asked.get('item')?.trim().slice(0, 120);
+const item = inAddress('item');
 const id = asked.get('org');
+const wanted = asked.get('handcycle');
 if (named && !organization && id && /^[\w-]{1,60}$/.test(id)) {
   which.value = named.slice(0, 200);
   start('Organization', { id, handcycles: [] }, { name: which.value }, 'We don’t have its details here yet. Fill in what you know.');
-} else if (named && !organization) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
-const wanted = asked.get('handcycle');
-if (wanted || asked.has('handcycles'))
-  (form.querySelector('[value="Handcycle"]') as HTMLInputElement).checked = true;
+} else if (named && !organization && !wanted) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
+if (wanted || asked.has('handcycles')) ofKind('Handcycle');
 for (const maker of MAKERS)
   for (const one of maker.handcycles)
     if (one.id === wanted) {
       handcycle.choose([fullName(maker, one)]);
       editHandcycle(fullName(maker, one));
     }
+
+const maker = inAddress('maker');
+if (maker && !subjects.Organization) {
+  // The wiki's name for it can be shorter, or longer: "Bowhead" is "Bowhead Corp" here.
+  const words = `${plain(maker)}-`;
+  const makers = ORGANIZATIONS.map((one) => one.organization).filter(({ type }) => type === 'maker' || type === 'equipment');
+  const known =
+    makers.find(({ name }) => plain(name) === plain(maker)) ??
+    makers.find(({ name }) => `${plain(name)}-`.startsWith(words) || words.startsWith(`${plain(name)}-`));
+  if (known) editOrganization(known);
+  else if (toPhotos) start('Organization', { id: `maker-${plain(maker)}`, handcycles: [] }, { name: maker }, '');
+}
 show();
-if (item && subjects.Organization) onlyPhotos(item);
+
+const name = get<HTMLInputElement>('o-name').value;
+const known = organization ? name : '';
+const sport = SPORTS.find(({ id }) => id === asked.get('sport'));
+if (subjects.Organization && item)
+  onlyPhotos({ title: `Photos of the ${item} at ${name}`, hint: 'Show the actual one they have there, the whole of it if you can.', item, more: known });
+else if (subjects.Organization && sport && toPhotos)
+  onlyPhotos({
+    title: `Photos of ${sport.name.toLowerCase()} at ${name}`,
+    hint: 'Such as people taking part, the place or the equipment.',
+    item: sport.name,
+    sport: sport.id,
+    more: known,
+  });
+else if (maker && toPhotos)
+  onlyPhotos({
+    title: `Photos of ${name}`,
+    hint: 'Such as what they make, and people using it.',
+    item: '',
+    more: subjects.Organization?.id?.startsWith('maker-') ? '' : name,
+  });
+else if (wanted && toPhotos && (subjects.Handcycle || inAddress('name'))) {
+  const [chosen = ''] = handcycle.chosen();
+  // One that the wiki has and this form doesn't know yet.
+  if (!chosen) start('Handcycle', { id: plain(wanted), handcycles: [] }, { model: inAddress('name') }, '');
+  onlyPhotos({
+    title: `Photos of the ${chosen || inAddress('name')}`,
+    hint: 'Of people riding it, if you can, and of the whole of it.',
+    item: '',
+    more: chosen,
+  });
+} else if (item && !id && toPhotos) {
+  // Such as a sit-ski: the answer is only its photos, under its name.
+  ofKind('Handcycle');
+  start('Handcycle', { id: `item-${plain(item)}`, handcycles: [] }, { model: item }, '');
+  onlyPhotos({ title: `Photos of the ${item}`, hint: 'Of people using it, if you can, and of the whole of it.', item: '' });
+}
 // Hidden until now, so the browser could not go there itself.
-if (location.hash === '#photos') get('photos').scrollIntoView({ behavior: 'instant' });
+if (toPhotos && !finish.hidden) get('photos').scrollIntoView({ behavior: 'instant' });

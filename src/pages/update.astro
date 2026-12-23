@@ -74,7 +74,7 @@ const handcycle: Field[] = [
     <h1 class="photos-only">Add photos</h1>
     <p class="photos-only">We check every photo before it goes on the <a href={SITE.wiki}>Able Bodied Wiki</a>.</p>
     <p class="usual">
-      Tell us what’s new or wrong. We check every update before it goes on the
+      Add details or photos, and correct anything that’s wrong. We check every update before it goes on the
       <a href={SITE.wiki}>Able Bodied Wiki</a> and the <a href="/handcycle-map/">handcycling map</a>.
     </p>
 
@@ -183,7 +183,7 @@ const handcycle: Field[] = [
       <section id="finish" hidden>
         <div id="photos">
           <h2 id="photos-title">Photos</h2>
-          <p class="photos-only">Show the actual one they have there, the whole of it if you can. You can send up to 24 at a time.</p>
+          <p class="photos-only" id="photos-hint"></p>
           <p class="usual" id="photos-say"></p>
           <label class="add">
             <input type="file" accept="image/*" multiple />

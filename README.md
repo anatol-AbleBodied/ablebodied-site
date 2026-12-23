@@ -55,6 +55,10 @@ or a handcycle. Answers become rows in the "Form updates" tab of the handcycling
 spreadsheet, for somebody to check; nothing on the wiki or map changes by
 itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one, and
 `?name=...` on an organization that has a wiki page but isn't on the map.
+Links for photos only: `?org=ORG-012&sport=paddling#photos`,
+`?org=ORG-012&item=Stricker+Lipo`, `?handcycle=bowhead-rx#photos`,
+`?maker=Bowhead#photos` and `?item=Sit-ski#photos`, with `&name=...` for an
+organization or handcycle that may not be known here.
 
 - **Saving answers**: `scripts/update-form.gs` runs in the spreadsheet (the
   steps are at its top). Its address goes in `updateForm` in `src/lib/site.ts`.
