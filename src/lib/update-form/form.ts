@@ -1,6 +1,8 @@
 /**
  * Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one,
  * ?name=... on an organization that is on the wiki but not on the map. With #photos it starts there.
+ * ?org=ORG-012&item=Bowhead+RX asks only for photos of that one there. For an organization that
+ * is not on the map, such as one of the wiki's own, &name=... says what it is called.
  */
 import organizations from '../../data/handcycle-map.json';
 import details from '../../data/organization-details.json';
@@ -27,6 +29,8 @@ interface Update {
   /** They said that we may show the photos. */
   mayUse?: boolean;
   credit?: string;
+  /** What the photos show, such as one of an organization's handcycles. */
+  photosOf?: string;
   note: string;
   by: string;
   email: string;
@@ -35,6 +39,8 @@ interface Update {
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = get<HTMLFormElement>('update');
+/** With the class only-photos it asks for nothing else. */
+const page = form.closest('.page') as HTMLElement;
 const which = get<HTMLInputElement>('which');
 const whichList = get<HTMLUListElement>('which-list');
 const finish = get('finish');
@@ -80,6 +86,14 @@ const handcycle = picker(get('handcycle'), () => {
 
 const pictures = photos(get('photos'));
 const mayUse = get<HTMLInputElement>('may-use');
+const photosOf = get<HTMLInputElement>('photos-of');
+photosOf.addEventListener('focus', () => {
+  const others = get<HTMLInputElement>('o-others').value.split(',');
+  const names = about() === 'Organization' ? [...handcycles.chosen(), ...others] : [];
+  get('photos-of-list').replaceChildren(
+    ...names.filter((name) => name.trim()).map((name) => new Option('', name.trim())),
+  );
+});
 
 const fieldsOf = (kind: About) => [...sections[kind].querySelectorAll<Field>('[data-label][name]')];
 const valueOf = (field: Field) =>
@@ -292,7 +306,7 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
           },
         }
       : {}),
-    ...(added.length ? { photos: added, mayUse: mayUse.checked, credit: value('credit') } : {}),
+    ...(added.length ? { photos: added, mayUse: mayUse.checked, credit: value('credit'), photosOf: value('photos-of') } : {}),
     note: value('note'),
     by: value('by'),
     email: value('email'),
@@ -316,6 +330,7 @@ const written = (update: Update) =>
       ? [`Handcycles removed: ${update.handcycles.removed.join(', ')}`]
       : []),
     ...(update.photos ? [`Photos: ${update.photos.length}, please attach them to this e-mail`] : []),
+    ...(update.photosOf ? [`They show: ${update.photosOf}`] : []),
     ...(update.credit ? [`Photo credit: ${update.credit}`] : []),
     ...(update.photos ? ['The photos may be shown on the wiki and websites: Yes'] : []),
     ...(update.note ? [`Note: ${update.note}`] : []),
@@ -341,6 +356,9 @@ function finished(title: string, say: string, byEmail?: Update) {
   after.scrollIntoView({ behavior: 'instant' });
   heading.focus({ preventScroll: true });
 }
+
+// What was wrong may be right now.
+form.addEventListener('input', () => (problem.hidden = true));
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -370,7 +388,9 @@ form.addEventListener('submit', async (event) => {
   const update = collect(kind, subject, added);
   const { added: more = [], removed = [] } = update.handcycles ?? {};
   if (!update.changes.length && !more.length && !removed.length && !added.length && !update.note)
-    return complain('Nothing is different yet. Change something above, add a photo, or write us a note.');
+    return complain(
+      page.classList.contains('only-photos') ? 'Please add a photo first.' : 'Nothing is different yet. Change something above, add a photo, or write us a note.',
+    );
 
   const endpoint = form.dataset.endpoint;
   if (!endpoint)
@@ -382,10 +402,17 @@ form.addEventListener('submit', async (event) => {
     const response = await fetch(endpoint, { method: 'POST', body: JSON.stringify(update) });
     const answer = (await response.json()) as { ok?: boolean };
     if (!response.ok || !answer.ok) throw new Error('Not saved');
-    finished('Thank you!', `We got your update about ${update.name} and will check it soon.`);
-    delete subjects[kind];
-    pictures.clear();
+    finished('Thank you!', page.classList.contains('only-photos')
+        ? 'We got your photos and will check them soon.'
+        : `We got your update about ${update.name} and will check it soon.`);
     get<HTMLTextAreaElement>('note').value = '';
+    pictures.clear();
+    if (page.classList.contains('only-photos')) {
+      photosOf.value = update.photosOf ?? '';
+      get('again').textContent = 'Send more photos of it';
+      return;
+    }
+    delete subjects[kind];
     which.value = '';
     handcycle.choose([]);
   } catch {
@@ -394,7 +421,7 @@ form.addEventListener('submit', async (event) => {
         : 'Your update isn’t lost. Please e-mail it to us instead.', update);
   } finally {
     send.disabled = false;
-    send.textContent = 'Send update';
+    send.textContent = page.classList.contains('only-photos') ? 'Send photos' : 'Send update';
   }
 });
 
@@ -414,6 +441,31 @@ get('again').addEventListener('click', () => {
   form.scrollIntoView();
 });
 
+// ---- Only photos of one thing ----
+
+/** Leaves only the photos, for people who were asked for some of one thing there. */
+function onlyPhotos(item: string) {
+  const name = get<HTMLInputElement>('o-name').value;
+  page.classList.add('only-photos');
+  get('photos-title').textContent = `Photos of the ${item} at ${name}`;
+  photosOf.value = item;
+  // One that is not on the map has nothing else here to change.
+  get('all').hidden = !organization;
+  get('all').textContent = `Update something else about ${name}`;
+  send.textContent = 'Send photos';
+}
+
+function everything() {
+  page.classList.remove('only-photos');
+  get('photos-title').textContent = 'Photos';
+  get('all').hidden = true;
+  send.textContent = 'Send update';
+}
+get('all').addEventListener('click', () => {
+  everything();
+  form.scrollIntoView({ behavior: 'instant' });
+});
+
 // ---- Opening it ----
 
 form.hidden = false;
@@ -421,7 +473,11 @@ const asked = new URLSearchParams(location.search);
 const organization = ORGANIZATIONS.find((one) => one.organization.id === asked.get('org'));
 if (organization) editOrganization(organization.organization);
 const named = asked.get('name');
-if (named) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
+const item = asked.get('item')?.trim().slice(0, 120);
+const id = asked.get('org');
+if (named && item && !organization && id && /^[\w-]{1,60}$/.test(id))
+  start('Organization', { id, handcycles: [] }, { name: named.slice(0, 200) }, '');
+else if (named && !organization) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
 const wanted = asked.get('handcycle');
 if (wanted || asked.has('handcycles'))
   (form.querySelector('[value="Handcycle"]') as HTMLInputElement).checked = true;
@@ -432,5 +488,6 @@ for (const maker of MAKERS)
       editHandcycle(fullName(maker, one));
     }
 show();
+if (item && subjects.Organization) onlyPhotos(item);
 // Hidden until now, so the browser could not go there itself.
 if (location.hash === '#photos') get('photos').scrollIntoView({ behavior: 'instant' });

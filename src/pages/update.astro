@@ -74,8 +74,10 @@ const handcycle: Field[] = [
   description="Tell us what has changed at a handcycling organization or with a handcycle, so the Able Bodied Wiki and map stay right."
 >
   <div class="page">
-    <h1>Update the wiki and map</h1>
-    <p>
+    <h1 class="usual">Update the wiki and map</h1>
+    <h1 class="photos-only">Add photos</h1>
+    <p class="photos-only">We check every photo before it goes on the <a href={SITE.wiki}>Able Bodied Wiki</a>.</p>
+    <p class="usual">
       Tell us what’s new or wrong. We check every update before it goes on the
       <a href={SITE.wiki}>Able Bodied Wiki</a> and the <a href="/handcycle-map/">handcycling map</a>.
     </p>
@@ -187,8 +189,9 @@ const handcycle: Field[] = [
 
       <section id="finish" hidden>
         <div id="photos">
-          <h2>Photos</h2>
-          <p>Photos of handcycles, and of people riding them, help the most. You can send up to 8 at a time.</p>
+          <h2 id="photos-title">Photos</h2>
+          <p class="photos-only">Show the actual one they have there, the whole of it if you can. You can send up to 8 at a time.</p>
+          <p class="usual">Photos of handcycles, and of people riding them, help the most. You can send up to 8 at a time.</p>
           <label class="add">
             <input type="file" accept="image/*" multiple />
             Add photos
@@ -203,6 +206,12 @@ const handcycle: Field[] = [
                 guardian for anyone under 18). Able Bodied may show them on its wiki and websites.
               </span>
             </label>
+            <div class="field" id="shows">
+              <label for="photos-of">What do they show?</label>
+              <input id="photos-of" type="text" list="photos-of-list" maxlength="120" aria-describedby="photos-of-hint" />
+              <datalist id="photos-of-list"></datalist>
+              <small id="photos-of-hint">Optional. If it is one of their handcycles, which one?</small>
+            </div>
             <div class="field">
               <label for="credit">Who should we credit?</label>
               <input id="credit" type="text" aria-describedby="credit-hint" />
@@ -220,6 +229,7 @@ const handcycle: Field[] = [
           <div class="field"><label for="by">Your name</label><input id="by" type="text" autocomplete="name" /></div>
           <div class="field"><label for="email">Your e-mail</label><input id="email" type="email" autocomplete="email" /></div>
         </div>
+        <button type="button" class="link" id="all" hidden>Update something else about it too</button>
         <div class="trap" aria-hidden="true"><label>Leave this empty <input id="trap" type="text" tabindex="-1" autocomplete="off" /></label></div>
         <p id="problem" role="alert" hidden></p>
         <button type="submit" class="btn" id="send">Send update</button>
@@ -381,6 +391,15 @@ const handcycle: Field[] = [
     .offers label:has(:checked) {
       border-color: var(--link);
       background: #eaf4fb;
+    }
+
+    /* Opened by a link that asks for photos of one thing. */
+    &.only-photos :is(.usual, .kinds, [data-about], #shows),
+    &:not(.only-photos) .photos-only {
+      display: none;
+    }
+    &.only-photos #photos h2 {
+      margin-top: 24px;
     }
 
     #photos .add {

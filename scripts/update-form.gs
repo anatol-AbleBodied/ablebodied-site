@@ -19,7 +19,7 @@ const TAB = 'Form updates';
 const COLUMNS = [
   'Sent', 'Status', 'About', 'ID', 'Name', 'Changes', 'Handcycles added',
   'Handcycles removed', 'Handcycles there now', 'Note', 'Sent by', 'Their e-mail',
-  'Wiki page', 'Data', 'Result', 'Photos', 'Photo credit',
+  'Wiki page', 'Data', 'Result', 'Photos', 'Photo credit', 'Photos of',
 ];
 const LONGEST = 40000; // A cell holds 50,000 characters.
 const A_DAY = 300; // More than this in a day is not people.
@@ -108,6 +108,7 @@ function add(sent, data, photos) {
     cell(list(handcycles.added).join('\n')), cell(list(handcycles.removed).join('\n')),
     cell(list(handcycles.now).join('\n')), cell(sent.note), cell(sent.by), cell(sent.email),
     cell(sent.wiki), cell(data), '', cell(photos.join('\n')), cell(sent.credit),
+    cell(sent.photosOf),
   ]);
 }
 
