@@ -70,7 +70,7 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
   const rows = new Map<string, Place & { sport?: string }>();
   let chosen: Chosen[] = [];
   /** What the next ones show, until somebody says otherwise. */
-  let usual = '';
+  let usual: { of: string; sport?: string } = { of: '' };
   /** Counts the times it was emptied: a photo still being read then belongs to another update. */
   let round = 0;
   let reading = Promise.resolve();
@@ -139,14 +139,14 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
         const photo = await smaller(file);
         if (now !== round) return [];
         const id = crypto.randomUUID().slice(0, 8);
-        const sport = rows.get(at)?.sport;
+        const sport = at ? rows.get(at)?.sport : usual.sport;
         const about = at === IN_TEXT;
         chosen.push({
           ...photo,
-          of: about ? '' : at || usual,
+          of: about ? '' : at || usual.of,
           description: '',
           id,
-          ...(sport ? { sport } : {}),
+          ...(sport && !about ? { sport } : {}),
           ...(about ? { about } : {}),
           at,
         });
@@ -272,13 +272,13 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
       show();
     },
     /** Names what the photos added from now on show. */
-    of(item: string) {
-      usual = item;
+    of(item: string, sport?: string) {
+      usual = { of: item, ...(sport ? { sport } : {}) };
     },
     clear() {
       round += 1;
       chosen = [];
-      usual = '';
+      usual = { of: '' };
       own.says.textContent = '';
       for (const field of rest.querySelectorAll('input')) {
         if (field.type === 'checkbox') field.checked = false;
