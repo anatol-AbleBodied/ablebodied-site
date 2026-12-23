@@ -13,11 +13,12 @@ import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
 import { type Photo, photos } from './photos';
 import { picker } from './picker';
+import { affiliation } from './affiliation';
 import { type Ride, rides } from './rides';
 import { OTHERS, SPORTS } from './sports';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-type About = 'Organization' | 'Handcycle';
+type About = 'Organization' | 'Handcycle' | 'Equipment';
 type Values = Record<string, string | boolean>;
 
 /** What scripts/update-form.gs gets. */
@@ -46,6 +47,8 @@ interface Update {
   note: string;
   by: string;
   email: string;
+  /** How they are connected to it: src/lib/update-form/affiliation.ts. */
+  affiliation: string[];
   trap: string;
 }
 
@@ -62,7 +65,14 @@ const after = get('after');
 const sections = {
   Organization: form.querySelector<HTMLElement>('[data-about="Organization"]') as HTMLElement,
   Handcycle: form.querySelector<HTMLElement>('[data-about="Handcycle"]') as HTMLElement,
+  Equipment: form.querySelector<HTMLElement>('[data-about="Equipment"]') as HTMLElement,
 };
+const connection = affiliation(get<HTMLFieldSetElement>('affiliation'));
+/** Whose name the question about how they are connected carries. */
+const connectedTo = (kind: About) =>
+  get<HTMLInputElement>(kind === 'Organization' ? 'o-name' : kind === 'Handcycle' ? 'h-maker' : 'e-maker').value;
+for (const id of ['o-name', 'h-maker', 'e-maker'])
+  get(id).addEventListener('input', () => connection.about(about(), connectedTo(about())));
 
 /** What is being updated on each side of the form, as it was when it was chosen. */
 interface Subject {
@@ -232,8 +242,12 @@ function start(
 
 function show() {
   const kind = about();
+  // Nothing to choose first: there is no list of other equipment here.
+  if (kind === 'Equipment' && !subjects.Equipment)
+    return start('Equipment', { handcycles: [] }, {}, 'Tell us what it is and what you know about it.');
+  connection.about(kind, connectedTo(kind));
   for (const [name, section] of Object.entries(sections)) section.hidden = name !== kind;
-  for (const name of ['Organization', 'Handcycle'] as const) {
+  for (const name of ['Organization', 'Handcycle', 'Equipment'] as const) {
     const rest = sections[name].querySelector<HTMLElement>('.rest');
     if (rest) rest.hidden = !subjects[name];
   }
@@ -243,7 +257,9 @@ function show() {
   get('photos-say').textContent =
     kind === 'Organization'
       ? 'Such as people riding, the place or an event. For photos of a handcycle, use the button with its name above.'
-      : 'Photos of it, and of people riding it, help the most.';
+      : kind === 'Handcycle'
+        ? 'Photos of it, and of people riding it, help the most.'
+        : 'Photos of it, and of people using it, help the most.';
   problem.hidden = true;
 }
 
@@ -450,7 +466,13 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
   const offers = sports();
   const now = offers.includes('cycling') ? handcycles.chosen() : subject.handcycles;
   const others = OTHERS.filter(({ id }) => offers.includes(id));
-  const name = kind === 'Organization' ? value('o-name') : `${value('h-maker')} ${value('h-model')}`;
+  const name =
+    kind === 'Organization'
+      ? value('o-name')
+      : kind === 'Handcycle'
+        ? `${value('h-maker')} ${value('h-model')}`
+        : `${value('e-maker')} ${value('e-model')}`;
+  const connected = connection.chosen();
   return {
     about: kind,
     ...(id ? { id } : {}),
@@ -476,9 +498,11 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
         }
       : {}),
     ...(added.length ? { ...sending(added), mayUse: mayUse.checked, credit: value('credit') } : {}),
-    note: value('note'),
+    // Also in the note, which every copy of the spreadsheet's script keeps.
+    note: [`Connection: ${connected.join('; ')}`, value('note')].filter(Boolean).join('\n'),
     by: value('by'),
     email: value('email'),
+    affiliation: connected,
     trap: value('trap'),
   };
 }
@@ -556,12 +580,14 @@ form.addEventListener('submit', async (event) => {
       wrong,
     );
   }
+  if (connection.chosen().length === 0)
+    return complain('Please tick how you are connected to it, or “No connection”.', connection.first());
   const added = await pictures.chosen();
   if (added.length && !mayUse.checked)
     return complain('Please tick the box that says we may show the photos, or take the photos out.', mayUse);
   const update = collect(kind, subject, added);
   const { added: more = [], removed = [] } = update.handcycles ?? {};
-  if (!update.changes.length && !more.length && !removed.length && !added.length && !update.note)
+  if (!update.changes.length && !more.length && !removed.length && !added.length && !get<HTMLTextAreaElement>('note').value.trim())
     return complain(
       page.classList.contains('only-photos') ? 'Please add a photo first.' : 'Nothing is different yet. Change something above, add a photo, or write us a note.',
     );

@@ -43,6 +43,20 @@ const ofSport = (id: string, sport: string, equipment?: string): Field[] => [
   { name: `${id}-link`, called: `${sport}: page`, label: 'Its page on their website', type: 'url', wide: true },
   { name: `${id}-notes`, called: `${sport}: notes`, label: 'Anything people should know?', wide: true, rows: 2 },
 ];
+/** Any other equipment the wiki has a page for (2026-12-23): there is no list of it here, so all is typed. */
+const equipment: Field[] = [
+  { name: 'maker', label: 'Who makes it', list: MAKERS.map((maker) => maker.name), required: true },
+  { name: 'model', label: 'What it is called', required: true, hint: 'Such as GRIT Freedom Chair or Mobi-Chair' },
+  { name: 'sport', label: 'What it is for', options: SPORTS.map(({ name }) => name) },
+  { name: 'price', label: 'Price', hint: 'With its currency, such as $4,995' },
+  { name: 'weight', label: 'Weight', hint: 'Such as 55 lb' },
+  { name: 'length', label: 'Length' },
+  { name: 'width', label: 'Width' },
+  { name: 'height', label: 'Height' },
+  { name: 'link', label: 'Where it is sold', type: 'url', wide: true },
+  { name: 'picture', label: 'Link to a picture', type: 'url', wide: true, hint: 'One we may use, such as from the maker’s site' },
+];
+
 const handcycle: Field[] = [
   { name: 'maker', label: 'Manufacturer', list: MAKERS.map((maker) => maker.name), required: true },
   { name: 'model', label: 'Model', required: true },
@@ -67,7 +81,7 @@ const handcycle: Field[] = [
 
 <Base
   title="Update the handcycling wiki"
-  description="Tell us what has changed at a handcycling organization or with a handcycle, so the Able Bodied Wiki and map stay right."
+  description="Tell us what has changed at an organization, or with a handcycle or other adaptive equipment, so the Able Bodied Wiki and map stay right."
 >
   <div class="page">
     <h1 class="usual">Update the wiki and map</h1>
@@ -85,6 +99,7 @@ const handcycle: Field[] = [
         <legend>What are you updating?</legend>
         <label><input type="radio" name="about" value="Organization" checked /> An organization</label>
         <label><input type="radio" name="about" value="Handcycle" /> A handcycle</label>
+        <label><input type="radio" name="about" value="Equipment" /> Other equipment</label>
       </fieldset>
 
       <section data-about="Organization">
@@ -180,6 +195,19 @@ const handcycle: Field[] = [
         </div>
       </section>
 
+      <section data-about="Equipment" hidden>
+        <div class="rest" hidden>
+          <p class="found"></p>
+          <div class="fields">
+            {equipment.map((field) => <FormField field={field} prefix="e" none="Not sure" />)}
+            <div class="field wide">
+              <label for="e-about">About it</label>
+              <textarea id="e-about" name="description" data-label="About" rows="5"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="finish" hidden>
         <div id="photos">
           <h2 id="photos-title">Photos</h2>
@@ -212,11 +240,17 @@ const handcycle: Field[] = [
           <textarea id="note" rows="3"></textarea>
         </div>
         <h2>About you</h2>
-        <p>Optional, in case we have a question. We don’t publish it.</p>
+        <p>In case we have a question. We don’t publish it.</p>
         <div class="fields">
           <div class="field"><label for="by">Your name</label><input id="by" type="text" autocomplete="name" /></div>
-          <div class="field"><label for="email">Your e-mail</label><input id="email" type="email" autocomplete="email" /></div>
+          <div class="field"><label for="email">Your e-mail</label><input id="email" type="email" autocomplete="email" required /></div>
         </div>
+        {/* src/lib/update-form/affiliation.ts names what is updated and gives the choices that fit it. */}
+        <fieldset class="offers" id="affiliation">
+          <legend>How are you connected to it?</legend>
+          <p>Tick all that are true.</p>
+          <div class="choices"></div>
+        </fieldset>
         <button type="button" class="link" id="all" hidden>Update something else about it too</button>
         <div class="trap" aria-hidden="true"><label>Leave this empty <input id="trap" type="text" tabindex="-1" autocomplete="off" /></label></div>
         <p id="problem" role="alert" hidden></p>

@@ -19,7 +19,7 @@ const TAB = 'Form updates';
 const COLUMNS = [
   'Sent', 'Status', 'About', 'ID', 'Name', 'Changes', 'Handcycles added',
   'Handcycles removed', 'Handcycles there now', 'Note', 'Sent by', 'Their e-mail',
-  'Wiki page', 'Data', 'Result', 'Photos', 'Photo credit', 'Photos of',
+  'Wiki page', 'Data', 'Result', 'Photos', 'Photo credit', 'Photos of', 'Connection',
 ];
 const LONGEST = 40000; // A cell holds 50,000 characters.
 const A_DAY = 300; // More than this in a day is not people.
@@ -43,8 +43,11 @@ function doPost(event) {
     if (data.length > LONGEST) return answer({ ok: false, error: 'Too long' });
     // A field people cannot see: only a robot fills it in.
     if (sent.trap) return answer({ ok: true });
-    if (!sent.name || (sent.about !== 'Organization' && sent.about !== 'Handcycle'))
+    if (!sent.name || !['Organization', 'Handcycle', 'Equipment'].includes(sent.about))
       return answer({ ok: false, error: 'Not from the form' });
+    // The form asks for both: an e-mail to reach them, and how they are connected to it.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(sent.email || '')) || !list(sent.affiliation).length)
+      return answer({ ok: false, error: 'No e-mail or connection' });
     // "/9j/" is how a JPEG begins.
     if (photos.length > PHOTOS || photos.some((photo) => photo.length > LONGEST_PHOTO || !photo.startsWith('/9j/')))
       return answer({ ok: false, error: 'Not photos from the form' });
@@ -108,7 +111,7 @@ function add(sent, data, photos) {
     cell(list(handcycles.added).join('\n')), cell(list(handcycles.removed).join('\n')),
     cell(list(handcycles.now).join('\n')), cell(sent.note), cell(sent.by), cell(sent.email),
     cell(sent.wiki), cell(data), '', cell(photos.join('\n')), cell(sent.credit),
-    cell(sent.photosOf),
+    cell(sent.photosOf), cell(list(sent.affiliation).join('\n')),
   ]);
 }
 
