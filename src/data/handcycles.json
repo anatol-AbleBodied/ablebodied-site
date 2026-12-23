@@ -1045,21 +1045,6 @@
   ]
  },
  {
-  "name": "CHC",
-  "make": "CHC",
-  "wiki": "https://wiki.ablebodied.org/books/chc",
-  "handcycles": [
-   {
-    "id": "chc-handcycle",
-    "name": "Handcycle",
-    "wiki": "https://wiki.ablebodied.org/books/chc/page/chc-handcycle",
-    "eAssist": "Yes",
-    "style": "Delta Recreational",
-    "about": "An e-assist handcycle that is easy to step into, shown at Taipei Cycle in 2024 with crash-warning and tracking features. We have not confirmed where it is sold."
-   }
-  ]
- },
- {
   "name": "Decathlon",
   "make": "Decathlon",
   "wiki": "https://wiki.ablebodied.org/books/decathlon",
