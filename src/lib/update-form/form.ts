@@ -1,10 +1,10 @@
 /**
  * Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one,
- * ?name=... on an organization that is on the wiki but not on the map. With #photos it starts there.
- * ?org=ORG-012&item=Bowhead+RX asks only for photos of that one there. For an organization that
- * is not on the map, such as one of the wiki's own, &name=... says what it is called.
+ * ?name=... on an organization that it doesn't know, with its ?org=... if it has one. With #photos
+ * it starts there. ?org=ORG-012&item=Bowhead+RX asks only for photos of that one there.
  */
 import organizations from '../../data/handcycle-map.json';
+import more from '../../data/more-organizations.json';
 import details from '../../data/organization-details.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
@@ -66,8 +66,11 @@ const TYPES = {
   program: 'Handcycling program',
   maker: 'Handcycle maker',
   equipment: 'Maker of other adaptive equipment',
+  other: 'Other adaptive program or place',
 };
-const ORGANIZATIONS = (organizations as Organization[])
+/** On the map, or only on the wiki: then all that is known is here, and `type` can be another kind. */
+type Known = Omit<Organization, 'type'> & { type: keyof typeof TYPES; social?: string; prices?: string; page?: string };
+const ORGANIZATIONS = [...(organizations as Known[]), ...(more as Known[])]
   .map((organization) => {
     const { name, city, region, country } = organization;
     const place = [city, region, country === 'USA' ? '' : country].filter(Boolean).join(', ');
@@ -143,7 +146,7 @@ function show() {
 
 const CHANGE_WHAT_IS_WRONG = 'Here is what we have. Change what’s wrong and add what’s missing.';
 
-function editOrganization(organization: Organization) {
+function editOrganization(organization: Known) {
   const { listed, others } = handcyclesOf(organization);
   const { id, name, wiki, type } = organization;
   which.value = name;
@@ -151,6 +154,9 @@ function editOrganization(organization: Organization) {
     'Organization',
     { id, wiki, handcycles: listed },
     {
+      social: organization.social ?? '',
+      prices: organization.prices ?? '',
+      page: organization.page ?? '',
       ...(details as Record<string, Values>)[id],
       name,
       type: TYPES[type],
@@ -481,9 +487,10 @@ if (organization) editOrganization(organization.organization);
 const named = asked.get('name');
 const item = asked.get('item')?.trim().slice(0, 120);
 const id = asked.get('org');
-if (named && item && !organization && id && /^[\w-]{1,60}$/.test(id))
-  start('Organization', { id, handcycles: [] }, { name: named.slice(0, 200) }, '');
-else if (named && !organization) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
+if (named && !organization && id && /^[\w-]{1,60}$/.test(id)) {
+  which.value = named.slice(0, 200);
+  start('Organization', { id, handcycles: [] }, { name: which.value }, 'We don’t have its details here yet. Fill in what you know.');
+} else if (named && !organization) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
 const wanted = asked.get('handcycle');
 if (wanted || asked.has('handcycles'))
   (form.querySelector('[value="Handcycle"]') as HTMLInputElement).checked = true;
