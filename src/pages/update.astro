@@ -191,13 +191,14 @@ const handcycle: Field[] = [
         <div id="photos">
           <h2 id="photos-title">Photos</h2>
           <p class="photos-only">Show the actual one they have there, the whole of it if you can. You can send up to 8 at a time.</p>
-          <p class="usual">Photos of handcycles, and of people riding them, help the most. You can send up to 8 at a time.</p>
+          <p class="usual">Photos of handcycles, and of people riding them, help the most. Say under each which handcycle it shows. You can send up to 8 at a time.</p>
           <label class="add">
             <input type="file" accept="image/*" multiple />
             Add photos
           </label>
           <p class="says" role="status"></p>
           <ul aria-label="Photos to send"></ul>
+          <datalist id="photos-of-list"></datalist>
           <div class="with-photos" hidden>
             <label class="agree">
               <input type="checkbox" id="may-use" />
@@ -206,12 +207,6 @@ const handcycle: Field[] = [
                 guardian for anyone under 18). Able Bodied may show them on its wiki and websites.
               </span>
             </label>
-            <div class="field" id="shows">
-              <label for="photos-of">What do they show?</label>
-              <input id="photos-of" type="text" list="photos-of-list" maxlength="120" aria-describedby="photos-of-hint" />
-              <datalist id="photos-of-list"></datalist>
-              <small id="photos-of-hint">Optional. If it is one of their handcycles, which one?</small>
-            </div>
             <div class="field">
               <label for="credit">Who should we credit?</label>
               <input id="credit" type="text" aria-describedby="credit-hint" />
@@ -394,7 +389,7 @@ const handcycle: Field[] = [
     }
 
     /* Opened by a link that asks for photos of one thing. */
-    &.only-photos :is(.usual, .kinds, [data-about], #shows),
+    &.only-photos :is(.usual, .kinds, [data-about], #photos li input),
     &:not(.only-photos) .photos-only {
       display: none;
     }
@@ -435,7 +430,7 @@ const handcycle: Field[] = [
     }
     #photos ul {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
       margin: 16px 0;
       padding: 0;
@@ -451,6 +446,9 @@ const handcycle: Field[] = [
       border-radius: 8px;
       background: var(--page);
       object-fit: contain;
+    }
+    #photos li input {
+      margin-top: 8px;
     }
     #photos li button {
       position: absolute;

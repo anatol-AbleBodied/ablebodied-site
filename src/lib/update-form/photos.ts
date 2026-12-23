@@ -9,10 +9,12 @@ export interface Photo {
   data: string;
   width: number;
   height: number;
+  /** What it shows, such as one of an organization's handcycles. */
+  of: string;
 }
 
 /** Drawing it again makes any kind a JPEG, turns it upright, and leaves out where it was taken. */
-async function smaller(file: File): Promise<Photo> {
+async function smaller(file: File): Promise<Omit<Photo, 'of'>> {
   const picture = new Image();
   picture.src = URL.createObjectURL(file);
   try {
@@ -41,6 +43,8 @@ export function photos(part: HTMLElement) {
   const says = part.querySelector('.says') as HTMLElement;
   const rest = part.querySelector('.with-photos') as HTMLElement;
   let chosen: Photo[] = [];
+  /** What the next ones show, until somebody says otherwise. */
+  let usual = '';
   /** Counts the times it was emptied: a photo still being read then belongs to another update. */
   let round = 0;
   let reading = Promise.resolve();
@@ -62,7 +66,15 @@ export function photos(part: HTMLElement) {
           show();
           input.focus();
         });
-        item.append(picture, remove);
+        const shows = document.createElement('input');
+        shows.type = 'text';
+        shows.maxLength = 120;
+        shows.value = photo.of;
+        shows.placeholder = 'Which one?';
+        shows.setAttribute('list', 'photos-of-list');
+        shows.setAttribute('aria-label', `What photo ${index + 1} shows`);
+        shows.addEventListener('input', () => (photo.of = shows.value.trim()));
+        item.append(picture, remove, shows);
         return item;
       }),
     );
@@ -82,7 +94,7 @@ export function photos(part: HTMLElement) {
       try {
         const photo = await smaller(file);
         if (now !== round) return;
-        chosen.push(photo);
+        chosen.push({ ...photo, of: usual });
         show();
       } catch {
         failed.push(file.name);
@@ -110,9 +122,14 @@ export function photos(part: HTMLElement) {
       await reading;
       return chosen;
     },
+    /** Names what the photos added from now on show. */
+    of(item: string) {
+      usual = item;
+    },
     clear() {
       round += 1;
       chosen = [];
+      usual = '';
       says.textContent = '';
       for (const field of rest.querySelectorAll('input')) {
         if (field.type === 'checkbox') field.checked = false;

@@ -29,7 +29,7 @@ interface Update {
   /** They said that we may show the photos. */
   mayUse?: boolean;
   credit?: string;
-  /** What the photos show, such as one of an organization's handcycles. */
+  /** What the photos show: one name for all of them, or a line for each in their order. */
   photosOf?: string;
   note: string;
   by: string;
@@ -86,8 +86,8 @@ const handcycle = picker(get('handcycle'), () => {
 
 const pictures = photos(get('photos'));
 const mayUse = get<HTMLInputElement>('may-use');
-const photosOf = get<HTMLInputElement>('photos-of');
-photosOf.addEventListener('focus', () => {
+// The names to choose from for a photo, as they are now.
+get('photos').addEventListener('focusin', () => {
   const others = get<HTMLInputElement>('o-others').value.split(',');
   const names = about() === 'Organization' ? [...handcycles.chosen(), ...others] : [];
   get('photos-of-list').replaceChildren(
@@ -279,6 +279,12 @@ get('new-handcycle').addEventListener('click', () => {
 const said = (value: string | boolean | undefined) =>
   typeof value === 'boolean' ? (value ? 'Yes' : 'No') : (value ?? '');
 
+/** The script puts this in one cell of the sheet. */
+function shown(added: Photo[]) {
+  const names = added.map((photo) => photo.of);
+  return new Set(names).size > 1 ? names.map((name) => name || '(not said)').join('\n') : (names[0] ?? '');
+}
+
 function collect(kind: About, subject: Subject, added: Photo[]): Update {
   const { id, wiki, before } = subject;
   const changes = fieldsOf(kind).flatMap((field) => {
@@ -306,7 +312,7 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
           },
         }
       : {}),
-    ...(added.length ? { photos: added, mayUse: mayUse.checked, credit: value('credit'), photosOf: value('photos-of') } : {}),
+    ...(added.length ? { photos: added, mayUse: mayUse.checked, credit: value('credit'), photosOf: shown(added) } : {}),
     note: value('note'),
     by: value('by'),
     email: value('email'),
@@ -330,7 +336,7 @@ const written = (update: Update) =>
       ? [`Handcycles removed: ${update.handcycles.removed.join(', ')}`]
       : []),
     ...(update.photos ? [`Photos: ${update.photos.length}, please attach them to this e-mail`] : []),
-    ...(update.photosOf ? [`They show: ${update.photosOf}`] : []),
+    ...(update.photosOf ? [`They show: ${update.photosOf.replaceAll('\n', ', ')}`] : []),
     ...(update.credit ? [`Photo credit: ${update.credit}`] : []),
     ...(update.photos ? ['The photos may be shown on the wiki and websites: Yes'] : []),
     ...(update.note ? [`Note: ${update.note}`] : []),
@@ -408,7 +414,7 @@ form.addEventListener('submit', async (event) => {
     get<HTMLTextAreaElement>('note').value = '';
     pictures.clear();
     if (page.classList.contains('only-photos')) {
-      photosOf.value = update.photosOf ?? '';
+      pictures.of(update.photosOf ?? '');
       get('again').textContent = 'Send more photos of it';
       return;
     }
@@ -448,7 +454,7 @@ function onlyPhotos(item: string) {
   const name = get<HTMLInputElement>('o-name').value;
   page.classList.add('only-photos');
   get('photos-title').textContent = `Photos of the ${item} at ${name}`;
-  photosOf.value = item;
+  pictures.of(item);
   // One that is not on the map has nothing else here to change.
   get('all').hidden = !organization;
   get('all').textContent = `Update something else about ${name}`;
