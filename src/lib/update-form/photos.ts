@@ -12,6 +12,11 @@ export interface Photo {
   /** What it shows, such as one of an organization's handcycles. */
   of: string;
   description: string;
+  id: string;
+  /** Added in another sport's part. */
+  sport?: string;
+  /** It stands in the text of "About it". */
+  about?: true;
 }
 
 /** Drawing it again makes any kind a JPEG, turns it upright, and leaves out where it was taken. */
@@ -37,8 +42,9 @@ async function smaller(file: Blob): Promise<Pick<Photo, 'data' | 'width' | 'heig
   }
 }
 
-/** One that was chosen, and the handcycle it was added beside, or '' for the "Photos" part. */
+/** One that was chosen, and the handcycle it was added beside, or '' for the "Photos" part, or IN_TEXT. */
 type Chosen = Photo & { at: string };
+const IN_TEXT = 'About it';
 /** Where photos are added and shown. */
 interface Place {
   /** A paste while the focus is in here is for this one. */
@@ -50,9 +56,10 @@ interface Place {
 
 /**
  * Runs the "Photos" part of src/pages/update.astro, and "Add photos" beside each handcycle.
- * `beside` names the handcycles that have one now.
+ * `beside` names the handcycles and sports that have one now, `inText` the ids and descriptions of
+ * the pictures that are in the text of "About it".
  */
-export function photos(part: HTMLElement, beside: () => string[]) {
+export function photos(part: HTMLElement, beside: () => string[], inText: () => Map<string, string>) {
   const rest = part.querySelector('.with-photos') as HTMLElement;
   const own: Place = {
     around: part,
@@ -60,7 +67,7 @@ export function photos(part: HTMLElement, beside: () => string[]) {
     list: part.querySelector('ul') as HTMLElement,
     says: part.querySelector('.says') as HTMLElement,
   };
-  const rows = new Map<string, Place>();
+  const rows = new Map<string, Place & { sport?: string }>();
   let chosen: Chosen[] = [];
   /** What the next ones show, until somebody says otherwise. */
   let usual = '';
@@ -70,6 +77,11 @@ export function photos(part: HTMLElement, beside: () => string[]) {
 
   /** Those of a handcycle that was taken out are kept, in the "Photos" part. */
   const placeOf = (at: string) => (beside().includes(at) && rows.get(at)) || own;
+  /** Without those that were taken out of the text: they stay in `chosen` for its undo. */
+  const kept = () => {
+    const text = inText();
+    return chosen.filter(({ at, id }) => at !== IN_TEXT || text.has(id));
+  };
 
   function tile(photo: Chosen, index: number, place: Place) {
     const item = document.createElement('li');
@@ -106,42 +118,61 @@ export function photos(part: HTMLElement, beside: () => string[]) {
   function show() {
     for (const place of [own, ...rows.values()])
       place.list.replaceChildren(
-        ...chosen.filter(({ at }) => placeOf(at) === place).map((photo, index) => tile(photo, index, place)),
+        ...chosen.filter(({ at }) => at !== IN_TEXT && placeOf(at) === place).map((photo, index) => tile(photo, index, place)),
       );
-    rest.hidden = !chosen.length;
+    rest.hidden = !kept().length;
   }
 
-  async function add(files: File[], at: string) {
-    // Out of the list since: then it is a photo like any other.
-    const of = at || usual;
+  async function add(files: File[], at: string, say?: (text: string) => void): Promise<string[]> {
+    const tell = say ?? ((text: string) => (placeOf(at).says.textContent = text));
+    const ids: string[] = [];
     const now = round;
     const failed: string[] = [];
     let extra = false;
-    placeOf(at).says.textContent = 'Getting them ready…';
+    tell('Getting them ready…');
     for (const file of files) {
-      if (chosen.length >= MOST) {
+      if (kept().length + (at === IN_TEXT ? ids.length : 0) >= MOST) {
         extra = true;
         break;
       }
       try {
         const photo = await smaller(file);
-        if (now !== round) return;
-        chosen.push({ ...photo, of, description: '', at });
+        if (now !== round) return [];
+        const id = crypto.randomUUID().slice(0, 8);
+        const sport = rows.get(at)?.sport;
+        const about = at === IN_TEXT;
+        chosen.push({
+          ...photo,
+          of: about ? '' : at || usual,
+          description: '',
+          id,
+          ...(sport ? { sport } : {}),
+          ...(about ? { about } : {}),
+          at,
+        });
+        ids.push(id);
         show();
       } catch {
         failed.push(file.name);
       }
     }
-    if (now !== round) return;
-    placeOf(at).says.textContent = [
+    if (now !== round) return [];
+    tell(
+      [
       failed.length ? `We couldn’t open ${failed.join(', ')}. Please try a JPEG or PNG.` : '',
       extra ? `You can send up to ${MOST} photos at a time.` : '',
     ]
-      .filter(Boolean)
-      .join(' ');
+        .filter(Boolean)
+        .join(' '),
+    );
+    return ids;
   }
 
-  const queue = (files: File[], at: string) => (reading = reading.then(() => add(files, at)));
+  function queue(files: File[], at: string, say?: (text: string) => void) {
+    const added = reading.then(() => add(files, at, say));
+    reading = added.then(() => {});
+    return added;
+  }
 
   /** By file, or with "Paste a photo". */
   function listen({ input, says }: Place, paste: HTMLButtonElement, at: string) {
@@ -177,7 +208,8 @@ export function photos(part: HTMLElement, beside: () => string[]) {
   });
   document.addEventListener('paste', (event) => {
     const pictures = [...(event.clipboardData?.files ?? [])].filter(({ type }) => type.startsWith('image/'));
-    if (!pictures.length || part.closest('[hidden]')) return;
+    // The text editor takes its own.
+    if (event.defaultPrevented || !pictures.length || part.closest('[hidden]')) return;
     // Copied from a page or document: the words are what a text field wants.
     const typing = event.target instanceof Element && event.target.closest('input[type="text"], textarea');
     if (typing && event.clipboardData?.types.includes('text/plain')) return;
@@ -188,8 +220,8 @@ export function photos(part: HTMLElement, beside: () => string[]) {
   });
 
   return {
-    /** "Add photos" for this handcycle, with those it has. */
-    row(name: string): HTMLElement {
+    /** "Add photos" for this handcycle, or for a sport, with those it has. */
+    row(name: string, sport?: string): HTMLElement {
       const row = document.createElement('div');
       row.className = 'photos-of';
       const label = document.createElement('label');
@@ -198,21 +230,21 @@ export function photos(part: HTMLElement, beside: () => string[]) {
       input.type = 'file';
       input.accept = 'image/*';
       input.multiple = true;
-      input.setAttribute('aria-label', `Add photos of the ${name}`);
+      input.setAttribute('aria-label', `Add photos: ${name}`);
       label.append(input, 'Add photos');
       const paste = document.createElement('button');
       paste.type = 'button';
       paste.className = 'add paste';
       paste.textContent = 'Paste a photo';
-      paste.setAttribute('aria-label', `Paste a photo of the ${name}`);
+      paste.setAttribute('aria-label', `Paste a photo: ${name}`);
       const says = document.createElement('p');
       says.className = 'says';
       says.setAttribute('role', 'status');
       const list = document.createElement('ul');
       list.className = 'photo-list';
-      list.setAttribute('aria-label', `Photos of the ${name}`);
+      list.setAttribute('aria-label', `Photos: ${name}`);
       row.append(label, paste, says, list);
-      const place = { around: row, input, list, says };
+      const place = { around: row, input, list, says, ...(sport ? { sport } : {}) };
       rows.set(name, place);
       listen(place, paste, name);
       return row;
@@ -225,11 +257,18 @@ export function photos(part: HTMLElement, beside: () => string[]) {
     /** Once the last ones are ready. */
     chosen: async (): Promise<Photo[]> => {
       await reading;
-      return chosen;
+      const text = inText();
+      return kept().map((photo) => (photo.about ? { ...photo, description: text.get(photo.id) ?? '' } : photo));
+    },
+    /** For the text of "About it". */
+    addToText: (files: File[], say: (text: string) => void) => queue(files, IN_TEXT, say),
+    see(id: string) {
+      const photo = chosen.find((one) => one.id === id);
+      return photo && `data:image/jpeg;base64,${photo.data}`;
     },
     /** These arrived. */
     sent(photos: Photo[]) {
-      chosen = chosen.filter((one) => !photos.includes(one));
+      chosen = chosen.filter(({ id }) => !photos.some((one) => one.id === id));
       show();
     },
     /** Names what the photos added from now on show. */

@@ -1,27 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import FormField, { type Field } from '../components/FormField.astro';
 import HandcyclePicker from '../components/HandcyclePicker.astro';
 import { MAKERS } from '../lib/update-form/catalog';
+import { OTHERS, SPORTS } from '../lib/update-form/sports';
 import { SITE } from '../lib/site';
 
 const styles = [...new Set(MAKERS.flatMap((maker) => maker.handcycles.map((one) => one.style)))]
   .filter((style) => style !== undefined)
   .sort();
-interface Field {
-  name: string;
-  label: string;
-  type?: 'url' | 'tel' | 'email';
-  required?: boolean;
-  /** Across both columns. */
-  wide?: boolean;
-  hint?: string;
-  /** Lines of text, this many to start with. */
-  rows?: number;
-  /** Suggestions: other text is allowed. */
-  list?: string[];
-  /** Only these. */
-  options?: string[];
-}
 const organization: Field[] = [
   { name: 'name', label: 'Name', wide: true, required: true },
   {
@@ -33,19 +20,28 @@ const organization: Field[] = [
   { name: 'website', label: 'Website', type: 'url' },
   { name: 'phone', label: 'Phone', type: 'tel' },
   { name: 'publicEmail', label: 'Public e-mail', type: 'email' },
-  { name: 'page', label: 'Handcycling page', type: 'url', hint: 'The page about their handcycling, if they have one' },
   { name: 'calendar', label: 'Events calendar', type: 'url' },
   { name: 'street', label: 'Street address', wide: true },
   { name: 'city', label: 'City' },
   { name: 'region', label: 'State or province' },
   { name: 'country', label: 'Country' },
-  { name: 'locations', label: 'Other places with lessons or handcycles', wide: true, rows: 2, hint: 'Such as Sebastopol, CA' },
   { name: 'prices', label: 'Prices', rows: 3, hint: 'Of lessons, rentals and membership' },
   { name: 'hours', label: 'Hours', rows: 3 },
-  { name: 'trails', label: 'Good trails and routes nearby', rows: 3 },
   { name: 'lodging', label: 'Accessible places to stay nearby', rows: 3 },
   { name: 'other', label: 'Other useful information', wide: true, rows: 3 },
   { name: 'social', label: 'Social media links', wide: true, rows: 3, hint: 'One on each line' },
+];
+const cycling: Field[] = [
+  { name: 'page', label: 'Handcycling page', type: 'url', wide: true, hint: 'The page about their handcycling, if they have one' },
+  { name: 'locations', label: 'Other places with lessons or handcycles', wide: true, rows: 2, hint: 'Such as Sebastopol, CA' },
+];
+const ofSport = (id: string, sport: string, equipment?: string): Field[] => [
+  {
+    name: `${id}-equipment`, called: `${sport}: equipment`, label: 'What equipment do they have for it?', wide: true, rows: 2,
+    hint: equipment && `Such as ${equipment.charAt(0).toLowerCase()}${equipment.slice(1)}`,
+  },
+  { name: `${id}-link`, called: `${sport}: page`, label: 'Its page on their website', type: 'url', wide: true },
+  { name: `${id}-notes`, called: `${sport}: notes`, label: 'Anything people should know?', wide: true, rows: 2 },
 ];
 const handcycle: Field[] = [
   { name: 'maker', label: 'Manufacturer', list: MAKERS.map((maker) => maker.name), required: true },
@@ -102,50 +98,64 @@ const handcycle: Field[] = [
         </div>
         <div class="rest" hidden>
           <p class="found"></p>
-          <div class="field" id="have">
-            <span class="name">Handcycles they have</span>
-            <HandcyclePicker id="handcycles" many label="Choose handcycles" />
-            {/* Written by src/lib/update-form/asks.ts from the ticks beside each chosen handcycle. */}
-            <input type="hidden" id="o-eAssist" name="eAssist" data-label="With e-assist" />
-            <input type="hidden" id="o-quads" name="quads" data-label="Adapted for quads" />
-          </div>
-          <div class="field">
-            <label for="o-others">Any handcycles that aren’t in the list?</label>
-            <input id="o-others" name="others" data-label="Other handcycles" type="text" aria-describedby="o-others-hint" />
-            <small id="o-others-hint">If any has e-assist or is adapted for quadriplegics, tell us at the end, under “Anything else”. Put a comma between two.</small>
-            <ul class="chosen" id="others" aria-label="Handcycles that aren’t in the list"></ul>
-          </div>
-          <fieldset class="offers">
-            <legend>What they offer</legend>
-            <label><input type="checkbox" name="lessons" data-label="Lessons" /> Lessons, one to one or in a group</label>
-            <label><input type="checkbox" name="rentals" data-label="Rentals" /> Handcycles to rent or borrow</label>
-            <label><input type="checkbox" name="events" data-label="Events" /> Events with handcycles</label>
-            <label><input type="checkbox" name="sells" data-label="Sells handcycles" /> Handcycles for sale</label>
-            <label><input type="checkbox" name="members" data-label="Members only" /> Handcycles for members only</label>
+          <fieldset class="offers" id="sports">
+            <legend>Which sports do they offer?</legend>
+            <p>Each one you tick gets its own part below.</p>
+            {SPORTS.map(({ id, name, about }) => (
+              <label title={about}><input type="checkbox" value={id} /> {name}</label>
+            ))}
+            {/* Written from the ticks. */}
+            <input type="hidden" id="o-sports" name="sports" data-label="Sports" />
           </fieldset>
+          <section data-sport="cycling" hidden>
+            <h2>Cycling</h2>
+            <div class="field" id="have">
+              <span class="name">Handcycles they have</span>
+              <HandcyclePicker id="handcycles" many label="Choose handcycles" />
+              {/* Written by src/lib/update-form/asks.ts from the ticks beside each chosen handcycle. */}
+              <input type="hidden" id="o-eAssist" name="eAssist" data-label="With e-assist" />
+              <input type="hidden" id="o-quads" name="quads" data-label="Adapted for quads" />
+            </div>
+            <div class="field">
+              <label for="o-others">Any handcycles that aren’t in the list?</label>
+              <input id="o-others" name="others" data-label="Other handcycles" type="text" aria-describedby="o-others-hint" />
+              <small id="o-others-hint">If any has e-assist or is adapted for quadriplegics, tell us at the end, under “Anything else”. Put a comma between two.</small>
+              <ul class="chosen" id="others" aria-label="Handcycles that aren’t in the list"></ul>
+            </div>
+            <fieldset class="offers">
+              <legend>What cycling do they offer?</legend>
+              <label><input type="checkbox" name="lessons" data-label="Lessons" /> Lessons, one to one or in a group</label>
+              <label><input type="checkbox" name="rentals" data-label="Rentals" /> Handcycles to rent or borrow</label>
+              <label><input type="checkbox" name="events" data-label="Events" /> Events with handcycles</label>
+              <label><input type="checkbox" name="sells" data-label="Sells handcycles" /> Handcycles for sale</label>
+              <label><input type="checkbox" name="members" data-label="Members only" /> Handcycles for members only</label>
+            </fieldset>
+            <div class="field" id="rides">
+              <span class="name">Recommended trails or rides</span>
+              <p>Paste links from Ride with GPS, Strava, Trailforks, AllTrails or any other site.</p>
+              <ul aria-label="Recommended trails or rides"></ul>
+              <button type="button" class="add">Add a trail or ride</button>
+              {/* Written by src/lib/update-form/rides.ts. */}
+              <input type="hidden" id="o-rides" name="rides" data-label="Recommended trails or rides" />
+            </div>
+            <div class="fields">
+              {cycling.map((field) => <FormField field={field} prefix="o" />)}
+            </div>
+          </section>
+          {OTHERS.map(({ id, name, equipment }) => (
+            <section data-sport={id} data-name={name} hidden>
+              <h2>{name}</h2>
+              <div class="fields">
+                {ofSport(id, name, equipment).map((field) => <FormField field={field} prefix="o" />)}
+              </div>
+            </section>
+          ))}
           <h2>Details</h2>
           <div class="fields">
-            {organization.map((field) => (
-              <div class:list={['field', { wide: field.wide }]}>
-                <label for={`o-${field.name}`}>{field.label}</label>
-                {field.options ? (
-                  <select id={`o-${field.name}`} name={field.name} data-label={field.label}>
-                    <option value="">Not sure</option>
-                    {field.options.map((option) => <option>{option}</option>)}
-                  </select>
-                ) : field.rows ? (
-                  <textarea id={`o-${field.name}`} name={field.name} data-label={field.label} rows={field.rows} aria-describedby={field.hint && `o-${field.name}-hint`} />
-                ) : (
-                  <input
-                    id={`o-${field.name}`} name={field.name} data-label={field.label} type={field.type ?? 'text'}
-                    required={field.required} aria-describedby={field.hint && `o-${field.name}-hint`}
-                  />
-                )}
-                {field.hint && <small id={`o-${field.name}-hint`}>{field.hint}</small>}
-              </div>
-            ))}
-            <div class="field wide">
-              <label for="o-about">About it</label>
+            {organization.map((field) => <FormField field={field} prefix="o" />)}
+            <div class="field wide" id="about">
+              <label for="o-about" id="o-about-label">About it</label>
+              {/* src/lib/update-form/editor.ts puts a text editor in its place. */}
               <textarea id="o-about" name="description" data-label="About" rows="5"></textarea>
             </div>
           </div>
@@ -161,25 +171,7 @@ const handcycle: Field[] = [
         <div class="rest" hidden>
           <p class="found"></p>
           <div class="fields">
-            {handcycle.map((field) => (
-              <div class:list={['field', { wide: field.wide }]}>
-                <label for={`h-${field.name}`}>{field.label}</label>
-                {field.options ? (
-                  <select id={`h-${field.name}`} name={field.name} data-label={field.label}>
-                    <option value="">Not listed</option>
-                    {field.options.map((option) => <option>{option}</option>)}
-                  </select>
-                ) : (
-                  <input
-                    id={`h-${field.name}`} name={field.name} data-label={field.label} type={field.type ?? 'text'}
-                    required={field.required} list={field.list && `h-${field.name}-list`}
-                    aria-describedby={field.hint && `h-${field.name}-hint`}
-                  />
-                )}
-                {field.list && <datalist id={`h-${field.name}-list`}>{field.list.map((one) => <option value={one} />)}</datalist>}
-                {field.hint && <small id={`h-${field.name}-hint`}>{field.hint}</small>}
-              </div>
-            ))}
+            {handcycle.map((field) => <FormField field={field} prefix="h" none="Not listed" />)}
             <div class="field wide">
               <label for="h-about">About it</label>
               <textarea id="h-about" name="description" data-label="About" rows="5"></textarea>
@@ -748,6 +740,170 @@ const handcycle: Field[] = [
     .chosen > li:has(> img) .photos-of {
       padding-left: 6px;
     }
+    [data-sport] {
+      margin-bottom: 24px;
+      padding: 0 20px 20px;
+      border: 1px solid #d5dae1;
+      border-radius: 12px;
+      background: #fafbfc;
+    }
+    [data-sport] h2 {
+      margin-top: 20px;
+    }
+    [data-sport] > .photos-of {
+      padding: 0;
+    }
+    #rides ul {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+    }
+    #rides ul:empty {
+      display: none;
+    }
+    #rides li {
+      display: grid;
+      grid-template: 'name link remove' auto 'note note note' auto / 1fr 1fr 44px;
+      gap: 8px;
+      align-items: center;
+    }
+    #rides li .name {
+      margin: 0;
+    }
+    #rides .note {
+      grid-area: note;
+    }
+    #rides li button,
+    .editor figure button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      color: #5b616b;
+      font-size: 1.375rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    #rides li button {
+      grid-area: remove;
+    }
+    .editor {
+      border: 1px solid #858b95;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .editor:has(.ProseMirror:focus) {
+      outline: 3px solid #e8a317;
+      outline-offset: 2px;
+    }
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-bottom: 1px solid #d5dae1;
+    }
+    .tools > *,
+    .asking button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 4px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      color: var(--dark);
+      font: inherit;
+      cursor: pointer;
+    }
+    .tools > :hover {
+      background: #eef1f4;
+    }
+    .tools > [aria-pressed='true'] {
+      background: #d9ecf8;
+    }
+    .tools > :focus-within {
+      outline: 3px solid #e8a317;
+    }
+    .tools input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .asking {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-bottom: 1px solid #d5dae1;
+    }
+    .asking input {
+      flex: 1;
+      min-width: 0;
+    }
+    .asking button {
+      color: var(--link);
+      font-weight: 500;
+    }
+    .editor .says {
+      padding: 0 14px 10px;
+    }
+    .ProseMirror {
+      min-height: 160px;
+      padding: 12px 14px;
+      color: var(--dark);
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    .ProseMirror:focus {
+      outline: none;
+    }
+    .ProseMirror :is(h2, h3) {
+      margin: 16px 0 8px;
+      font-size: 1.25rem;
+    }
+    .ProseMirror h3 {
+      font-size: 1.0625rem;
+    }
+    .ProseMirror > :first-child {
+      margin-top: 0;
+    }
+    .ProseMirror :is(ul, ol) {
+      margin: 0 0 12px;
+      padding-left: 24px;
+    }
+    .ProseMirror li > p {
+      margin: 0 0 4px;
+    }
+    .editor figure {
+      position: relative;
+      width: min(100%, 360px);
+      margin: 0 0 12px;
+    }
+    .editor figure :is(img, span) {
+      display: block;
+      width: 100%;
+      margin-bottom: 8px;
+      border-radius: 8px;
+    }
+    .editor figure span {
+      padding: 32px 12px;
+      background: #eef1f4;
+      text-align: center;
+    }
+    .editor figure button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      border-radius: 0 8px;
+      background: rgb(0 0 0 / 0.65);
+      color: #fff;
+    }
     .asks {
       grid-area: asks;
       display: flex;
@@ -791,6 +947,15 @@ const handcycle: Field[] = [
     .page .kinds label {
       display: flex;
       margin-right: 0;
+    }
+    .page [data-sport] {
+      padding: 0 12px 16px;
+    }
+    .page #rides li {
+      grid-template: 'name remove' auto 'link link' auto 'note note' auto / 1fr 44px;
+    }
+    .page #rides .link {
+      grid-area: link;
     }
     .page .chosen > li {
       grid-template: 'picture name remove' auto 'asks asks asks' auto 'photos photos photos' auto / auto 1fr auto;

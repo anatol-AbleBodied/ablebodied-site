@@ -3,14 +3,18 @@
  * ?name=... on an organization that it doesn't know, with its ?org=... if it has one. With #photos
  * it starts there. ?org=ORG-012&item=Bowhead+RX asks only for photos of that one there.
  */
+import answered from '../../data/answers.json';
 import organizations from '../../data/handcycle-map.json';
 import more from '../../data/more-organizations.json';
 import details from '../../data/organization-details.json';
+import offered from '../../data/organization-sports.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
 import { type Photo, photos } from './photos';
 import { picker } from './picker';
+import { type Ride, rides } from './rides';
+import { OTHERS, SPORTS } from './sports';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type About = 'Organization' | 'Handcycle';
@@ -32,7 +36,13 @@ interface Update {
   /** What they show, to read in the sheet: one line for all of them, or one for each in their order. */
   photosOf?: string;
   /** The same for each, in their order. */
-  shown?: Pick<Photo, 'of' | 'description'>[];
+  shown?: Omit<Photo, 'data' | 'width' | 'height'>[];
+  sports?: string[];
+  rides?: Ride[];
+  /** By sport. Cycling's answers are the handcycles, rides and so on. */
+  bySport?: Record<string, { equipment: string; link: string; notes: string }>;
+  /** "About it" was written in the text editor, as Markdown. */
+  aboutIsMarkdown?: true;
   note: string;
   by: string;
   email: string;
@@ -121,14 +131,70 @@ function showOthers() {
 }
 others.addEventListener('input', showOthers);
 
-const pictures = photos(get('photos'), () => [...handcycles.chosen(), ...otherNames()]);
+// ---- Sports ----
+
+const sportBoxes = [...get('sports').querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+const sportsField = get<HTMLInputElement>('o-sports');
+const sports = () => sportBoxes.filter((box) => box.checked).map((box) => box.value);
+const partOf = (sport: string) => form.querySelector<HTMLElement>(`[data-sport="${sport}"]`) as HTMLElement;
+
+function showSports() {
+  const now = sports();
+  sportsField.value = SPORTS.filter(({ id }) => now.includes(id)).map(({ name }) => name).join(', ');
+  for (const { id } of SPORTS) partOf(id).hidden = !now.includes(id);
+  pictures.show();
+}
+get('sports').addEventListener('change', showSports);
+const recommended = rides(get('rides'));
+
+// ---- "About it" ----
+
+const aboutField = get<HTMLTextAreaElement>('o-about');
+/** The pictures in it, with their descriptions. */
+const inText = () =>
+  new Map([...aboutField.value.matchAll(/!\[([^\]]*)\]\(photo:([\w-]+)\)/g)].map(([, text = '', id = '']) => [id, text]));
+let written = false;
+let editor: Promise<{ load(markdown: boolean): void } | undefined> | undefined;
+/** Loads the text editor once. Without it, on a poor connection, the plain field stays. */
+function editAbout(markdown: boolean) {
+  written = markdown;
+  editor ??= import('./editor')
+    .then(({ edit }) =>
+      edit(aboutField, { add: pictures.addToText, see: pictures.see }, () => {
+        written = true;
+        pictures.show();
+      }),
+    )
+    .catch(() => undefined);
+  const subject = subjects.Organization;
+  editor.then((one) => subject === subjects.Organization && one?.load(written));
+}
+
+const pictures = photos(
+  get('photos'),
+  () => {
+    const now = sports();
+    return [
+      ...(now.includes('cycling') ? [...handcycles.chosen(), ...otherNames()] : []),
+      ...OTHERS.filter(({ id }) => now.includes(id)).map(({ name }) => name),
+    ];
+  },
+  inText,
+);
+for (const { id, name } of OTHERS) partOf(id).append(pictures.row(name, id));
 const mayUse = get<HTMLInputElement>('may-use');
 const fieldsOf = (kind: About) => [...sections[kind].querySelectorAll<Field>('[data-label][name]')];
 const valueOf = (field: Field) =>
   field instanceof HTMLInputElement && field.type === 'checkbox' ? field.checked : field.value.trim();
 
 /** Fills in one side of the form and remembers it, to send only what is changed after. */
-function start(kind: About, subject: Omit<Subject, 'before'>, values: Values, say: string) {
+function start(
+  kind: About,
+  subject: Omit<Subject, 'before'>,
+  values: Values,
+  say: string,
+  known: { sports?: string[]; rides?: Ride[]; markdown?: boolean } = {},
+) {
   for (const field of fieldsOf(kind)) {
     const value = values[field.name] ?? '';
     if (field instanceof HTMLInputElement && field.type === 'checkbox') field.checked = value === true;
@@ -142,9 +208,13 @@ function start(kind: About, subject: Omit<Subject, 'before'>, values: Values, sa
     handcycles.choose(subject.handcycles);
     typed = [];
     showOthers();
+    for (const box of sportBoxes) box.checked = known.sports?.includes(box.value) ?? false;
+    showSports();
+    recommended.start(known.rides);
   }
   const before = Object.fromEntries(fieldsOf(kind).map((field) => [field.name, valueOf(field)]));
   subjects[kind] = { ...subject, before };
+  if (kind === 'Organization') editAbout(known.markdown ?? false);
   const found = sections[kind].querySelector('.found');
   if (found) {
     found.textContent = say;
@@ -179,9 +249,19 @@ function show() {
 
 const CHANGE_WHAT_IS_WRONG = 'Here is what we have. Change what’s wrong and add what’s missing.';
 
+/** src/data/answers.json, written by the job that applies the answers. */
+interface Answered {
+  sports?: string[];
+  rides?: Ride[];
+  bySport?: Record<string, Partial<Record<'equipment' | 'link' | 'notes', string>>>;
+  about?: string;
+}
+
 function editOrganization(organization: Known) {
   const { listed, others } = handcyclesOf(organization);
   const { id, name, wiki, type } = organization;
+  /** What earlier answers said that the map has no place for. */
+  const earlier = (answered as Record<string, Answered>)[id];
   which.value = name;
   start(
     'Organization',
@@ -199,13 +279,23 @@ function editOrganization(organization: Known) {
       city: organization.city ?? '',
       region: organization.region ?? '',
       country: organization.country ?? '',
-      description: [organization.cycling, organization.about].filter(Boolean).join('\n\n'),
+      description: earlier?.about ?? [organization.cycling, organization.about].filter(Boolean).join('\n\n'),
       others: others.join(', '),
       lessons: organization.offers?.includes('lessons') ?? false,
       rentals: organization.offers?.includes('rentals') ?? false,
       events: organization.offers?.includes('events') ?? false,
+      ...Object.fromEntries(
+        Object.entries(earlier?.bySport ?? {}).flatMap(([sport, said]) =>
+          Object.entries(said).map(([field, value]) => [`${sport}-${field}`, value]),
+        ),
+      ),
     },
     CHANGE_WHAT_IS_WRONG,
+    {
+      sports: earlier?.sports ?? (offered as Record<string, string[]>)[id] ?? (type === 'other' ? [] : ['cycling']),
+      ...(earlier?.rides ? { rides: earlier.rides } : {}),
+      markdown: earlier?.about !== undefined,
+    },
   );
 }
 
@@ -332,15 +422,24 @@ async function post(endpoint: string, update: Update) {
 
 /** Some photos, as they are sent. */
 function sending(photos: Photo[]) {
-  const shown = photos.map(({ of, description }) => ({ of, description }));
-  const lines = shown.map(({ of, description }) => [of, description].filter(Boolean).join(': '));
+  const shown = photos.map(({ of, description, id, sport, about }) => ({
+    of,
+    description,
+    id,
+    ...(sport ? { sport } : {}),
+    ...(about ? { about } : {}),
+  }));
+  const lines = shown.map(({ of, description, about }) => [about ? 'In “About it”' : of, description].filter(Boolean).join(': '));
   const photosOf = new Set(lines).size > 1 ? lines.map((line) => line || '(not said)').join('\n') : (lines[0] ?? '');
   return { photos, shown, photosOf };
 }
 
+/** Its fields, without those of sports that are not ticked. */
+const shownFields = (kind: About) => fieldsOf(kind).filter((field) => !field.closest('[data-sport][hidden]'));
+
 function collect(kind: About, subject: Subject, added: Photo[]): Update {
   const { id, wiki, before } = subject;
-  const changes = fieldsOf(kind).flatMap((field) => {
+  const changes = shownFields(kind).flatMap((field) => {
     const from = before[field.name];
     const to = valueOf(field);
     return from === to
@@ -348,7 +447,9 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
       : [{ field: field.dataset.label ?? field.name, from: id ? said(from) : '', to: said(to) }];
   });
   const value = (name: string) => get<HTMLInputElement>(name).value.trim();
-  const now = handcycles.chosen();
+  const offers = sports();
+  const now = offers.includes('cycling') ? handcycles.chosen() : subject.handcycles;
+  const others = OTHERS.filter(({ id }) => offers.includes(id));
   const name = kind === 'Organization' ? value('o-name') : `${value('h-maker')} ${value('h-model')}`;
   return {
     about: kind,
@@ -363,6 +464,15 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
             added: now.filter((one) => !subject.handcycles.includes(one)),
             removed: subject.handcycles.filter((one) => !now.includes(one)),
           },
+          sports: offers,
+          rides: offers.includes('cycling') ? recommended.now() : [],
+          bySport: Object.fromEntries(
+            others.map(({ id }) => [
+              id,
+              { equipment: value(`o-${id}-equipment`), link: value(`o-${id}-link`), notes: value(`o-${id}-notes`) },
+            ]),
+          ),
+          ...(written ? { aboutIsMarkdown: true as const } : {}),
         }
       : {}),
     ...(added.length ? { ...sending(added), mayUse: mayUse.checked, credit: value('credit') } : {}),
@@ -380,7 +490,7 @@ function complain(text: string, field?: HTMLElement) {
 }
 
 /** The same in words, for an e-mail. */
-const written = (update: Update) =>
+const inWords = (update: Update) =>
   [
     `${update.about}: ${update.name} (${update.id ?? 'new'})`,
     ...update.changes.map(({ field, from, to }) => `${field}: ${from ? `${from} → ` : ''}${to || '(remove)'}`),
@@ -403,7 +513,7 @@ function finished(title: string, say: string, byEmail?: Update) {
   (after.querySelector('.by-email') as HTMLElement).hidden = !byEmail;
   get('again').textContent = byEmail ? 'Back to the form' : 'Send another update';
   if (byEmail) {
-    const text = written(byEmail);
+    const text = inWords(byEmail);
     (after.querySelector('pre') as HTMLElement).textContent = text;
     const subject = `Wiki update: ${byEmail.name}`;
     get<HTMLAnchorElement>('mail').href =
@@ -425,7 +535,11 @@ form.addEventListener('submit', async (event) => {
   const subject = subjects[kind];
   if (!subject || send.disabled) return;
   problem.hidden = true;
-  const checked = [...fieldsOf(kind), get<HTMLInputElement>('email')];
+  const checked = [
+    ...shownFields(kind),
+    ...(kind === 'Organization' && sports().includes('cycling') ? recommended.links() : []),
+    get<HTMLInputElement>('email'),
+  ];
   for (const field of checked) {
     // "example.org" is a fine website: it only lacks its https://.
     if (field instanceof HTMLInputElement && field.type === 'url' && /^[^\s:/]+\.[^\s]+$/.test(field.value.trim()))
@@ -433,9 +547,10 @@ form.addEventListener('submit', async (event) => {
     if (field.validity.valid) field.removeAttribute('aria-invalid');
     else field.setAttribute('aria-invalid', 'true');
   }
+  recommended.write();
   const wrong = checked.find((field) => !field.validity.valid);
   if (wrong) {
-    const label = wrong.labels?.[0]?.textContent?.trim() ?? '';
+    const label = wrong.labels?.[0]?.textContent?.trim() ?? wrong.getAttribute('aria-label') ?? '';
     return complain(
       wrong.validity.valueMissing ? `Please fill in “${label}”.` : `Please check “${label}”.`,
       wrong,
