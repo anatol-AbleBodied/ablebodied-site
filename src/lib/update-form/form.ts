@@ -1,12 +1,13 @@
 /**
  * Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one,
- * ?name=... on an organization that is on the wiki but not on the map.
+ * ?name=... on an organization that is on the wiki but not on the map. With #photos it starts there.
  */
 import organizations from '../../data/handcycle-map.json';
 import details from '../../data/organization-details.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf } from './catalog';
+import { type Photo, photos } from './photos';
 import { picker } from './picker';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -22,6 +23,10 @@ interface Update {
   wiki?: string;
   changes: { field: string; from: string; to: string }[];
   handcycles?: { now: string[]; added: string[]; removed: string[] };
+  photos?: Photo[];
+  /** They said that we may show the photos. */
+  mayUse?: boolean;
+  credit?: string;
   note: string;
   by: string;
   email: string;
@@ -73,6 +78,9 @@ const handcycle = picker(get('handcycle'), () => {
   if (name) editHandcycle(name);
 });
 
+const pictures = photos(get('photos'));
+const mayUse = get<HTMLInputElement>('may-use');
+
 const fieldsOf = (kind: About) => [...sections[kind].querySelectorAll<Field>('[data-label][name]')];
 const valueOf = (field: Field) =>
   field instanceof HTMLInputElement && field.type === 'checkbox' ? field.checked : field.value.trim();
@@ -85,6 +93,8 @@ function start(kind: About, subject: Omit<Subject, 'before'>, values: Values, sa
     else field.value = String(value);
     field.removeAttribute('aria-invalid');
   }
+  // Photos are of the one they were added for.
+  pictures.clear();
   if (kind === 'Organization') {
     asks.start(subject.handcycles);
     handcycles.choose(subject.handcycles);
@@ -255,7 +265,7 @@ get('new-handcycle').addEventListener('click', () => {
 const said = (value: string | boolean | undefined) =>
   typeof value === 'boolean' ? (value ? 'Yes' : 'No') : (value ?? '');
 
-function collect(kind: About, subject: Subject): Update {
+function collect(kind: About, subject: Subject, added: Photo[]): Update {
   const { id, wiki, before } = subject;
   const changes = fieldsOf(kind).flatMap((field) => {
     const from = before[field.name];
@@ -282,6 +292,7 @@ function collect(kind: About, subject: Subject): Update {
           },
         }
       : {}),
+    ...(added.length ? { photos: added, mayUse: mayUse.checked, credit: value('credit') } : {}),
     note: value('note'),
     by: value('by'),
     email: value('email'),
@@ -304,6 +315,9 @@ const written = (update: Update) =>
     ...(update.handcycles?.removed.length
       ? [`Handcycles removed: ${update.handcycles.removed.join(', ')}`]
       : []),
+    ...(update.photos ? [`Photos: ${update.photos.length}, please attach them to this e-mail`] : []),
+    ...(update.credit ? [`Photo credit: ${update.credit}`] : []),
+    ...(update.photos ? ['The photos may be shown on the wiki and websites: Yes'] : []),
     ...(update.note ? [`Note: ${update.note}`] : []),
     ...(update.by || update.email ? [`From: ${[update.by, update.email].filter(Boolean).join(', ')}`] : []),
   ].join('\n');
@@ -350,16 +364,19 @@ form.addEventListener('submit', async (event) => {
       wrong,
     );
   }
-  const update = collect(kind, subject);
-  const { added = [], removed = [] } = update.handcycles ?? {};
-  if (!update.changes.length && !added.length && !removed.length && !update.note)
-    return complain('Nothing is different yet. Change something above, or write us a note.');
+  const added = await pictures.chosen();
+  if (added.length && !mayUse.checked)
+    return complain('Please tick the box that says we may show the photos, or take the photos out.', mayUse);
+  const update = collect(kind, subject, added);
+  const { added: more = [], removed = [] } = update.handcycles ?? {};
+  if (!update.changes.length && !more.length && !removed.length && !added.length && !update.note)
+    return complain('Nothing is different yet. Change something above, add a photo, or write us a note.');
 
   const endpoint = form.dataset.endpoint;
   if (!endpoint)
     return finished('One more step', 'Please e-mail us your update. We’ve written it for you.', update);
   send.disabled = true;
-  send.textContent = 'Sending…';
+  send.textContent = added.length ? 'Sending the photos…' : 'Sending…';
   try {
     // As plain text: Apps Script cannot answer the question browsers ask before sending JSON.
     const response = await fetch(endpoint, { method: 'POST', body: JSON.stringify(update) });
@@ -367,11 +384,14 @@ form.addEventListener('submit', async (event) => {
     if (!response.ok || !answer.ok) throw new Error('Not saved');
     finished('Thank you!', `We got your update about ${update.name} and will check it soon.`);
     delete subjects[kind];
+    pictures.clear();
     get<HTMLTextAreaElement>('note').value = '';
     which.value = '';
     handcycle.choose([]);
   } catch {
-    finished('That didn’t go through', 'Your update isn’t lost. Please e-mail it to us instead.', update);
+    finished('That didn’t go through', added.length
+        ? 'Your update isn’t lost. Please e-mail it to us instead, and attach your photos.'
+        : 'Your update isn’t lost. Please e-mail it to us instead.', update);
   } finally {
     send.disabled = false;
     send.textContent = 'Send update';
@@ -412,3 +432,5 @@ for (const maker of MAKERS)
       editHandcycle(fullName(maker, one));
     }
 show();
+// Hidden until now, so the browser could not go there itself.
+if (location.hash === '#photos') get('photos').scrollIntoView({ behavior: 'instant' });

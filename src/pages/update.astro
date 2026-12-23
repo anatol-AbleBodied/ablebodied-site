@@ -186,6 +186,30 @@ const handcycle: Field[] = [
       </section>
 
       <section id="finish" hidden>
+        <div id="photos">
+          <h2>Photos</h2>
+          <p>Photos of handcycles, and of people riding them, help the most. You can send up to 8 at a time.</p>
+          <label class="add">
+            <input type="file" accept="image/*" multiple />
+            Add photos
+          </label>
+          <p class="says" role="status"></p>
+          <ul aria-label="Photos to send"></ul>
+          <div class="with-photos" hidden>
+            <label class="agree">
+              <input type="checkbox" id="may-use" />
+              <span>
+                These photos are mine, or I have permission to share them. The people in them agreed too (a parent or
+                guardian for anyone under 18). Able Bodied may show them on its wiki and websites.
+              </span>
+            </label>
+            <div class="field">
+              <label for="credit">Who should we credit?</label>
+              <input id="credit" type="text" aria-describedby="credit-hint" />
+              <small id="credit-hint">Optional. We show it with the photos, such as the photographer or your organization.</small>
+            </div>
+          </div>
+        </div>
         <div class="field">
           <label for="note">Anything else we should know?</label>
           <textarea id="note" rows="3"></textarea>
@@ -357,6 +381,78 @@ const handcycle: Field[] = [
     .offers label:has(:checked) {
       border-color: var(--link);
       background: #eaf4fb;
+    }
+
+    #photos .add {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 8px 24px;
+      border: 1px solid var(--link);
+      border-radius: 8px;
+      color: var(--link);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    #photos .add:hover {
+      background: #eaf4fb;
+    }
+    #photos .add:focus-within {
+      outline: 3px solid #e8a317;
+      outline-offset: 2px;
+    }
+    #photos .add input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    #photos .says {
+      margin: 8px 0 0;
+    }
+    #photos .says:empty {
+      display: none;
+    }
+    #photos ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+    #photos li {
+      position: relative;
+    }
+    #photos li img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      background: var(--page);
+      object-fit: contain;
+    }
+    #photos li button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 0 8px;
+      background: rgb(0 0 0 / 0.65);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    #photos .agree {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: var(--dark);
+      cursor: pointer;
     }
 
     .combo {

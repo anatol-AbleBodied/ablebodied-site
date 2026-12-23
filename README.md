@@ -58,6 +58,7 @@ itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one, and
 
 - **Saving answers**: `scripts/update-form.gs` runs in the spreadsheet (the
   steps are at its top). Its address goes in `updateForm` in `src/lib/site.ts`.
+  Photos go to a private folder in the Google Drive of whoever set it up.
   If that is empty, the form asks people to e-mail their update instead.
 - **Handcycles and pictures** come from the wiki. After adding some there, run
   `pnpm handcycles` and commit what it changes. The manufacturers listed first
