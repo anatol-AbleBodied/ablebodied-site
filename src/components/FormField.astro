@@ -1,0 +1,51 @@
+---
+/** One field of src/pages/update.astro. */
+export interface Field {
+  name: string;
+  label: string;
+  type?: 'url' | 'tel' | 'email';
+  required?: boolean;
+  /** Across both columns. */
+  wide?: boolean;
+  hint?: string;
+  /** Lines of text, this many to start with. */
+  rows?: number;
+  /** Suggestions: other text is allowed. */
+  list?: string[];
+  /** Only these. */
+  options?: string[];
+  /** What the spreadsheet calls it, if not by its label. */
+  called?: string;
+}
+interface Props {
+  field: Field;
+  /** Before its name, for an id of its own. */
+  prefix: string;
+  /** The choice that says nothing. */
+  none?: string;
+}
+const { field, prefix, none = 'Not sure' } = Astro.props;
+const id = `${prefix}-${field.name}`;
+const same = {
+  id,
+  name: field.name,
+  'data-label': field.called ?? field.label,
+  'aria-describedby': field.hint && `${id}-hint`,
+};
+---
+
+<div class:list={['field', { wide: field.wide }]}>
+  <label for={id}>{field.label}</label>
+  {field.options ? (
+    <select {...same}>
+      <option value="">{none}</option>
+      {field.options.map((option) => <option>{option}</option>)}
+    </select>
+  ) : field.rows ? (
+    <textarea {...same} rows={field.rows} />
+  ) : (
+    <input {...same} type={field.type ?? 'text'} required={field.required} list={field.list && `${id}-list`} />
+  )}
+  {field.list && <datalist id={`${id}-list`}>{field.list.map((one) => <option value={one} />)}</datalist>}
+  {field.hint && <small id={`${id}-hint`}>{field.hint}</small>}
+</div>
