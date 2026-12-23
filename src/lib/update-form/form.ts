@@ -29,8 +29,10 @@ interface Update {
   /** They said that we may show the photos. */
   mayUse?: boolean;
   credit?: string;
-  /** What the photos show: one name for all of them, or a line for each in their order. */
+  /** What they show, to read in the sheet: one line for all of them, or one for each in their order. */
   photosOf?: string;
+  /** The same for each, in their order. */
+  shown?: Pick<Photo, 'of' | 'description'>[];
   note: string;
   by: string;
   email: string;
@@ -81,23 +83,46 @@ const ORGANIZATIONS = [...(organizations as Known[]), ...(more as Known[])]
 const asks = asker({ eAssist: get<HTMLInputElement>('o-eAssist'), quads: get<HTMLInputElement>('o-quads') }, () =>
   handcycles.chosen(),
 );
-const handcycles = picker(get('handcycles'), asks.write, asks.ask);
+const handcycles = picker(
+  get('handcycles'),
+  () => {
+    asks.write();
+    pictures.show();
+  },
+  (name) => [asks.ask(name), pictures.row(name)],
+);
 const handcycle = picker(get('handcycle'), () => {
   const [name] = handcycle.chosen();
   if (name) editHandcycle(name);
 });
 
-const pictures = photos(get('photos'));
-const mayUse = get<HTMLInputElement>('may-use');
-// The names to choose from for a photo, as they are now.
-get('photos').addEventListener('focusin', () => {
-  const others = get<HTMLInputElement>('o-others').value.split(',');
-  const names = about() === 'Organization' ? [...handcycles.chosen(), ...others] : [];
-  get('photos-of-list').replaceChildren(
-    ...names.filter((name) => name.trim()).map((name) => new Option('', name.trim())),
+// The ones typed in, that are not in the list.
+const others = get<HTMLInputElement>('o-others');
+const otherNames = () => [...new Set(others.value.split(',').map((name) => name.trim()).filter(Boolean))];
+let typed: string[] = [];
+function showOthers() {
+  const names = otherNames();
+  if (names.length === typed.length)
+    for (const [index, name] of names.entries())
+      if (name !== typed[index]) pictures.rename(typed[index] ?? '', name);
+  typed = names;
+  get('others').replaceChildren(
+    ...names
+      .filter((name) => !handcycles.chosen().includes(name))
+      .map((name) => {
+        const item = document.createElement('li');
+        const label = document.createElement('span');
+        label.textContent = name;
+        item.append(label, pictures.row(name));
+        return item;
+      }),
   );
-});
+  pictures.show();
+}
+others.addEventListener('input', showOthers);
 
+const pictures = photos(get('photos'), () => [...handcycles.chosen(), ...otherNames()]);
+const mayUse = get<HTMLInputElement>('may-use');
 const fieldsOf = (kind: About) => [...sections[kind].querySelectorAll<Field>('[data-label][name]')];
 const valueOf = (field: Field) =>
   field instanceof HTMLInputElement && field.type === 'checkbox' ? field.checked : field.value.trim();
@@ -115,6 +140,8 @@ function start(kind: About, subject: Omit<Subject, 'before'>, values: Values, sa
   if (kind === 'Organization') {
     asks.start(subject.handcycles);
     handcycles.choose(subject.handcycles);
+    typed = [];
+    showOthers();
   }
   const before = Object.fromEntries(fieldsOf(kind).map((field) => [field.name, valueOf(field)]));
   subjects[kind] = { ...subject, before };
@@ -141,6 +168,12 @@ function show() {
     if (rest) rest.hidden = !subjects[name];
   }
   finish.hidden = !subjects[kind];
+  if (page.classList.contains('only-photos')) return;
+  get('photos-title').textContent = kind === 'Organization' ? 'Other photos' : 'Photos';
+  get('photos-say').textContent =
+    kind === 'Organization'
+      ? 'Such as people riding, the place or an event. For photos of a handcycle, use the button with its name above.'
+      : 'Photos of it, and of people riding it, help the most.';
   problem.hidden = true;
 }
 
@@ -285,10 +318,24 @@ get('new-handcycle').addEventListener('click', () => {
 const said = (value: string | boolean | undefined) =>
   typeof value === 'boolean' ? (value ? 'Yes' : 'No') : (value ?? '');
 
-/** The script puts this in one cell of the sheet. */
-function shown(added: Photo[]) {
-  const names = added.map((photo) => photo.of);
-  return new Set(names).size > 1 ? names.map((name) => name || '(not said)').join('\n') : (names[0] ?? '');
+/** The photos that scripts/update-form.gs takes in one update. */
+const AT_ONCE = 8;
+
+async function post(endpoint: string, update: Update) {
+  // Only what the script reads of each photo.
+  const photos = update.photos?.map(({ data, width, height }) => ({ data, width, height }));
+  // As plain text: Apps Script cannot answer the question browsers ask before sending JSON.
+  const response = await fetch(endpoint, { method: 'POST', body: JSON.stringify({ ...update, photos }) });
+  const answer = (await response.json()) as { ok?: boolean };
+  if (!response.ok || !answer.ok) throw new Error('Not saved');
+}
+
+/** Some photos, as they are sent. */
+function sending(photos: Photo[]) {
+  const shown = photos.map(({ of, description }) => ({ of, description }));
+  const lines = shown.map(({ of, description }) => [of, description].filter(Boolean).join(': '));
+  const photosOf = new Set(lines).size > 1 ? lines.map((line) => line || '(not said)').join('\n') : (lines[0] ?? '');
+  return { photos, shown, photosOf };
 }
 
 function collect(kind: About, subject: Subject, added: Photo[]): Update {
@@ -318,7 +365,7 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
           },
         }
       : {}),
-    ...(added.length ? { photos: added, mayUse: mayUse.checked, credit: value('credit'), photosOf: shown(added) } : {}),
+    ...(added.length ? { ...sending(added), mayUse: mayUse.checked, credit: value('credit') } : {}),
     note: value('note'),
     by: value('by'),
     email: value('email'),
@@ -410,17 +457,29 @@ form.addEventListener('submit', async (event) => {
   send.disabled = true;
   send.textContent = added.length ? 'Sending the photos…' : 'Sending…';
   try {
-    // As plain text: Apps Script cannot answer the question browsers ask before sending JSON.
-    const response = await fetch(endpoint, { method: 'POST', body: JSON.stringify(update) });
-    const answer = (await response.json()) as { ok?: boolean };
-    if (!response.ok || !answer.ok) throw new Error('Not saved');
+    // More photos than the script takes at once go ahead, each few in a row of their own. The
+    // changes go last: when something fails, sending again repeats nothing.
+    let left = added;
+    while (left.length > AT_ONCE) {
+      const some = left.slice(0, AT_ONCE);
+      await post(endpoint, {
+        ...update,
+        changes: [],
+        ...(update.handcycles ? { handcycles: { now: [], added: [], removed: [] } } : {}),
+        ...sending(some),
+        note: 'More photos for the update that follows',
+      });
+      pictures.sent(some);
+      left = left.slice(AT_ONCE);
+    }
+    await post(endpoint, left.length ? { ...update, ...sending(left) } : update);
     finished('Thank you!', page.classList.contains('only-photos')
         ? 'We got your photos and will check them soon.'
         : `We got your update about ${update.name} and will check it soon.`);
     get<HTMLTextAreaElement>('note').value = '';
     pictures.clear();
     if (page.classList.contains('only-photos')) {
-      pictures.of(update.photosOf ?? '');
+      pictures.of(update.shown?.[0]?.of ?? '');
       get('again').textContent = 'Send more photos of it';
       return;
     }
@@ -469,8 +528,8 @@ function onlyPhotos(item: string) {
 
 function everything() {
   page.classList.remove('only-photos');
-  get('photos-title').textContent = 'Photos';
-  get('all').hidden = true;
+  show();
+    get('all').hidden = true;
   send.textContent = 'Send update';
 }
 get('all').addEventListener('click', () => {
