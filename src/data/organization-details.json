@@ -37,7 +37,9 @@
   "eAssist": "Dual motor Top End Force 3, Scrambler, and Stricker",
   "quads": "Stricker Tetra Lipo Smart",
   "prices": "All services we provide are free",
-  "hours": "By appointment only"
+  "hours": "By appointment only",
+  "lodging": "Here is a map of local accessible hotels. Click on it to get real-time prices",
+  "other": "Even if you are not in the area you can sign up for a free online consultations . The Get1Help2 program is a great opportunity to find funding for your own handcycle and help others get into the sport."
  },
  "ORG-014": {
   "page": "https://disabledsportseasternsierra.org",
@@ -380,7 +382,11 @@
   "prices": "No prices are mentioned for handcycle rentals or lessons in the provided text."
  },
  "ORG-221": {
-  "social": "https://www.facebook.com/OgdenValleyAdaptiveSports\nhttps://www.instagram.com/ogdenvalleyadaptive"
+  "page": "https://adapt2thrive.org/summer-programs",
+  "social": "https://www.facebook.com/OgdenValleyAdaptiveSports\nhttps://www.instagram.com/ogdenvalleyadaptive",
+  "prices": "Paved path rides: $20\nMountain biking: $40",
+  "hours": "Paved path rides: Mondays, Tuesdays and Wednesdays, 2 hours, ages 8 and up\nMountain biking: Thursdays and Saturdays, 2 hours, ages 18 and up\nThese are summer programs. Ask them for the start and end dates.",
+  "locations": "Mountain biking: trails at Snowbasin Resort\nPaved path rides: paths in the Ogden area. Ask them where to meet."
  },
  "ORG-222": {
   "social": "https://www.facebook.com/UofUHealth\nhttps://www.instagram.com/trails_adaptive/\nhttps://www.youtube.com/UofUHealthcare"

@@ -12,6 +12,7 @@ const organizations = JSON.parse(fs.readFileSync(path.join(DATA, 'handcycle-map.
 const ROWS = {
   'handcycle webpage': ['page', true],
   'event calendar': ['calendar', true],
+  'events calendar': ['calendar', true],
   'sells handcycles': ['sells'],
   'members only': ['members'],
   social: ['social', true],
@@ -23,6 +24,11 @@ const SECTIONS = {
   'lesson locations': 'locations',
   'pricing info': 'prices',
   'hours of operation': 'hours',
+  'local trails and routes': 'trails',
+  'local trails / routes': 'trails',
+  'nearby accessible lodging': 'lodging',
+  'nearby lodging': 'lodging',
+  'other info': 'other',
 };
 
 const hrefs = (html) => [...html.matchAll(/href="(https?:[^"]+)"/g)].map(([, href]) => text(href));
@@ -42,9 +48,12 @@ function parse(html) {
   for (const [row] of body.matchAll(/<tr[\s\S]*?<\/tr>/g)) {
     const [label, value] = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, cell]) => cell);
     const [field, linked] = ROWS[text(label).toLowerCase()] ?? [];
-    if (!field || value === undefined) continue;
+    // "Not known yet. Update": the link is to the form.
+    if (!field || value === undefined || /^not known/i.test(text(value))) continue;
     const said = linked ? hrefs(value).join('\n') : text(value);
-    if (said) details[field] = said === '✓' ? true : said;
+    if (field === 'sells' || field === 'members') {
+      if (/^(✓|yes\b)/i.test(said)) details[field] = true;
+    } else if (said) details[field] = said;
   }
   for (const [, title, below] of body.matchAll(/<h[2-6][^>]*>([\s\S]*?)<\/h[2-6]>([\s\S]*?)(?=<h[2-6]|$)/g)) {
     const field = SECTIONS[text(title).toLowerCase()];
