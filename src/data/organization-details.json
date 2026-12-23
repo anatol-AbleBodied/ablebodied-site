@@ -752,10 +752,14 @@
   "social": "https://www.facebook.com/InfoTBM\nhttps://www.instagram.com/infotbm\nhttps://www.youtube.com/channel/UChrce1aX6gPrPVn9c_P3SyQ"
  },
  "ORG-448": {
+  "sells": true,
   "social": "https://www.facebook.com/Vivez-Mobilit%C3%A9-100456498211018"
  },
  "ORG-449": {
   "social": "https://www.facebook.com/Asshav-Poitiers-183586398340629"
+ },
+ "ORG-450": {
+  "sells": true
  },
  "ORG-451": {
   "social": "https://www.facebook.com/Station-V%C3%A9lo-de-Cr%C3%A9on-880143218723787"
@@ -839,6 +843,7 @@
   "social": "https://www.facebook.com/ExperienceCommunityCIC\nhttps://www.instagram.com/experiencecommunitycic\nhttps://www.youtube.com/@ExperienceCIC"
  },
  "ORG-477": {
+  "sells": true,
   "page": "https://adaptivmobility.co.uk/category/adaptive-bikes/handcycles/",
   "social": "https://www.facebook.com/AdaptivMobility\nhttps://www.instagram.com/adaptiv.mobility\nhttps://www.youtube.com/channel/UCYsat5Lt3JIe-X50-nP8VOQ"
  },
@@ -854,6 +859,7 @@
   "social": "https://www.facebook.com/EverybodysCycling\nhttps://www.instagram.com/everybodyscycling"
  },
  "ORG-481": {
+  "sells": true,
   "social": "https://www.facebook.com/getcyclingcic\nhttps://www.instagram.com/getcyclingcic\nhttps://www.youtube.com/channel/UCo08kuTL8Qqbm6FT6K8F6zw"
  },
  "ORG-482": {
@@ -864,6 +870,7 @@
   "social": "https://www.facebook.com/aigburthcommunitycycleclub\nhttps://www.instagram.com/aigburthcommunitycycleclub"
  },
  "ORG-484": {
+  "sells": true,
   "social": "https://www.facebook.com/pedalpowercardiff\nhttps://www.instagram.com/cardiffpedalpower"
  },
  "ORG-485": {
@@ -1070,5 +1077,10 @@
  "ORG-539": {
   "page": "https://wheelsforall.org.uk/locations/wheels-for-all-braintree",
   "social": "https://www.facebook.com/Wheelsforallcharity\nhttps://www.instagram.com/WFACharity"
+ },
+ "ORG-540": {
+  "page": "https://accessmontblanc.com/rentals/",
+  "social": "https://www.facebook.com/accessmontblanc\nhttps://www.instagram.com/accessmontblanc/",
+  "prices": "Rentals per day: Quadrix and Overlander from €50, Jeetrike from €65, Bowhead RX from €75. Delivery in the Chamonix Valley costs extra. Members of the French Handisport Federation (FFH) get 20% off rentals. The 2026 off-road cycling workshops cost €115 to €150 per cyclist, plus accommodation."
  }
 }
