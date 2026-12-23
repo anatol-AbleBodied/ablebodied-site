@@ -44,7 +44,9 @@ interface Update {
   /** "About it" was written in the text editor, as Markdown. */
   aboutIsMarkdown?: true;
   note: string;
+  /** Their name with their affiliation, as the sheet has no column for that. */
   by: string;
+  affiliation: string;
   email: string;
   trap: string;
 }
@@ -477,11 +479,25 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
       : {}),
     ...(added.length ? { ...sending(added), mayUse: mayUse.checked, credit: value('credit') } : {}),
     note: value('note'),
-    by: value('by'),
+    by: `${value('by')} (${affiliation.value === 'None' ? 'no affiliation' : affiliated()})`,
+    affiliation: affiliated(),
     email: value('email'),
     trap: value('trap'),
   };
 }
+
+// ---- About you ----
+
+const affiliation = get<HTMLSelectElement>('affiliation');
+const otherAffiliation = get<HTMLInputElement>('affiliation-other');
+const aboutYou = [get<HTMLInputElement>('by'), get<HTMLInputElement>('email'), affiliation, otherAffiliation];
+const affiliated = () => (affiliation.value === 'Other' ? otherAffiliation.value.trim() : affiliation.value);
+function askOther() {
+  otherAffiliation.required = affiliation.value === 'Other';
+  get('other-affiliation').hidden = !otherAffiliation.required;
+}
+affiliation.addEventListener('change', askOther);
+askOther();
 
 function complain(text: string, field?: HTMLElement) {
   problem.textContent = text;
@@ -503,7 +519,7 @@ const inWords = (update: Update) =>
     ...(update.credit ? [`Photo credit: ${update.credit}`] : []),
     ...(update.photos ? ['The photos may be shown on the wiki and websites: Yes'] : []),
     ...(update.note ? [`Note: ${update.note}`] : []),
-    ...(update.by || update.email ? [`From: ${[update.by, update.email].filter(Boolean).join(', ')}`] : []),
+    `From: ${update.by}, ${update.email}`,
   ].join('\n');
 
 function finished(title: string, say: string, byEmail?: Update) {
@@ -538,8 +554,10 @@ form.addEventListener('submit', async (event) => {
   const checked = [
     ...shownFields(kind),
     ...(kind === 'Organization' && sports().includes('cycling') ? recommended.links() : []),
-    get<HTMLInputElement>('email'),
+    ...aboutYou,
   ];
+  // Spaces alone are no name.
+  for (const field of aboutYou) field.value = field.value.trim();
   for (const field of checked) {
     // "example.org" is a fine website: it only lacks its https://.
     if (field instanceof HTMLInputElement && field.type === 'url' && /^[^\s:/]+\.[^\s]+$/.test(field.value.trim()))

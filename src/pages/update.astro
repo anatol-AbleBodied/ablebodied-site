@@ -212,10 +212,22 @@ const handcycle: Field[] = [
           <textarea id="note" rows="3"></textarea>
         </div>
         <h2>About you</h2>
-        <p>Optional, in case we have a question. We don’t publish it.</p>
+        <p>So we can check with you if something isn’t clear. We don’t publish it.</p>
         <div class="fields">
-          <div class="field"><label for="by">Your name</label><input id="by" type="text" autocomplete="name" /></div>
-          <div class="field"><label for="email">Your e-mail</label><input id="email" type="email" autocomplete="email" /></div>
+          <div class="field"><label for="by">Your name</label><input id="by" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="email">Your e-mail</label><input id="email" type="email" autocomplete="email" required /></div>
+          <div class="field">
+            <label for="affiliation">Your affiliation</label>
+            <select id="affiliation" aria-describedby="affiliation-hint" required>
+              <option value="">Please choose</option>
+              {['Staff', 'Volunteer', 'Participant or member', 'Maker or dealer', 'Other', 'None'].map((one) => <option>{one}</option>)}
+            </select>
+            <small id="affiliation-hint">With the organization or handcycle this is about. “None” is fine too.</small>
+          </div>
+          <div class="field" id="other-affiliation" hidden>
+            <label for="affiliation-other">Which one</label>
+            <input id="affiliation-other" type="text" />
+          </div>
         </div>
         <button type="button" class="link" id="all" hidden>Update something else about it too</button>
         <div class="trap" aria-hidden="true"><label>Leave this empty <input id="trap" type="text" tabindex="-1" autocomplete="off" /></label></div>
