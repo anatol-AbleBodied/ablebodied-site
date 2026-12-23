@@ -112,7 +112,8 @@ const handcycle: Field[] = [
           <div class="field">
             <label for="o-others">Any handcycles that aren’t in the list?</label>
             <input id="o-others" name="others" data-label="Other handcycles" type="text" aria-describedby="o-others-hint" />
-            <small id="o-others-hint">If any has e-assist or is adapted for quadriplegics, tell us at the end, under “Anything else”.</small>
+            <small id="o-others-hint">If any has e-assist or is adapted for quadriplegics, tell us at the end, under “Anything else”. Put a comma between two.</small>
+            <ul class="chosen" id="others" aria-label="Handcycles that aren’t in the list"></ul>
           </div>
           <fieldset class="offers">
             <legend>What they offer</legend>
@@ -190,15 +191,15 @@ const handcycle: Field[] = [
       <section id="finish" hidden>
         <div id="photos">
           <h2 id="photos-title">Photos</h2>
-          <p class="photos-only">Show the actual one they have there, the whole of it if you can. You can send up to 8 at a time.</p>
-          <p class="usual">Photos of handcycles, and of people riding them, help the most. Say under each which handcycle it shows. You can send up to 8 at a time.</p>
+          <p class="photos-only">Show the actual one they have there, the whole of it if you can. You can send up to 24 at a time.</p>
+          <p class="usual" id="photos-say"></p>
           <label class="add">
             <input type="file" accept="image/*" multiple />
             Add photos
           </label>
+          <button type="button" class="add paste">Paste a photo</button>
           <p class="says" role="status"></p>
-          <ul aria-label="Photos to send"></ul>
-          <datalist id="photos-of-list"></datalist>
+          <ul class="photo-list" aria-label="Photos to send"></ul>
           <div class="with-photos" hidden>
             <label class="agree">
               <input type="checkbox" id="may-use" />
@@ -389,7 +390,7 @@ const handcycle: Field[] = [
     }
 
     /* Opened by a link that asks for photos of one thing. */
-    &.only-photos :is(.usual, .kinds, [data-about], #photos li input),
+    &.only-photos :is(.usual, .kinds, [data-about]),
     &:not(.only-photos) .photos-only {
       display: none;
     }
@@ -397,38 +398,44 @@ const handcycle: Field[] = [
       margin-top: 24px;
     }
 
-    #photos .add {
+    .add {
       position: relative;
       display: inline-flex;
       align-items: center;
       min-height: 48px;
       padding: 8px 24px;
+      margin: 0 8px 8px 0;
       border: 1px solid var(--link);
       border-radius: 8px;
+      background: none;
       color: var(--link);
+      font: inherit;
       font-weight: 500;
       cursor: pointer;
     }
-    #photos .add:hover {
+    .add[hidden] {
+      display: none;
+    }
+    .add:hover {
       background: #eaf4fb;
     }
-    #photos .add:focus-within {
+    .add:focus-within {
       outline: 3px solid #e8a317;
       outline-offset: 2px;
     }
-    #photos .add input {
+    .add input {
       position: absolute;
       inset: 0;
       opacity: 0;
       cursor: pointer;
     }
-    #photos .says {
+    .says {
       margin: 8px 0 0;
     }
-    #photos .says:empty {
+    .says:empty {
       display: none;
     }
-    #photos ul {
+    .photo-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
@@ -436,10 +443,10 @@ const handcycle: Field[] = [
       padding: 0;
       list-style: none;
     }
-    #photos li {
+    .photo-list li {
       position: relative;
     }
-    #photos li img {
+    .photo-list img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -447,10 +454,10 @@ const handcycle: Field[] = [
       background: var(--page);
       object-fit: contain;
     }
-    #photos li input {
+    .photo-list input {
       margin-top: 8px;
     }
-    #photos li button {
+    .photo-list button {
       position: absolute;
       top: 0;
       right: 0;
@@ -698,9 +705,9 @@ const handcycle: Field[] = [
     .chosen:empty {
       display: none;
     }
-    .chosen li {
+    .chosen > li {
       display: grid;
-      grid-template: 'picture name asks remove' auto / auto 1fr auto auto;
+      grid-template: 'picture name asks remove' auto 'photos photos photos photos' auto / auto 1fr auto auto;
       align-items: center;
       column-gap: 8px;
       min-height: 44px;
@@ -711,11 +718,35 @@ const handcycle: Field[] = [
       color: var(--dark);
       overflow: hidden;
     }
-    .chosen li:has(img) {
+    .chosen > li:has(> img) {
       padding-left: 6px;
     }
-    .chosen li > span:first-of-type {
+    .chosen > li > span:first-of-type {
       grid-area: name;
+    }
+    .photos-of {
+      grid-area: photos;
+      padding: 0 12px 12px 0;
+    }
+    .photos-of .add {
+      min-height: 44px;
+      padding: 6px 18px;
+    }
+    .photos-of .photo-list {
+      margin: 12px 0 0;
+    }
+    .photos-of .photo-list:empty {
+      display: none;
+    }
+    #others > li {
+      display: block;
+      padding-top: 10px;
+    }
+    #others .photos-of {
+      margin-top: 8px;
+    }
+    .chosen > li:has(> img) .photos-of {
+      padding-left: 6px;
     }
     .asks {
       grid-area: asks;
@@ -730,12 +761,12 @@ const handcycle: Field[] = [
       min-height: 44px;
       cursor: pointer;
     }
-    .chosen img {
+    .chosen > li > img {
       grid-area: picture;
       width: 48px;
       height: 36px;
     }
-    .chosen button {
+    .chosen > li > button {
       grid-area: remove;
       width: 44px;
       height: 44px;
@@ -761,8 +792,8 @@ const handcycle: Field[] = [
       display: flex;
       margin-right: 0;
     }
-    .page .chosen li {
-      grid-template: 'picture name remove' auto 'asks asks asks' auto / auto 1fr auto;
+    .page .chosen > li {
+      grid-template: 'picture name remove' auto 'asks asks asks' auto 'photos photos photos' auto / auto 1fr auto;
     }
     .page .asks {
       padding: 0 6px;

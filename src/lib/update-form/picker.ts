@@ -5,11 +5,11 @@ export interface Picker {
   close(): void;
 }
 
-/** `ask` makes what is asked about each chosen handcycle, shown beside its name. */
+/** `ask` makes what is asked about each chosen handcycle, shown with its name. */
 export function picker(
   root: HTMLElement,
   onChange: () => void = () => {},
-  ask?: (name: string) => HTMLElement,
+  ask?: (name: string) => HTMLElement[],
 ): Picker {
   const find = <T extends Element>(selector: string) => root.querySelector<T>(selector) as T;
   const all = <T extends Element>(selector: string, from: ParentNode = root) => [
@@ -67,7 +67,7 @@ export function picker(
         });
         const name = document.createElement('span');
         name.textContent = box.value;
-        chip.append(name, ...(ask ? [ask(box.value)] : []), remove);
+        chip.append(name, ...(ask?.(box.value) ?? []), remove);
         return chip;
       }),
     );
