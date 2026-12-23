@@ -61,7 +61,7 @@ for (const [name, handcycle] of [
   byName.set(plain(name), handcycle);
 
 /** What the form ticks for an organization, and the names it has no tile for. */
-export function handcyclesOf(organization: Organization): { listed: string[]; others: string[] } {
+export function handcyclesOf(organization: Pick<Organization, 'name' | 'handcycles'> & { type: string }): { listed: string[]; others: string[] } {
   if (organization.type !== 'program') {
     const maker = MAKERS.find(({ name }) => plain(organization.name).startsWith(plain(name)));
     if (maker) return { listed: maker.handcycles.map((one) => fullName(maker, one)), others: [] };
