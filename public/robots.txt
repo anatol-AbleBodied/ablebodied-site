@@ -1,13 +1,10 @@
-# Search engines are welcome, and so are the AI search crawlers that link back here.
+# Search engines are welcome, and so are OpenAI and Anthropic, and the AI search crawlers that
+# link back here.
 User-agent: *
 Allow: /
 
-# Not for training AI models. The first name is the shared opt-out for all of them; the rest
-# are crawlers, or opt-outs, that are only or partly for training.
-User-agent: __usage_ai-training
-User-agent: GPTBot
-User-agent: ClaudeBot
-User-agent: anthropic-ai
+# Not for anybody else to train AI models on. The shared opt-out, __usage_ai-training, is left
+# out because it would tell OpenAI and Anthropic no as well.
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
