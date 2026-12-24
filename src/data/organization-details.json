@@ -3,13 +3,15 @@
   "social": "https://www.facebook.com/rockymtnadaptive\nhttps://www.instagram.com/rockymtnadaptive\nhttps://www.youtube.com/channel/UCUVKFz2pyW07shf_1Z3JItg"
  },
  "ORG-003": {
-  "social": "https://www.facebook.com/challengealaska\nhttps://www.instagram.com/challengealaska"
+  "social": "https://www.facebook.com/challengealaska\nhttps://www.instagram.com/challengealaska/",
+  "prices": "Cycle rental $5 a ride at group rides; archery $30 a season; Summer Splash $40"
  },
  "ORG-004": {
   "social": "https://www.facebook.com/challengealaska\nhttps://www.instagram.com/challengealaska"
  },
  "ORG-005": {
-  "social": "https://www.facebook.com/sailinc.org\nhttps://www.instagram.com/aksailinc"
+  "social": "https://www.facebook.com/sailinc.org\nhttps://www.instagram.com/aksailinc",
+  "prices": "Scholarships by need"
  },
  "ORG-006": {
   "social": "https://www.facebook.com/Ozasasports\nhttps://www.instagram.com/ozasasports"
@@ -19,7 +21,7 @@
   "social": "https://www.facebook.com/accessibletucson\nhttps://www.instagram.com/southernarizonaadaptivesports/",
   "eAssist": "Top End E-Force 3",
   "quads": "Some of the Top End Excelerators",
-  "prices": "All community programs for adaptive cycling are free; no prices are listed for equipment use or lessons.",
+  "prices": "Free",
   "hours": "December hours:\nMondays 1:00pm-3:00pm Hanger Clinic Ride for limb loss/limb difference\nTuesdays 3:00pm - 5:00pm Veterans with disabilities\nFridays 10:00 - 11:30am Seniors\nSaturdays 8:00am - 11:00am All levels/ages\nOther days by Appointment​​​​ - call 520-370-0588"
  },
  "ORG-009": {
@@ -29,14 +31,15 @@
   "social": "https://www.facebook.com/kootenayadaptive\nhttps://www.instagram.com/kootenayadaptive"
  },
  "ORG-011": {
-  "social": "https://www.facebook.com/abilityfirstsports"
+  "social": "https://www.facebook.com/abilityfirstsports\nhttps://www.instagram.com/abilityfirstsports",
+  "prices": "Free"
  },
  "ORG-012": {
   "page": "https://www.ablebodied.org#lessons",
   "social": "https://www.facebook.com/AbleBodiedOrg/\nhttps://www.instagram.com/ablebodiedorg/\nhttps://www.youtube.com/@AbleBodiedSjc",
   "eAssist": "Dual motor Top End Force 3, Scrambler, and Stricker",
   "quads": "Stricker Tetra Lipo Smart",
-  "prices": "All services we provide are free",
+  "prices": "All services we provide are free.",
   "hours": "By appointment only",
   "lodging": "Here is a map of local accessible hotels. Click on it to get real-time prices",
   "other": "Even if you are not in the area you can sign up for a free online consultations . The Get1Help2 program is a great opportunity to find funding for your own handcycle and help others get into the sport."
@@ -59,11 +62,12 @@
  "ORG-033": {
   "page": "https://centralcaladaptive.org",
   "social": "https://www.facebook.com/CentralCalAdaptiveSports\nhttps://www.instagram.com/centralcaladaptivesports/\nhttps://www.youtube.com/@CentralCalAdaptiveSports",
-  "prices": "Prices for programs/lessons are not explicitly listed in the text but are provided upon inquiry. Veterans and members of the Armed Forces with disabilities participate free."
+  "prices": "Free for veterans with disabilities and people with spinal cord injuries"
  },
  "ORG-034": {
   "page": "https://www.challengedathletes.org/events/socal-cycling-club/",
-  "social": "https://www.facebook.com/CAForg\nhttps://www.instagram.com/cafoundation\nhttps://www.youtube.com/challengedathletes"
+  "social": "https://www.facebook.com/CAForg/\nhttps://www.linkedin.com/company/cafoundation/\nhttps://x.com/cafoundation\nhttps://www.youtube.com/challengedathletes\nhttps://www.instagram.com/cafoundation",
+  "prices": "$50 club membership"
  },
  "ORG-035": {
   "page": "https://www.challengedathletes.org/?p=2417",
@@ -81,85 +85,105 @@
   "social": "https://www.facebook.com/highfivesfoundation\nhttps://www.instagram.com/hi5sfoundation\nhttps://www.youtube.com/channel/UCTqr04RU7HdwNWoc4dwRe_Q"
  },
  "ORG-056": {
-  "page": "https://www.mccourtfoundation.org/para-athlete-race-rules-overview/"
+  "page": "https://www.mccourtfoundation.org/para-athlete-race-rules-overview/",
+  "social": "https://www.instagram.com/mccourtfoundation/"
  },
  "ORG-059": {
   "page": "https://norcalsci.org/news",
-  "social": "https://www.facebook.com/NorCalSCInjury\nhttps://www.instagram.com/norcalsci\nhttps://www.youtube.com/norcalsci"
+  "social": "https://www.facebook.com/NorCalSCInjury\nhttps://www.instagram.com/norcalsci\nhttps://www.youtube.com/norcalsci",
+  "prices": "Free (RSVP)"
+ },
+ "ORG-062": {
+  "prices": "Free"
  },
  "ORG-063": {
   "page": "https://dhs.lacounty.gov/rancho/patient-programs-and-services/adaptive-outdoor-adventure/",
-  "social": "https://www.facebook.com/WeAreLAHealth\nhttps://www.instagram.com/wearelahealth\nhttps://www.youtube.com/channel/UChA9VXB-MjjEbTtVH4Uch4w"
+  "social": "https://www.facebook.com/WeAreLAHealth\nhttps://www.instagram.com/wearelahealth\nhttps://www.youtube.com/channel/UChA9VXB-MjjEbTtVH4Uch4w",
+  "prices": "Cycling free; participants pay for some activities"
  },
  "ORG-071": {
   "page": "https://sharp.com/health-news/sharp-rehabilitation-s-day-on-the-bay-video",
   "social": "https://www.facebook.com/sharphealthcare\nhttps://www.instagram.com/sharphealthcare\nhttps://www.youtube.com/channel/UCP7pwTsLeHDrXx10Egm8ooQ"
  },
  "ORG-075": {
-  "social": "https://www.facebook.com/PossAbilitiesatLLUMC\nhttps://www.instagram.com/teampossabilities\nhttps://www.youtube.com/user/LomaLinda360"
+  "social": "https://www.facebook.com/PossAbilitiesatLLUMC\nhttps://www.instagram.com/teampossabilities\nhttps://www.youtube.com/user/LomaLinda360",
+  "prices": "Free"
  },
  "ORG-078": {
   "page": "https://tourdebigbear.com/adaptive-cycling",
-  "social": "https://www.facebook.com/tourdebigbear\nhttps://www.instagram.com/tourdebigbear"
+  "social": "https://www.facebook.com/tourdebigbear\nhttps://www.instagram.com/tourdebigbear",
+  "prices": "50% off para; adaptive mountain biking free with RSVP code"
  },
  "ORG-080": {
   "page": "https://triumph-foundation.org/adaptive-recreation",
-  "social": "https://www.facebook.com/TriumphOverSCI\nhttps://www.instagram.com/triumphfoundation\nhttps://www.youtube.com/user/TriumphoverSCI"
+  "social": "https://www.facebook.com/TriumphOverSCI\nhttps://www.instagram.com/triumphfoundation\nhttps://www.youtube.com/user/TriumphoverSCI",
+  "prices": "Free (most events)"
  },
  "ORG-083": {
   "social": "https://www.facebook.com/CityofSanDiego\nhttps://www.instagram.com/cityofsandiego\nhttps://www.youtube.com/user/TheCityofSanDiego"
  },
  "ORG-088": {
-  "social": "https://www.facebook.com/adaptiveadventures\nhttps://www.instagram.com/adaptiveadventures\nhttps://www.youtube.com/channel/UChTewe2AW5Esg3Cr1zilNzA"
+  "social": "https://www.facebook.com/adaptiveadventures\nhttps://www.instagram.com/adaptiveadventures\nhttps://www.youtube.com/channel/UChTewe2AW5Esg3Cr1zilNzA",
+  "prices": "Free"
  },
  "ORG-090": {
   "page": "https://asadurango.com/summer-program/",
-  "social": "https://www.facebook.com/adaptivesportsassociation\nhttps://www.instagram.com/adaptivesportsassociation\nhttps://www.youtube.com/user/ASADurango"
+  "social": "https://www.facebook.com/adaptivesportsassociation\nhttps://www.instagram.com/adaptivesportsassociation\nhttps://www.youtube.com/user/ASADurango",
+  "prices": "Call/email for pricing; financial assistance available"
  },
  "ORG-092": {
   "page": "https://adaptivesports.org/adventures/summer-and-fall-adventures/biking",
   "social": "https://www.facebook.com/adaptivesportscb/\nhttps://www.instagram.com/adaptive_sports_center/",
-  "prices": "Prices for lessons and adaptive equipment rentals are mentioned as applying, with 'Half day lesson rates may apply' and 'Additional fees for bike rentals may apply for family members and friends.' However, specific dollar amounts for these services are not detailed in the provided text. They do list prices for seasonal locker rentals (Small: $700, Medium: $865, Large: $1,050, XLarge: $1,400)."
+  "prices": "About $95 a day"
  },
  "ORG-093": {
   "sells": true
  },
  "ORG-095": {
-  "social": "https://www.facebook.com/boecadaptive\nhttps://www.instagram.com/boec_adaptive\nhttps://www.youtube.com/channel/UCAkQKJQQ8OuNe4QgZuRb-Ww"
+  "social": "https://www.facebook.com/boecadaptive\nhttps://www.instagram.com/boec_adaptive\nhttps://www.youtube.com/channel/UCAkQKJQQ8OuNe4QgZuRb-Ww",
+  "prices": "Skiing $115 a day; kayaking $25 a day"
  },
  "ORG-101": {
   "page": "https://bouldercolorado.gov/services/visitors-experiencing-disabilities",
-  "social": "https://www.facebook.com/bouldercolorado.gov\nhttps://www.instagram.com/cityofboulder\nhttps://www.youtube.com/user/bouldercoloradogov"
+  "social": "https://www.facebook.com/bouldercolorado.gov\nhttps://www.instagram.com/cityofboulder\nhttps://www.youtube.com/user/bouldercoloradogov",
+  "prices": "Free"
  },
  "ORG-104": {
   "page": "https://app.amilia.com/store/en/Colo-Springs-Parks-rec-cultural-services/shop/activities/5912069",
-  "social": "https://www.facebook.com/cityofcos\nhttps://www.instagram.com/CityofCOS\nhttps://www.youtube.com/c/SpringsTV"
+  "social": "https://www.facebook.com/cityofcos\nhttps://www.instagram.com/CityofCOS\nhttps://www.youtube.com/c/SpringsTV",
+  "prices": "$10/session"
  },
  "ORG-107": {
-  "social": "https://www.facebook.com/1460661574179451\nhttps://www.instagram.com/coloradodiscoverabilitygj"
+  "social": "https://www.facebook.com/1460661574179451\nhttps://www.instagram.com/coloradodiscoverabilitygj",
+  "prices": "Summer days from $20; ski lessons $200 with lift ticket and equipment"
  },
  "ORG-115": {
   "page": "https://www.coloradospringssports.org/events/cycletothesummit",
-  "social": "https://www.facebook.com/thesportscorp\nhttps://www.instagram.com/thesportscorp\nhttps://www.youtube.com/user/CSpringsSportsCorp"
+  "social": "https://www.facebook.com/thesportscorp\nhttps://www.instagram.com/thesportscorp\nhttps://www.youtube.com/user/CSpringsSportsCorp",
+  "prices": "2026: Adult $70-85; Midway Challenge $50-65; junior discounts"
  },
  "ORG-116": {
   "page": "https://craighospital.org/alumni-adventure",
-  "social": "https://www.facebook.com/craighospital\nhttps://www.instagram.com/craighospital\nhttps://www.youtube.com/user/CraigHospital"
+  "social": "https://www.facebook.com/craighospital\nhttps://www.instagram.com/craighospital\nhttps://www.youtube.com/user/CraigHospital",
+  "prices": "Single-day adventures free; multi-day adventures paid (payment plans)"
  },
  "ORG-118": {
   "social": "https://www.facebook.com/DenverCenturyRide\nhttps://www.instagram.com/denvercenturyride"
  },
  "ORG-122": {
   "page": "https://www.jeffco.us/4845/Trails",
-  "social": "https://www.facebook.com/JeffcoColorado\nhttps://www.instagram.com/jeffcocolorado\nhttps://www.youtube.com/user/JeffcoColorado"
+  "social": "https://www.facebook.com/JeffcoColorado\nhttps://www.instagram.com/jeffcocolorado\nhttps://www.youtube.com/user/JeffcoColorado",
+  "prices": "Free"
  },
  "ORG-123": {
   "page": "https://jewishfamilyservice.org/services-adaptive-bike-program",
-  "social": "https://www.facebook.com/jfscolorado\nhttps://www.instagram.com/jfscolorado\nhttps://www.youtube.com/@jfscolorado"
+  "social": "https://www.facebook.com/jfscolorado\nhttps://www.instagram.com/jfscolorado\nhttps://www.youtube.com/@jfscolorado",
+  "prices": "Medicaid waivers/private pay; scholarships for eligible Douglas County adults"
  },
  "ORG-124": {
   "page": "https://kidsmobility.pages.dev/therapeutic-recreation-demo-days.html",
-  "social": "https://www.facebook.com/Kids-Mobility-Network-173635589341621\nhttps://www.instagram.com/kidsmobility"
+  "social": "https://www.facebook.com/Kids-Mobility-Network-173635589341621\nhttps://www.instagram.com/kidsmobility",
+  "prices": "Demo days free; equipment sold (discounted/reconditioned options)"
  },
  "ORG-127": {
   "page": "https://nscd.org",
@@ -171,11 +195,13 @@
   "social": "https://www.facebook.com/VAECHCS\nhttps://www.instagram.com/deptvetaffairs\nhttps://www.youtube.com/channel/UCY3z4DmdqspnB1bp3x07ARw"
  },
  "ORG-133": {
-  "social": "https://www.facebook.com/STARS970\nhttps://www.instagram.com/steamboatstars\nhttps://www.youtube.com/@steamboatstars970"
+  "social": "https://www.facebook.com/STARS970\nhttps://www.instagram.com/steamboatstars\nhttps://www.youtube.com/@steamboatstars970",
+  "prices": "Scholarships by need"
  },
  "ORG-134": {
   "page": "https://www.singletracks.com/mtb-trails/steamboat-bike-park-might-be-the-most-accessible-bike-park-in-north-america/",
-  "social": "https://www.facebook.com/SteamboatResort\nhttps://www.instagram.com/steamboatresort/\nhttps://www.youtube.com/user/SteamboatResort"
+  "social": "https://www.facebook.com/SteamboatResort\nhttps://www.instagram.com/steamboatresort/\nhttps://www.youtube.com/user/SteamboatResort",
+  "prices": "Bike park lift ticket"
  },
  "ORG-135": {
   "page": "https://tellurideadaptivesports.org/programs/biking/",
@@ -188,7 +214,7 @@
  "ORG-142": {
   "page": "https://summitadaptive.org/",
   "social": "https://www.facebook.com/people/Summit-Adaptive-Sports/100087884805283/\nhttps://www.instagram.com/summitadaptive\nhttps://www.youtube.com/channel/UCojy2e8AbjkZyZZqZzvbMKg",
-  "prices": "Kayaking/SUP lessons cost $45 per participant and $25 per companion. There may be a cost for biking activities, while hiking and disc golf are free; specific prices for snow sports are not listed but scholarships are available."
+  "prices": "Bike lesson $45, bike demo $25; paddling $45"
  },
  "ORG-143": {
   "social": "https://www.facebook.com/MemorialHealthcareSystem\nhttps://www.instagram.com/mhshospital\nhttps://www.youtube.com/memorialhealthcare"
@@ -197,11 +223,12 @@
   "social": "https://www.instagram.com/woundedwarriorsabilitiesranch"
  },
  "ORG-145": {
-  "social": "https://www.facebook.com/blazesports\nhttps://www.instagram.com/blazesportsamerica\nhttps://www.youtube.com/channel/UCfOuj82WfTJmLpFzZ35URZg"
+  "social": "https://www.facebook.com/blazesports\nhttps://www.instagram.com/blazesportsamerica\nhttps://www.youtube.com/channel/UCfOuj82WfTJmLpFzZ35URZg",
+  "prices": "Youth $100 a year; veterans free"
  },
  "ORG-147": {
-  "social": "https://www.facebook.com/catalystsports/\nhttps://www.instagram.com/catalyst_sports/\nhttps://www.youtube.com/@GoCatalystSportsorg",
-  "prices": "Adaptive bike rentals are $40 per day in Atlanta or $150 for four days during the End of Summer Jam event. Adaptive climbing clinics cost $10 per session. Some monthly group rides also have a $10 bike rental fee if you don't bring your own bike."
+  "social": "https://www.facebook.com/catalystsports\nhttps://www.instagram.com/catalyst_sports/\nhttps://www.youtube.com/@GoCatalystSportsorg",
+  "prices": "Bike loans for children free"
  },
  "ORG-148": {
   "social": "https://www.facebook.com/catalystsports\nhttps://www.instagram.com/catalyst_sports\nhttps://www.youtube.com/@GoCatalystSportsorg",
@@ -215,51 +242,58 @@
   "prices": "Adaptive mountain bike (including handcycles) rentals at the End of Summer Jam are $150 for four days. Adaptive cycle rentals in Atlanta are $10 for a monthly group ride or $40 per day for extended loans. Hiking chair rentals in Great Smoky Mountains National Park are free. No explicit prices are listed for lessons, as they appear to be included with program participation."
  },
  "ORG-154": {
-  "social": "https://www.facebook.com/adaptivesportsiowa\nhttps://www.instagram.com/adaptivesportsiowa\nhttps://www.youtube.com/user/adaptivesportsiowa"
+  "social": "https://www.facebook.com/adaptivesportsiowa\nhttps://www.instagram.com/adaptivesportsiowa\nhttps://www.youtube.com/user/adaptivesportsiowa",
+  "prices": "Free for participants"
  },
  "ORG-157": {
   "page": "https://valleyadaptivesports.org/",
   "social": "https://www.facebook.com/ValleyAdaptiveSports/\nhttps://www.instagram.com/valleyadaptivesportsvas/",
-  "prices": "The non-profit lists a yearly VAS membership for $50, an Adaptive Ski Scholarship for $450, and a Year-Round Program Scholarship for $1200. No specific prices are mentioned for handcycle rentals or individual lessons."
+  "prices": "Yearly membership $50. Scholarships: $450 for skiing, $1,200 for the whole year."
  },
  "ORG-158": {
-  "social": "https://www.facebook.com/dare2tri\nhttps://www.instagram.com/dare2tri_\nhttps://www.youtube.com/channel/UCFRNb755qa12L9CerqptKLQ"
+  "social": "https://www.facebook.com/dare2tri\nhttps://www.instagram.com/dare2tri_\nhttps://www.youtube.com/channel/UCFRNb755qa12L9CerqptKLQ",
+  "prices": "Swimming practice free"
  },
  "ORG-159": {
-  "social": "https://www.facebook.com/GLASASports\nhttps://www.instagram.com/glasa_sports\nhttps://www.youtube.com/user/GLASASports"
+  "social": "https://www.facebook.com/GLASASports\nhttps://www.instagram.com/glasa_sports\nhttps://www.youtube.com/user/GLASASports",
+  "prices": "Membership; free for veterans; scholarships"
  },
  "ORG-160": {
-  "social": "https://www.facebook.com/ShirleyRyanAbilityLab\nhttps://www.instagram.com/abilitylab\nhttps://www.youtube.com/c/ShirleyRyanAbilityLab"
+  "social": "https://www.facebook.com/ShirleyRyanAbilityLab\nhttps://www.instagram.com/abilitylab\nhttps://www.youtube.com/c/ShirleyRyanAbilityLab",
+  "prices": "Classes $100; scholarships"
  },
  "ORG-161": {
   "social": "https://www.facebook.com/goaccess\nhttps://www.instagram.com/accessport\nhttps://www.youtube.com/channel/UCUSUA7SaMaDvHwOOGiqdVvw"
  },
  "ORG-162": {
-  "social": "https://www.facebook.com/alloutadventures214\nhttps://www.instagram.com/aoaalloutadventures"
+  "social": "https://www.facebook.com/alloutadventures214\nhttps://www.instagram.com/aoaalloutadventures",
+  "prices": "Free companion; free for veterans with disabilities"
  },
  "ORG-163": {
   "social": "https://www.facebook.com/baa\nhttps://www.instagram.com/teambaa"
  },
  "ORG-165": {
   "page": "https://sasc.spauldingrehab.org",
-  "prices": "In-person group programs cost between $5-$25 per session, and in-person individualized classes (IFT) are $35 per session. Virtual group fitness classes cost $5 per household, virtual individualized classes (IFT) are $25 per session, and virtual Yoga classes remain free."
+  "prices": "$5 to $35 a session"
  },
  "ORG-166": {
   "social": "https://www.facebook.com/waypointadventure\nhttps://www.instagram.com/waypointadventure\nhttps://www.youtube.com/user/waypointadventureinc"
  },
  "ORG-167": {
-  "social": "https://www.facebook.com/MedStarHealth\nhttps://www.instagram.com/medstarhealth/\nhttps://www.youtube.com/MedStarHealth"
+  "social": "https://www.facebook.com/MedStarHealth\nhttps://www.instagram.com/medstarhealth/\nhttps://www.youtube.com/MedStarHealth",
+  "prices": "Free for people with physical disabilities"
  },
  "ORG-168": {
   "social": "https://www.facebook.com/MoveUnitedSports\nhttps://www.instagram.com/moveunitedsport\nhttps://www.youtube.com/channel/UCPjWuMe-kZ1I6iBKBiaC_oQ"
  },
  "ORG-169": {
-  "social": "https://www.facebook.com/adaptiveoutdooreducationcenter\nhttps://www.instagram.com/aoecmaine"
+  "social": "https://www.facebook.com/adaptiveoutdooreducationcenter\nhttps://www.instagram.com/aoecmaine",
+  "prices": "Free to $15 a session"
  },
  "ORG-170": {
   "page": "https://maineadaptive.org",
   "social": "https://www.facebook.com/maineadaptive\nhttps://www.instagram.com/maineadaptive/\nhttps://www.youtube.com/channel/UCR0f4z7aq4guo9VPQ9oxjjQ",
-  "prices": "All lessons, including equipment use (such as handcycles), are 100% free of charge for both winter and summer programs."
+  "prices": "Free"
  },
  "ORG-171": {
   "social": "https://www.facebook.com/VeteransAdaptiveSportsTraining\nhttps://www.instagram.com/pinelandfarms"
@@ -275,17 +309,18 @@
   "social": "https://www.facebook.com/michigansportsunlimited"
  },
  "ORG-175": {
-  "social": "https://www.facebook.com/Allina\nhttps://www.instagram.com/couragekennysportsrec\nhttps://www.youtube.com/user/AllinaComm"
+  "social": "https://www.facebook.com/Allina\nhttps://www.instagram.com/couragekennysportsrec\nhttps://www.youtube.com/user/AllinaComm",
+  "prices": "Scholarships and cost share"
  },
  "ORG-176": {
   "page": "https://mdfoundation.org/",
   "social": "https://www.facebook.com/millerdwanfoundation/\nhttps://www.instagram.com/miller_dwan__foundation/\nhttps://www.youtube.com/user/millerdwanfoundation?",
-  "prices": "No specific prices for handcycle rentals or lessons are mentioned in the provided text. The financial information shared pertains to donations, such as a monthly $100 donation supporting a teen in an Amberwing outpatient program."
+  "prices": "$20 a day; four-week sessions $150; scholarships"
  },
  "ORG-178": {
   "page": "https://www.dreamadaptive.org/programs/military-summer-programs/",
   "social": "https://www.facebook.com/dreamadaptivemontana\nhttps://www.instagram.com/dreamadaptivemontana\nhttps://www.youtube.com/channel/UCrj7OfqSjm5Soki1mLgOCbw",
-  "prices": "Private cycling sessions (including adaptive mountain biking and paved path cycling) cost $50.00 per session. Military veterans and active duty military with a disability participate in all programs free of charge. No specific prices are listed for general group rides, implying they might be included after an initial private session or free."
+  "prices": "Nordic lesson $30, or $50 with rental"
  },
  "ORG-180": {
   "social": "https://www.facebook.com/eaglemountbozeman\nhttps://www.instagram.com/eaglemountbozeman"
@@ -302,10 +337,12 @@
   "social": "https://www.facebook.com/GraniteStateAdaptive\nhttps://www.instagram.com/GraniteStateAdaptive"
  },
  "ORG-190": {
-  "social": "https://www.facebook.com/navigatorsadaptive\nhttps://www.instagram.com/naviadaptivesports"
+  "social": "https://www.facebook.com/navigatorsadaptive\nhttps://www.instagram.com/naviadaptivesports",
+  "prices": "Free"
  },
  "ORG-192": {
-  "social": "https://www.facebook.com/profile.php?id=61552682344168\nhttps://www.youtube.com/channel/UCLzd6yTwq_WcnJ_mM-R4syQ"
+  "social": "https://www.facebook.com/profile.php?id=61552682344168\nhttps://www.youtube.com/channel/UCLzd6yTwq_WcnJ_mM-R4syQ",
+  "prices": "Mountain biking $225 a day; kayaking $175 a day; child lesson $225"
  },
  "ORG-194": {
   "social": "https://www.facebook.com/gounlimitednm\nhttps://www.instagram.com/gounlimitednm\nhttps://www.youtube.com/channel/UCrGQJcHwNEa1iVNFznHS8-A"
@@ -314,39 +351,44 @@
   "social": "https://www.facebook.com/CarrieTingleyHospitalFoundation\nhttps://www.instagram.com/cthfoundationnm"
  },
  "ORG-196": {
-  "social": "https://www.facebook.com/burkerehab\nhttps://www.instagram.com/burke_rehab\nhttps://www.youtube.com/c/BurkeRehabilitation"
+  "social": "https://www.facebook.com/burkerehab\nhttps://www.instagram.com/burke_rehab\nhttps://www.youtube.com/c/BurkeRehabilitation",
+  "prices": "Free"
  },
  "ORG-199": {
   "page": "https://adaptivesportsconnection.org",
   "social": "https://www.facebook.com/adaptivesportsconnection/\nhttps://www.instagram.com/adaptivesportsconnection/\nhttps://www.youtube.com/@adaptivesportsconnection",
-  "prices": "No prices are mentioned for handcycle rentals or lessons."
+  "prices": "Cycling $25, or free with your own bike"
  },
  "ORG-200": {
-  "social": "https://www.facebook.com/pages/Adaptive-Sports-Program-of-Ohio/226960990268\nhttps://www.youtube.com/user/adaptivesportsohio"
+  "social": "https://www.facebook.com/pages/Adaptive-Sports-Program-of-Ohio/226960990268\nhttps://www.youtube.com/user/adaptivesportsohio\nhttps://www.instagram.com/Adaptivesportsohio"
  },
  "ORG-201": {
   "page": "https://thebridgeadaptive.org",
   "social": "https://www.facebook.com/thebridgeadaptive\nhttps://www.instagram.com/thebridgeadaptive/"
  },
  "ORG-202": {
-  "social": "https://www.facebook.com/YCSports1976\nhttps://www.instagram.com/ycsports1976"
+  "social": "https://www.facebook.com/YCSports1976\nhttps://www.instagram.com/ycsports1976",
+  "prices": "Free, transport included"
  },
  "ORG-205": {
-  "social": "https://www.facebook.com/AdaptiveSportsNW\nhttps://www.instagram.com/adaptivesportsnw\nhttps://www.youtube.com/@adaptivesportsnw"
+  "social": "https://www.facebook.com/AdaptiveSportsNW\nhttps://www.instagram.com/adaptivesportsnw\nhttps://www.youtube.com/@adaptivesportsnw",
+  "prices": "$5 to $10 a week for members, $10 to $20 for others"
  },
  "ORG-206": {
   "page": "https://oregonadaptivesports.org",
   "social": "https://www.facebook.com/OregonAdaptiveSports/\nhttps://www.instagram.com/oregon_adaptive_sports/",
-  "prices": "No specific prices for handcycle rentals or lessons are mentioned in the provided text."
+  "prices": "Ski lessons $100 half day, $120 full day"
  },
  "ORG-207": {
-  "social": "https://www.facebook.com/PCAS.Sport\nhttps://www.instagram.com/centeronline"
+  "social": "https://www.facebook.com/PCAS.Sport\nhttps://www.instagram.com/centeronline",
+  "prices": "Skiing $65 for 3 hours with lift ticket; other sessions $20 for six weeks; first session free"
  },
  "ORG-208": {
   "social": "https://www.facebook.com/Steelwheelers\nhttps://www.instagram.com/Steelwheelers"
  },
  "ORG-209": {
-  "social": "https://www.instagram.com/tras_pa"
+  "social": "https://www.instagram.com/tras_pa",
+  "prices": "Skiing $60 to $75 a half day; water skiing $20 to $40 a day"
  },
  "ORG-210": {
   "sells": true,
@@ -356,16 +398,23 @@
   "social": "https://www.facebook.com/EmpowerSCI\nhttps://www.instagram.com/empowerspinalcordinjury\nhttps://www.youtube.com/channel/UCOi-s09QTy_P3WTXaqBixHw"
  },
  "ORG-212": {
-  "social": "https://www.facebook.com/AdaptiveExpeditions"
+  "social": "https://www.facebook.com/AdaptiveExpeditions",
+  "prices": "Free"
  },
  "ORG-213": {
-  "social": "https://www.facebook.com/theprismahealth\nhttps://www.instagram.com/prisma_health\nhttps://www.youtube.com/prismahealth"
+  "social": "https://www.facebook.com/theprismahealth\nhttps://www.instagram.com/prisma_health\nhttps://www.youtube.com/prismahealth",
+  "prices": "Free"
+ },
+ "ORG-214": {
+  "social": "https://www.youtube.com/watch?v=s7nTmccMbGE"
  },
  "ORG-215": {
-  "social": "https://www.facebook.com/100000540786038"
+  "social": "https://www.facebook.com/100000540786038",
+  "prices": "Free cycle use"
  },
  "ORG-216": {
-  "social": "https://www.facebook.com/kinetickids\nhttps://www.instagram.com/kinetickidstx"
+  "social": "https://www.facebook.com/kinetickids\nhttps://www.instagram.com/kinetickidstx",
+  "prices": "Six weeks of basketball $85; five-session bike camp $175"
  },
  "ORG-217": {
   "social": "https://www.facebook.com/RISEAdaptiveSports\nhttps://www.instagram.com/riseadaptivesports\nhttps://www.youtube.com/@RISEAdaptiveSports"
@@ -379,22 +428,23 @@
  "ORG-220": {
   "page": "https://discovernac.org",
   "social": "https://www.facebook.com/NationalAbilityCenter\nhttps://www.instagram.com/nationalabilitycenter/\nhttps://www.youtube.com/user/DiscoverAbility",
-  "prices": "No prices are mentioned for handcycle rentals or lessons in the provided text."
+  "prices": "Water skiing $90; scholarships"
  },
  "ORG-221": {
   "page": "https://adapt2thrive.org/summer-programs",
   "social": "https://www.facebook.com/OgdenValleyAdaptiveSports\nhttps://www.instagram.com/ogdenvalleyadaptive",
-  "prices": "Paved path rides: $20\nMountain biking: $40",
+  "prices": "Paved path rides: $20. Mountain biking: $40.",
   "hours": "Paved path rides: Mondays, Tuesdays and Wednesdays, 2 hours, ages 8 and up\nMountain biking: Thursdays and Saturdays, 2 hours, ages 18 and up\nThese are summer programs. Ask them for the start and end dates.",
   "locations": "Mountain biking: trails at Snowbasin Resort\nPaved path rides: paths in the Ogden area. Ask them where to meet."
  },
  "ORG-222": {
-  "social": "https://www.facebook.com/UofUHealth\nhttps://www.instagram.com/trails_adaptive/\nhttps://www.youtube.com/UofUHealthcare"
+  "social": "https://www.facebook.com/UofUHealth\nhttps://www.instagram.com/trails_adaptive/\nhttps://www.youtube.com/UofUHealthcare",
+  "prices": "Free for people with a complex physical disability"
  },
  "ORG-223": {
   "page": "https://wasatchadaptivesports.org/participate#panel1",
   "social": "http://www.facebook.com/wasatchadaptivesports\nhttp://www.instagram.com/wasatchadaptivesports\nhttp://www.youtube.com/wasadapt",
-  "prices": "Handcycle rentals are available, but no specific rental price is listed. Adaptive cycling lessons (which would involve handcycles) cost $20 for a 1.5-hour session, including equipment. Other lesson prices vary, such as paddle sports ($20) and skiing/snowboarding ($50 for 2.5 hours, up to $400 for 5 hours)."
+  "prices": "$45 for a 2-hour lesson for Utah students; scholarships"
  },
  "ORG-224": {
   "social": "https://www.facebook.com/SportableRVA\nhttps://www.instagram.com/sportablerva\nhttps://www.youtube.com/user/SportableRVA"
@@ -427,7 +477,7 @@
  "ORG-235": {
   "page": "https://outdoorsforall.org",
   "social": "https://www.facebook.com/outdoorsforall\nhttps://www.instagram.com/outdoorsforall/\nhttps://www.youtube.com/user/outdoorsforall",
-  "prices": "Bike rentals are free of charge at the location. For off site $40/day or $200/week."
+  "prices": "Cycles free on site; rental $40 a day or $200 a week"
  },
  "ORG-238": {
   "social": "https://www.facebook.com/justhandsfoundation\nhttps://www.instagram.com/justhandsfoundation\nhttps://www.youtube.com/@justhands"
@@ -628,9 +678,9 @@
   "social": "https://www.instagram.com/mistymountainthreadworks\nhttps://www.youtube.com/channel/UCftePY0oMniM_2-dfKiJnjQ"
  },
  "ORG-389": {
-  "page": "https://nepassage.org",
+  "page": "https://www.nepassage.org/cycling",
   "social": "https://www.facebook.com/nepassage\nhttps://www.instagram.com/nepassage/\nhttps://www.youtube.com/user/nepassage",
-  "prices": "The text states that the Equipment Rental Program makes it 'affordable', but no specific prices for handcycle rentals or lessons are listed within the provided content."
+  "prices": "Adaptive skating free"
  },
  "ORG-390": {
   "social": "https://www.instagram.com/notawheelchair\nhttps://www.youtube.com/@notawheelchair"
@@ -672,7 +722,8 @@
   "social": "https://www.facebook.com/ascolympia\nhttps://www.instagram.com/ascolympia"
  },
  "ORG-422": {
-  "social": "https://www.facebook.com/stichtingbea"
+  "social": "https://www.facebook.com/stichtingbea",
+  "prices": "€23.50 a month"
  },
  "ORG-423": {
   "social": "https://www.facebook.com/people/Handbike-vereniging-Bocht-18/100063700982089"
@@ -692,7 +743,8 @@
   "social": "https://www.facebook.com/OWC-Oldenzaal-1791018321206949\nhttps://www.instagram.com/owc_oldenzaal"
  },
  "ORG-428": {
-  "social": "https://www.facebook.com/rwcahoy\nhttps://www.instagram.com/rwcahoy"
+  "social": "https://www.facebook.com/rwcahoy\nhttps://www.instagram.com/rwcahoy",
+  "prices": "€105 a year"
  },
  "ORG-429": {
   "page": "https://www.wvhetstadion.nl/paracycling/",
@@ -707,11 +759,13 @@
   "social": "https://www.facebook.com/avSpiritLelystad\nhttps://www.instagram.com/avspiritlelystad\nhttps://www.youtube.com/@atletiek-lelystad"
  },
  "ORG-432": {
-  "social": "https://www.facebook.com/Handbikebattle\nhttps://www.instagram.com/handbikebattle\nhttps://www.youtube.com/@HandbikeBattle"
+  "social": "https://www.facebook.com/Handbikebattle\nhttps://www.instagram.com/handbikebattle\nhttps://www.youtube.com/@HandbikeBattle",
+  "prices": "€100 to enter"
  },
  "ORG-433": {
   "page": "http://rsghannover.de/handbiking",
-  "social": "https://www.facebook.com/RSGHannover94eV\nhttps://www.instagram.com/rsghannover94\nhttps://www.youtube.com/channel/UC3R0fr3-NJrqKPLca3bLBmg"
+  "social": "https://www.facebook.com/RSGHannover94eV\nhttps://www.instagram.com/rsghannover94\nhttps://www.youtube.com/channel/UC3R0fr3-NJrqKPLca3bLBmg",
+  "prices": "Handcycles free to borrow"
  },
  "ORG-434": {
   "page": "https://rollstuhlsport.hsv.de/home/sportangebot"
@@ -769,6 +823,9 @@
  },
  "ORG-451": {
   "social": "https://www.facebook.com/Station-V%C3%A9lo-de-Cr%C3%A9on-880143218723787"
+ },
+ "ORG-452": {
+  "social": "https://twitter.com/velofasto"
  },
  "ORG-454": {
   "social": "https://www.facebook.com/carbonezerovelo\nhttps://www.instagram.com/carbonezero/"
@@ -846,7 +903,8 @@
   "social": "https://www.facebook.com/groups/HandcyclingUK\nhttps://www.instagram.com/HAND_CYCLINGINTHEUK"
  },
  "ORG-476": {
-  "social": "https://www.facebook.com/ExperienceCommunityCIC\nhttps://www.instagram.com/experiencecommunitycic\nhttps://www.youtube.com/@ExperienceCIC"
+  "social": "https://www.facebook.com/ExperienceCommunityCIC\nhttps://www.instagram.com/experiencecommunitycic\nhttps://www.youtube.com/@ExperienceCIC",
+  "prices": "Taster sessions free"
  },
  "ORG-477": {
   "sells": true,
@@ -855,10 +913,12 @@
  },
  "ORG-478": {
   "page": "https://wheelsforwellbeing.org.uk/cycling-sessions/types-of-cycles/",
-  "social": "https://www.facebook.com/Wheels4Wellbeing\nhttps://www.instagram.com/wheelsforwellbeing\nhttps://www.youtube.com/channel/UCggUPc9CgjO2WC12n0XhlJw"
+  "social": "https://www.facebook.com/Wheels4Wellbeing\nhttps://www.instagram.com/wheelsforwellbeing\nhttps://www.youtube.com/channel/UCggUPc9CgjO2WC12n0XhlJw",
+  "prices": "£7 a session"
  },
  "ORG-479": {
-  "social": "https://www.facebook.com/allcycle.bw\nhttps://www.instagram.com/allcycle.bw/"
+  "social": "https://www.facebook.com/allcycle.bw\nhttps://www.instagram.com/allcycle.bw/",
+  "prices": "£7 a session"
  },
  "ORG-480": {
   "page": "https://www.everybodyscycling.org.uk/bikeboost-programmes/disability-cycling/",
@@ -866,7 +926,8 @@
  },
  "ORG-481": {
   "sells": true,
-  "social": "https://www.facebook.com/getcyclingcic\nhttps://www.instagram.com/getcyclingcic\nhttps://www.youtube.com/channel/UCo08kuTL8Qqbm6FT6K8F6zw"
+  "social": "https://www.facebook.com/getcyclingcic\nhttps://www.instagram.com/getcyclingcic\nhttps://www.youtube.com/channel/UCo08kuTL8Qqbm6FT6K8F6zw",
+  "prices": "Free one-month loans and social rides"
  },
  "ORG-482": {
   "social": "https://www.facebook.com/paviliononthepark\nhttps://www.instagram.com/pavilion_on_the_park"
@@ -877,7 +938,8 @@
  },
  "ORG-484": {
   "sells": true,
-  "social": "https://www.facebook.com/pedalpowercardiff\nhttps://www.instagram.com/cardiffpedalpower"
+  "social": "https://www.facebook.com/pedalpowercardiff\nhttps://www.instagram.com/cardiffpedalpower",
+  "prices": "Free loans for riding club members"
  },
  "ORG-485": {
   "page": "https://www.bikeabilitywales.org.uk/our-bikes",
@@ -889,7 +951,8 @@
  },
  "ORG-487": {
   "page": "https://www.able2adventure.co.uk/access-mhor-cairngorms",
-  "social": "https://www.facebook.com/abletoadventure"
+  "social": "https://www.facebook.com/abletoadventure",
+  "prices": "£25 half day, £40 full day"
  },
  "ORG-488": {
   "page": "https://thebikehub.ie/dun-laoghaire",
@@ -897,18 +960,22 @@
  },
  "ORG-489": {
   "page": "https://www.feelgoodbikerent.ie/bike/disability-bikes/",
-  "social": "https://www.facebook.com/feelgoodbicycles\nhttps://www.instagram.com/feelgoodbicycles\nhttps://www.youtube.com/channel/UC3gf7CF7K__uIB7qgRr7Oqw"
+  "social": "https://www.facebook.com/feelgoodbicycles\nhttps://www.instagram.com/feelgoodbicycles\nhttps://www.youtube.com/channel/UC3gf7CF7K__uIB7qgRr7Oqw",
+  "prices": "Inclusive cycles free"
  },
  "ORG-490": {
-  "social": "https://www.facebook.com/Handcycling\nhttps://www.instagram.com/handcyclingclub"
+  "social": "https://www.facebook.com/Handcycling\nhttps://www.instagram.com/handcyclingclub",
+  "prices": "$25 a year"
  },
  "ORG-491": {
   "page": "https://sci-bc.ca/peer-program/adaptive-cycling/",
-  "social": "https://www.facebook.com/SpinalCordInjuryBC\nhttps://www.instagram.com/sci_bc\nhttps://www.youtube.com/user/BCParaplegic"
+  "social": "https://www.facebook.com/SpinalCordInjuryBC\nhttps://www.instagram.com/sci_bc\nhttps://www.youtube.com/user/BCParaplegic",
+  "prices": "E-assist cycles $100 for 2 hours"
  },
  "ORG-492": {
   "page": "https://bcmos.org/activities/cycle/",
-  "social": "https://www.facebook.com/BCMOSociety\nhttps://www.instagram.com/bcmos\nhttps://www.youtube.com/c/DisabilityFoundation"
+  "social": "https://www.facebook.com/BCMOSociety\nhttps://www.instagram.com/bcmos\nhttps://www.youtube.com/c/DisabilityFoundation",
+  "prices": "Paddling $10 an hour"
  },
  "ORG-493": {
   "page": "https://www.radsociety.ca/gear",
@@ -916,7 +983,8 @@
  },
  "ORG-494": {
   "page": "https://whistleradaptive.com/activity/adaptive-biking/",
-  "social": "https://www.facebook.com/WhistlerAdaptiveSportsProgram\nhttps://www.instagram.com/WhistlerAdaptive\nhttps://www.youtube.com/channel/UCt4PQy6oYcszuViXl7o2DcQ"
+  "social": "https://www.facebook.com/WhistlerAdaptiveSportsProgram\nhttps://www.instagram.com/WhistlerAdaptive\nhttps://www.youtube.com/channel/UCt4PQy6oYcszuViXl7o2DcQ",
+  "prices": "Try-it days free"
  },
  "ORG-495": {
   "page": "https://ascmanitoba.ca/activities/accessible-cycling/",
@@ -938,7 +1006,8 @@
  },
  "ORG-500": {
   "page": "https://www.disabilitysportauckland.co.nz/equipment",
-  "social": "https://www.facebook.com/disabilitysportauckland\nhttps://www.instagram.com/disabilitysportauckland"
+  "social": "https://www.facebook.com/disabilitysportauckland\nhttps://www.instagram.com/disabilitysportauckland",
+  "prices": "$5 for ages 8 to 21, $10 for older"
  },
  "ORG-501": {
   "social": "https://www.facebook.com/papamoahandcycling"
@@ -974,7 +1043,8 @@
   "social": "https://www.facebook.com/Livecharitycheshire\nhttps://www.instagram.com/livecheshire"
  },
  "ORG-511": {
-  "social": "https://www.facebook.com/Wheelsforallcharity\nhttps://www.instagram.com/WFACharity/"
+  "social": "https://www.facebook.com/Wheelsforallcharity\nhttps://www.linkedin.com/company/wheels-for-all/\nhttps://www.instagram.com/WFACharity/",
+  "prices": "About £3.50 to £7.50 a session"
  },
  "ORG-512": {
   "social": "https://www.facebook.com/justridesouthend"
@@ -984,7 +1054,8 @@
  },
  "ORG-514": {
   "page": "https://wheelsforall.org.uk/locations/newport-live-wheels-for-all",
-  "social": "https://www.facebook.com/NewportLiveUK\nhttps://www.instagram.com/newportliveuk\nhttps://www.youtube.com/c/newportlivewales"
+  "social": "https://www.facebook.com/NewportLiveUK\nhttps://www.instagram.com/newportliveuk\nhttps://www.youtube.com/c/newportlivewales",
+  "prices": "£5.70 to £6.90 a session"
  },
  "ORG-515": {
   "social": "https://www.facebook.com/PoyntonPedalsforAll"
@@ -994,11 +1065,13 @@
  },
  "ORG-517": {
   "page": "https://www.trailnet.org.uk/inclusive-cycling/",
-  "social": "https://www.facebook.com/trailnet.cic\nhttps://www.instagram.com/trailnet"
+  "social": "https://www.facebook.com/trailnet.cic\nhttps://www.instagram.com/trailnet",
+  "prices": "£30 a session"
  },
  "ORG-518": {
   "page": "https://watchtree.co.uk/wheelers/our-fleet/",
-  "social": "https://www.facebook.com/watchtree\nhttps://www.instagram.com/watchtree.n.r/"
+  "social": "https://www.facebook.com/watchtree\nhttps://www.instagram.com/watchtree.n.r/",
+  "prices": "From £3 a session"
  },
  "ORG-519": {
   "page": "https://wheelsforall.org.uk/locations/croxteth-park-wheels-for-all",

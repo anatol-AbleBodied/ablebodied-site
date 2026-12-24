@@ -18,8 +18,15 @@ export interface Handcycle {
   style?: string;
   weight?: string;
   maxRider?: string;
+  /** A trike pedaled by foot: not offered as an organization's handcycle. */
+  byFoot?: boolean;
+  /** Ids it had before, which links still use. */
+  was?: string[];
+  /** Other full names for it, in the map's data. */
+  called?: string[];
 }
 export interface Maker {
+  id?: string;
   name: string;
   /** How its handcycles' names begin: "Stricker" for Stricker Handbikes. */
   make: string;
@@ -36,6 +43,8 @@ export const fullName = (maker: Maker, handcycle: Handcycle) =>
   handcycle.name.startsWith(`${maker.make} `)
     ? handcycle.name
     : `${maker.make} ${handcycle.name}`;
+export const isIt = (handcycle: Handcycle, id: string | null) =>
+  id !== null && (handcycle.id === id || (handcycle.was?.includes(id) ?? false));
 export const unknownModel = (maker: Maker) => `${maker.name} (model not known)`;
 
 const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -46,6 +55,8 @@ for (const maker of MAKERS) {
   const makes = [maker.name, maker.make, maker.name.replace(/\.\w+$/, '')];
   for (const handcycle of maker.handcycles)
     byName.set(plain(fullName(maker, handcycle)), fullName(maker, handcycle));
+  for (const handcycle of maker.handcycles)
+    for (const name of handcycle.called ?? []) byName.set(plain(name), fullName(maker, handcycle));
   for (const make of makes) {
     byName.set(plain(make), unknownModel(maker));
     for (const handcycle of maker.handcycles)
@@ -54,17 +65,17 @@ for (const maker of MAKERS) {
 }
 /** Names in the map's data that the wiki spells another way. */
 for (const [name, handcycle] of [
-  ['Top End Force 3 with dual rear motors', 'Top End Force 3 Dual Motor'],
+  ['Top End Force 3 with dual rear motors', 'Top End Force 3'],
   ['Stricker Tetra Lipo Smart', 'Stricker Lipo'],
   ['Quickie Shark', 'Sunrise Medical (model not known)'],
 ] as const)
-  byName.set(plain(name), handcycle);
+  byName.set(plain(name), byName.get(plain(handcycle)) ?? handcycle);
 
 /** What the form ticks for an organization, and the names it has no tile for. */
 export function handcyclesOf(organization: Pick<Organization, 'name' | 'handcycles'> & { type: string }): { listed: string[]; others: string[] } {
   if (organization.type !== 'program') {
     const maker = MAKERS.find(({ name }) => plain(organization.name).startsWith(plain(name)));
-    if (maker) return { listed: maker.handcycles.map((one) => fullName(maker, one)), others: [] };
+    if (maker) return { listed: maker.handcycles.filter((one) => !one.byFoot).map((one) => fullName(maker, one)), others: [] };
   }
   const listed = new Set<string>();
   const others: string[] = [];

@@ -49,7 +49,7 @@ const facts = (one: Maker['handcycles'][number]) =>
                 <span class="ticked" />
               </summary>
               <div class="tiles">
-                {maker.handcycles.map((one) => (
+                {maker.handcycles.filter((one) => !many || !one.byFoot).map((one) => (
                   <label class="tile" data-find={`${maker.name} ${one.name} ${one.style ?? ''}`.toLowerCase()}>
                     <input type={type} name={`${id}-choice`} value={fullName(maker, one)} data-id={one.id} />
                     {one.picture ? (

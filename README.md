@@ -64,12 +64,14 @@ organization or handcycle that may not be known here.
   steps are at its top). Its address goes in `updateForm` in `src/lib/site.ts`.
   Photos go to a private folder in the Google Drive of whoever set it up.
   If that is empty, the form asks people to e-mail their update instead.
-- **Handcycles and pictures** come from the wiki. After adding some there, run
-  `pnpm handcycles` and commit what it changes. The manufacturers listed first
-  are at the top of `scripts/handcycles.mjs`.
+- **Handcycles and pictures** come from the wiki, the `wiki` folder of the
+  TheSciClub repository. After adding some there, run
+  `pnpm handcycles ../TheSciClub/wiki` with a checkout of it and commit what it
+  changes. The manufacturers listed first are at the top of
+  `scripts/handcycles.mjs`.
 - **Organizations** are the map's. What only their wiki pages say (prices, hours,
-  social media and so on) comes from there: run `pnpm organizations` and commit
-  what it changes.
+  social media and so on) comes from there: run
+  `pnpm organizations ../TheSciClub/wiki` and commit what it changes.
 
 ## Old addresses
 
