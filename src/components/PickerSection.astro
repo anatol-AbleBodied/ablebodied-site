@@ -1,0 +1,54 @@
+---
+export interface Tile {
+  value: string;
+  name: string;
+  small?: string;
+  picture?: string;
+  /** For one that isn't known better: without a place for a picture. */
+  unsure?: boolean;
+  /** The words a search finds it by. */
+  find: string;
+}
+export interface Section {
+  title: string;
+  open?: boolean;
+  tiles?: Tile[];
+  sections?: Section[];
+  /** How many are inside, shown after the title. */
+  count?: number;
+}
+interface Props {
+  section: Section;
+  name: string;
+  many: boolean;
+}
+const { section, name, many } = Astro.props;
+const { title, open = false, tiles = [], sections, count } = section;
+---
+
+<details class={sections ? 'others' : undefined} open={open}>
+  <summary>
+    <span>{title} {count && <small>({count})</small>}</span>
+    <span class="ticked"></span>
+  </summary>
+  {sections?.map((inside) => <Astro.self section={inside} name={name} many={many} />)}
+  {tiles.length > 0 && (
+    <div class="tiles">
+      {tiles.map((tile) => (
+        <label class:list={['tile', { unknown: tile.unsure }]} data-find={tile.find.toLowerCase()}>
+          <input type={many ? 'checkbox' : 'radio'} name={name} value={tile.value} />
+          {!tile.unsure &&
+            (tile.picture ? (
+              <img src={tile.picture} alt="" width="320" height="240" loading="lazy" />
+            ) : (
+              <span class="no-picture">No picture yet</span>
+            ))}
+          <span class="words">
+            <strong>{tile.name}</strong>
+            {tile.small && <small>{tile.small}</small>}
+          </span>
+        </label>
+      ))}
+    </div>
+  )}
+</details>
