@@ -1,0 +1,35 @@
+---
+import PickerSection, { type Section } from './PickerSection.astro';
+
+/** A drop-down of tiles with pictures, in sections that open. src/lib/update-form/picker.ts runs it. */
+interface Props {
+  id: string;
+  /** Tick any number, or choose one. */
+  many?: boolean;
+  label: string;
+  /** What they are, such as "handcycles", for the search and the list of those chosen. */
+  what: string;
+  placeholder: string;
+  none: string;
+  sections: Section[];
+}
+const { id, many = false, label, what, placeholder, none, sections } = Astro.props;
+---
+
+<div class="picker" id={id} data-label={label}>
+  <button type="button" class="open" aria-expanded="false" aria-controls={`${id}-list`}>
+    <span class="open-text">{label}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+  </button>
+  <div class="list" id={`${id}-list`} hidden>
+    <div class="search">
+      <input type="search" aria-label={`Search ${what}`} placeholder={placeholder} autocomplete="off" />
+    </div>
+    <div class="scroll">
+      {sections.map((section) => <PickerSection section={section} name={`${id}-choice`} many={many} />)}
+      <p class="none" hidden>{none}</p>
+    </div>
+    {many && <div class="foot"><button type="button" class="done">Done</button></div>}
+  </div>
+  {many && <ul class="chosen" aria-label={`Chosen ${what}`} />}
+</div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import FormField, { type Field } from '../components/FormField.astro';
+import EquipmentPicker from '../components/EquipmentPicker.astro';
 import HandcyclePicker from '../components/HandcyclePicker.astro';
 import { MAKERS } from '../lib/update-form/catalog';
 import { OTHERS, SPORTS } from '../lib/update-form/sports';
@@ -35,11 +36,7 @@ const cycling: Field[] = [
   { name: 'page', label: 'Handcycling page', type: 'url', wide: true, hint: 'The page about their handcycling, if they have one' },
   { name: 'locations', label: 'Other places with lessons or handcycles', wide: true, rows: 2, hint: 'Such as Sebastopol, CA' },
 ];
-const ofSport = (id: string, sport: string, equipment?: string): Field[] => [
-  {
-    name: `${id}-equipment`, called: `${sport}: equipment`, label: 'What equipment do they have for it?', wide: true, rows: 2,
-    hint: equipment && `Such as ${equipment.charAt(0).toLowerCase()}${equipment.slice(1)}`,
-  },
+const ofSport = (id: string, sport: string): Field[] => [
   { name: `${id}-link`, called: `${sport}: page`, label: 'Its page on their website', type: 'url', wide: true },
   { name: `${id}-notes`, called: `${sport}: notes`, label: 'Anything people should know?', wide: true, rows: 2 },
 ];
@@ -120,7 +117,7 @@ const handcycle: Field[] = [
               <label for="o-others">Any handcycles that aren’t in the list?</label>
               <input id="o-others" name="others" data-label="Other handcycles" type="text" aria-describedby="o-others-hint" />
               <small id="o-others-hint">If any has e-assist or is adapted for quadriplegics, tell us at the end, under “Anything else”. Put a comma between two.</small>
-              <ul class="chosen" id="others" aria-label="Handcycles that aren’t in the list"></ul>
+              <ul class="chosen typed" id="others" aria-label="Handcycles that aren’t in the list"></ul>
             </div>
             <fieldset class="offers">
               <legend>What cycling do they offer?</legend>
@@ -142,11 +139,23 @@ const handcycle: Field[] = [
               {cycling.map((field) => <FormField field={field} prefix="o" />)}
             </div>
           </section>
-          {OTHERS.map(({ id, name, equipment }) => (
+          {OTHERS.map(({ id, name }) => (
             <section data-sport={id} data-name={name} hidden>
               <h2>{name}</h2>
+              <div class="field">
+                <span class="name">What equipment do they have for it?</span>
+                <EquipmentPicker id={`${id}-tiles`} sport={id} />
+                {/* Written by src/lib/update-form/form.ts from both. */}
+                <input type="hidden" id={`o-${id}-equipment`} name={`${id}-equipment`} data-label={`${name}: equipment`} />
+              </div>
+              <div class="field">
+                <label for={`o-${id}-others`}>Any equipment that isn’t in the list?</label>
+                <input id={`o-${id}-others`} type="text" aria-describedby={`o-${id}-others-hint`} />
+                <small id={`o-${id}-others-hint`}>Put a comma between two.</small>
+                <ul class="chosen typed" id={`${id}-typed`} aria-label="Equipment that isn’t in the list"></ul>
+              </div>
               <div class="fields">
-                {ofSport(id, name, equipment).map((field) => <FormField field={field} prefix="o" />)}
+                {ofSport(id, name).map((field) => <FormField field={field} prefix="o" />)}
               </div>
             </section>
           ))}
@@ -521,7 +530,7 @@ const handcycle: Field[] = [
       font-weight: 500;
     }
 
-    /* The handcycle drop-down */
+    /* The drop-downs with pictures */
     .open {
       display: flex;
       align-items: center;
@@ -742,11 +751,11 @@ const handcycle: Field[] = [
     .photos-of .photo-list:empty {
       display: none;
     }
-    #others > li {
+    .typed > li {
       display: block;
       padding-top: 10px;
     }
-    #others .photos-of {
+    .typed .photos-of {
       margin-top: 8px;
     }
     .chosen > li:has(> img) .photos-of {

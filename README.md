@@ -69,6 +69,8 @@ organization or handcycle that may not be known here.
   `pnpm handcycles ../TheSciClub/wiki` with a checkout of it and commit what it
   changes. The manufacturers listed first are at the top of
   `scripts/handcycles.mjs`.
+- **Other sports' equipment and pictures** come from the wiki's guides: run
+  `pnpm equipment ../TheSciClub/wiki` and commit what it changes.
 - **Organizations** are the map's. What only their wiki pages say (prices, hours,
   social media and so on) comes from there: run
   `pnpm organizations ../TheSciClub/wiki` and commit what it changes.

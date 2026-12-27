@@ -1,0 +1,50 @@
+---
+import { equipmentOf, type Model } from '../lib/update-form/equipment';
+import Picker from './Picker.astro';
+import type { Section, Tile } from './PickerSection.astro';
+
+/** The equipment of one sport with pictures: its kinds, then the models of each for those who know them. */
+interface Props {
+  id: string;
+  sport: string;
+}
+const { id, sport } = Astro.props;
+const { kinds, other } = equipmentOf(sport);
+const tileOf = (kind: string) => ({ name, maker, gone, picture }: Model): Tile => ({
+  value: name,
+  name,
+  small: gone ? 'No longer sold' : undefined,
+  picture,
+  find: `${name} ${maker ?? ''} ${kind}`,
+});
+const models: Section[] = [
+  ...kinds.map((kind) => ({ title: kind.name, tiles: kind.models.map(tileOf(kind.name)) })),
+  { title: 'Other equipment', tiles: other.map(tileOf('')) },
+].filter(({ tiles }) => tiles.length);
+const sections: Section[] = [
+  {
+    title: 'Kinds of equipment',
+    open: true,
+    tiles: kinds.map(({ name, picture }) => ({ value: name, name, picture, find: name })),
+  },
+  ...(models.length
+    ? [
+        {
+          title: 'Exact models, if you know them',
+          count: models.reduce((sum, { tiles = [] }) => sum + tiles.length, 0),
+          sections: models,
+        },
+      ]
+    : []),
+];
+---
+
+<Picker
+  id={id}
+  many
+  label="Choose equipment"
+  what="equipment"
+  placeholder="Search by kind, model or maker"
+  none="Nothing by that name. You can type it in below."
+  sections={sections}
+/>

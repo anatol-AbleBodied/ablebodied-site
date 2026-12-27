@@ -1,0 +1,2245 @@
+{
+ "beach": {
+  "kinds": [
+   {
+    "name": "Beach mat",
+    "picture": "/equipment/beach-mat.webp",
+    "models": []
+   },
+   {
+    "name": "Beach wheelchair pushed by a helper",
+    "picture": "/equipment/beach-push.webp",
+    "models": [
+     {
+      "name": "AccessRec TerraWheels",
+      "maker": "AccessRec",
+      "picture": "/equipment/accessrec-terrawheels.webp"
+     },
+     {
+      "name": "Aquatrek2 AQ-1000 Beach/Trail Wheelchair",
+      "maker": "Aquatrek2",
+      "picture": "/equipment/aquatrek2-aq-1000-beach-trail-wheelchair.webp"
+     },
+     {
+      "name": "Beachwheels Australia BWA All Terrain Beach Wheelchair",
+      "maker": "Beachwheels Australia (BWA)",
+      "picture": "/equipment/beachwheels-australia-bwa-all-terrain-beach-wheelchair.webp"
+     },
+     {
+      "name": "DeBug Elevating Leg Rest Beach Wheelchair",
+      "maker": "DeBug Mobility Products (Deming Designs Inc.)",
+      "picture": "/equipment/debug-elevating-leg-rest-beach-wheelchair.webp"
+     },
+     {
+      "name": "DeBug Fixed Frame All-Terrain Beach Wheelchair",
+      "maker": "DeBug Mobility Products (Deming Designs Inc.)",
+      "picture": "/equipment/debug-fixed-frame-all-terrain-beach-wheelchair.webp"
+     },
+     {
+      "name": "DeBug Reclining / Tilt-in-Space All-Terrain Beach Wheelchair",
+      "maker": "DeBug Mobility Products (Deming Designs Inc.)",
+      "picture": "/equipment/debug-reclining-tilt-in-space-all-terrain-beach-wheelchair.webp"
+     },
+     {
+      "name": "Wheeleez Sandcruiser",
+      "maker": "Wheeleez Inc.",
+      "picture": "/equipment/wheeleez-sandcruiser.webp"
+     },
+     {
+      "name": "Wheeleez Sandcruiser Dune Buster",
+      "maker": "Wheeleez Inc.",
+      "picture": "/equipment/wheeleez-sandcruiser-dune-buster.webp"
+     },
+     {
+      "name": "Wheeleez Sandpiper",
+      "maker": "Wheeleez Inc.",
+      "picture": "/equipment/wheeleez-sandpiper.webp"
+     }
+    ]
+   },
+   {
+    "name": "Beach wheelchair you push yourself",
+    "picture": "/equipment/beach-self-push.webp",
+    "models": [
+     {
+      "name": "Vipamat Hippocampe Beach & All-Terrain",
+      "maker": "Vipamat (Hippocampe)",
+      "picture": "/equipment/vipamat-hippocampe-beach-all-terrain.webp"
+     }
+    ]
+   },
+   {
+    "name": "Floating beach wheelchair",
+    "picture": "/equipment/beach-floating.webp",
+    "models": [
+     {
+      "name": "AccessRec WaterWheels",
+      "maker": "AccessRec",
+      "picture": "/equipment/accessrec-waterwheels.webp"
+     },
+     {
+      "name": "DeBug EZ Roller",
+      "maker": "DeBug Mobility Products (Deming Designs Inc.)",
+      "picture": "/equipment/debug-ez-roller.webp"
+     },
+     {
+      "name": "Deschamps Mat Systems Mobi-Chair floating beach wheelchair",
+      "maker": "AccessRec",
+      "picture": "/equipment/deschamps-mat-systems-mobi-chair-floating-beach-wheelchair.webp"
+     },
+     {
+      "name": "Joëlette Sofao",
+      "maker": "Joëlette and Co",
+      "picture": "/equipment/jo-lette-sofao.webp"
+     },
+     {
+      "name": "KSM Beach Mobility Chair",
+      "maker": "KSM Beach Mobility Chairs",
+      "picture": "/equipment/ksm-beach-mobility-chair.webp"
+     },
+     {
+      "name": "Loh Medical Floating Beach Wheelchair",
+      "maker": "Loh Medical",
+      "picture": "/equipment/loh-medical-floating-beach-wheelchair.webp"
+     },
+     {
+      "name": "Tiralo 2",
+      "maker": "Tiralo"
+     },
+     {
+      "name": "Winncare Marina Floating Beach Wheelchair",
+      "maker": "Winncare",
+      "picture": "/equipment/winncare-marina-floating-beach-wheelchair.webp"
+     }
+    ]
+   },
+   {
+    "name": "Self-service chair on rails",
+    "picture": "/equipment/beach-rails.webp",
+    "models": []
+   },
+   {
+    "name": "Powered beach wheelchair",
+    "picture": "/equipment/beach-power.webp",
+    "models": [
+     {
+      "name": "Outdoor Extreme Mobility Beach Cruiser",
+      "picture": "/equipment/outdoor-extreme-mobility-beach-cruiser.webp"
+     },
+     {
+      "name": "Wheeleez Electric Sandcruiser (ESC)",
+      "maker": "Wheeleez Inc.",
+      "picture": "/equipment/wheeleez-electric-sandcruiser.webp"
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "name": "The Box Beach Bomber",
+    "maker": "The Box",
+    "picture": "/equipment/the-box-beach-bomber.webp"
+   },
+   {
+    "name": "Wheeleez Wheelchair beach-wheel / axle conversion kits",
+    "maker": "Wheeleez Inc.",
+    "picture": "/equipment/wheeleez-wheelchair-beach-wheel-axle-conversion-kits.webp"
+   }
+  ]
+ },
+ "climbing": {
+  "kinds": [
+   {
+    "name": "Regular harness and rope",
+    "picture": "/equipment/climbing-standard.webp",
+    "models": []
+   },
+   {
+    "name": "Padded seat harness",
+    "picture": "/equipment/climbing-easy-seat.webp",
+    "models": [
+     {
+      "name": "Misty Mountain Threadworks Easy Seat Harness",
+      "maker": "Misty Mountain Threadworks",
+      "picture": "/equipment/misty-mountain-threadworks-easy-seat-harness.webp"
+     }
+    ]
+   },
+   {
+    "name": "Full support harness",
+    "picture": "/equipment/climbing-full-support.webp",
+    "models": [
+     {
+      "name": "Misty Mountain Threadworks Wellman ARC Harness",
+      "maker": "Misty Mountain Threadworks",
+      "picture": "/equipment/misty-mountain-threadworks-wellman-arc-harness.webp"
+     }
+    ]
+   },
+   {
+    "name": "Pull-up bar on a rope",
+    "picture": "/equipment/climbing-pull-up-bar.webp",
+    "models": [
+     {
+      "name": "Misty Mountain Threadworks Wellman Pull Up Bar",
+      "maker": "Misty Mountain Threadworks",
+      "picture": "/equipment/misty-mountain-threadworks-wellman-pull-up-bar.webp"
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "name": "Misty Mountain Threadworks ARC Spreader Bar",
+    "maker": "Misty Mountain Threadworks",
+    "picture": "/equipment/misty-mountain-threadworks-arc-spreader-bar.webp"
+   },
+   {
+    "name": "Misty Mountain Threadworks Wellman Chest Harness",
+    "maker": "Misty Mountain Threadworks",
+    "picture": "/equipment/misty-mountain-threadworks-wellman-chest-harness.webp"
+   }
+  ]
+ },
+ "court": {
+  "kinds": [
+   {
+    "name": "Adjustable sport chair",
+    "picture": "/equipment/court-multi-sport.webp",
+    "models": [
+     {
+      "name": "Box Wheelchairs Nemesis",
+      "maker": "Box Wheelchairs",
+      "picture": "/equipment/box-wheelchairs-nemesis.webp"
+     },
+     {
+      "name": "Mogo Wheelchairs Crackerjack",
+      "maker": "Mogo Wheelchairs",
+      "picture": "/equipment/mogo-wheelchairs-crackerjack.webp"
+     },
+     {
+      "name": "Ottobock Invader Pointer",
+      "maker": "Ottobock",
+      "picture": "/equipment/ottobock-invader-pointer.webp"
+     },
+     {
+      "name": "Ottobock Multisport",
+      "maker": "Ottobock",
+      "picture": "/equipment/ottobock-multisport.webp"
+     },
+     {
+      "name": "OX Engineering WeeGO",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-weego.webp"
+     },
+     {
+      "name": "PER4MAX Thunder Adjustable",
+      "maker": "PER4MAX",
+      "picture": "/equipment/per4max-thunder-adjustable.webp"
+     },
+     {
+      "name": "PER4MAX Thunder Mini",
+      "maker": "PER4MAX",
+      "picture": "/equipment/per4max-thunder-mini.webp"
+     },
+     {
+      "name": "RGK Club Sport",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-club-sport.webp"
+     },
+     {
+      "name": "Top End Athlite",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-athlite.webp"
+     },
+     {
+      "name": "Top End Sports Pro-2 All Sport",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-pro-2-all-sport.webp"
+     },
+     {
+      "name": "Vulcan Sports Made-to-measure sports range (rugby, basketball, WCMX, club)",
+      "maker": "Vulcan Sports (ex RMA Sport, Roma Medical)",
+      "picture": "/equipment/vulcan-sports-made-to-measure-sports-range.webp"
+     }
+    ]
+   },
+   {
+    "name": "Basketball chair",
+    "picture": "/equipment/court-basketball.webp",
+    "models": [
+     {
+      "name": "Melrose Wheelchairs Orion",
+      "maker": "Melrose Wheelchairs",
+      "picture": "/equipment/melrose-wheelchairs-orion.webp"
+     },
+     {
+      "name": "Mogo Wheelchairs Trojan",
+      "maker": "Mogo Wheelchairs",
+      "picture": "/equipment/mogo-wheelchairs-trojan.webp"
+     },
+     {
+      "name": "Offcarr Alley Hoop (and Alley Hoop Kid)",
+      "maker": "Offcarr",
+      "picture": "/equipment/offcarr-alley-hoop.webp"
+     },
+     {
+      "name": "Offcarr Decathlon BW500",
+      "maker": "Offcarr",
+      "picture": "/equipment/offcarr-decathlon-bw500.webp"
+     },
+     {
+      "name": "Ottobock Invader Basketball Ultralight",
+      "maker": "Ottobock",
+      "picture": "/equipment/ottobock-invader-basketball-ultralight.webp"
+     },
+     {
+      "name": "Ottobock Invader High Performance",
+      "maker": "Ottobock",
+      "picture": "/equipment/ottobock-invader-high-performance.webp"
+     },
+     {
+      "name": "OX Engineering BWA",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-bwa.webp"
+     },
+     {
+      "name": "OX Engineering BWM II",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-bwm-ii.webp"
+     },
+     {
+      "name": "OX Engineering BWZ",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-bwz.webp"
+     },
+     {
+      "name": "PER4MAX Thunder Basketball",
+      "maker": "PER4MAX",
+      "picture": "/equipment/per4max-thunder-basketball.webp"
+     },
+     {
+      "name": "PER4MAX Titanium Thunder Basketball",
+      "maker": "PER4MAX",
+      "picture": "/equipment/per4max-titanium-thunder-basketball.webp"
+     },
+     {
+      "name": "RGK AllCourt (formerly Quickie All Court)",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-allcourt.webp"
+     },
+     {
+      "name": "RGK Allstar",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-allstar.webp"
+     },
+     {
+      "name": "RGK Allstar A2",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-allstar-a2.webp"
+     },
+     {
+      "name": "RGK Elite",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-elite.webp"
+     },
+     {
+      "name": "RGK Elite CX",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-elite-cx.webp"
+     },
+     {
+      "name": "RGK Elite X",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-elite-x.webp"
+     },
+     {
+      "name": "Top End GOAT Aluminum",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-goat-aluminum.webp"
+     },
+     {
+      "name": "Top End Sports GOAT Basketball Court Chair",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-goat-basketball-court-chair.webp"
+     },
+     {
+      "name": "Top End Sports Paul Schulte 7000 Series Basketball (PS7)",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-paul-schulte-7000-series-basketball.webp"
+     },
+     {
+      "name": "Top End Sports Pro Basketball (ProBB)",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-pro-basketball.webp"
+     },
+     {
+      "name": "Top End Sports Sport BB",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-sport-bb.webp"
+     },
+     {
+      "name": "Wolturnus Basket",
+      "maker": "Wolturnus A/S",
+      "picture": "/equipment/wolturnus-basket.webp"
+     }
+    ]
+   },
+   {
+    "name": "Tennis and pickleball chair",
+    "picture": "/equipment/court-tennis.webp",
+    "models": [
+     {
+      "name": "Melrose Wheelchairs Gazelle",
+      "maker": "Melrose Wheelchairs",
+      "picture": "/equipment/melrose-wheelchairs-gazelle.webp"
+     },
+     {
+      "name": "Mogo Wheelchairs Quickshot",
+      "maker": "Mogo Wheelchairs",
+      "picture": "/equipment/mogo-wheelchairs-quickshot.webp"
+     },
+     {
+      "name": "Offcarr Ace",
+      "maker": "Offcarr",
+      "picture": "/equipment/offcarr-ace.webp"
+     },
+     {
+      "name": "Offcarr Decathlon TW500",
+      "maker": "Offcarr"
+     },
+     {
+      "name": "Offcarr Top Spin",
+      "maker": "Offcarr",
+      "picture": "/equipment/offcarr-top-spin.webp"
+     },
+     {
+      "name": "OX Engineering TRA",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-tra.webp"
+     },
+     {
+      "name": "OX Engineering TRZ",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-trz.webp"
+     },
+     {
+      "name": "PER4MAX Thunder Pickleball",
+      "maker": "PER4MAX",
+      "picture": "/equipment/per4max-thunder-pickleball.webp"
+     },
+     {
+      "name": "PER4MAX Thunder Tennis",
+      "maker": "PER4MAX",
+      "picture": "/equipment/per4max-thunder-tennis.webp"
+     },
+     {
+      "name": "RGK GrandSlam",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-grandslam.webp"
+     },
+     {
+      "name": "RGK GrandSlam CX",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-grandslam-cx.webp"
+     },
+     {
+      "name": "RGK GrandSlam X",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-grandslam-x.webp"
+     },
+     {
+      "name": "RGK Match Point (formerly Quickie Matchpoint)",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-match-point.webp"
+     },
+     {
+      "name": "Top End Sports Pro Pickleball (ProPB)",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-pro-pickleball.webp"
+     },
+     {
+      "name": "Top End Sports Pro Tennis",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-pro-tennis.webp"
+     },
+     {
+      "name": "Top End Sports Sport PB Pickleball",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-sport-pb-pickleball.webp"
+     },
+     {
+      "name": "Top End Sports Sport TN (tennis)",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-sport-tn.webp"
+     },
+     {
+      "name": "Top End Sports T-5 7000 Series Tennis",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-t-5-7000-series-tennis.webp"
+     },
+     {
+      "name": "Top End Sports Ultimate Pickleball (UPB)",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-ultimate-pickleball.webp"
+     },
+     {
+      "name": "Wolturnus Tennis",
+      "maker": "Wolturnus A/S",
+      "picture": "/equipment/wolturnus-tennis.webp"
+     }
+    ]
+   },
+   {
+    "name": "Rugby chair for offense",
+    "picture": "/equipment/court-rugby-offense.webp",
+    "models": [
+     {
+      "name": "Melrose Wheelchairs Rhino",
+      "maker": "Melrose Wheelchairs",
+      "picture": "/equipment/melrose-wheelchairs-rhino.webp"
+     },
+     {
+      "name": "Mogo Wheelchairs Blindside",
+      "maker": "Mogo Wheelchairs",
+      "picture": "/equipment/mogo-wheelchairs-blindside.webp"
+     },
+     {
+      "name": "Ottobock Invader Rugby",
+      "maker": "Ottobock",
+      "picture": "/equipment/ottobock-invader-rugby.webp"
+     },
+     {
+      "name": "RGK Predator",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-predator.webp"
+     },
+     {
+      "name": "Vesco offensive chair",
+      "maker": "Vesco Metal Craft",
+      "picture": "/equipment/vesco-offensive-chair.webp"
+     },
+     {
+      "name": "Vesco VMC Rugby Chair",
+      "maker": "Vesco",
+      "picture": "/equipment/vesco-vmc-rugby-chair.webp"
+     },
+     {
+      "name": "Wolturnus Rugby Offensive / Defensive",
+      "maker": "Wolturnus A/S",
+      "picture": "/equipment/wolturnus-rugby-offensive-defensive.webp"
+     }
+    ]
+   },
+   {
+    "name": "Rugby chair for defense",
+    "picture": "/equipment/court-rugby-defense.webp",
+    "models": []
+   },
+   {
+    "name": "Power soccer chair or guard",
+    "picture": "/equipment/court-power-soccer.webp",
+    "models": [
+     {
+      "name": "Power Soccer Shop Strike Force",
+      "maker": "Power Soccer Shop",
+      "picture": "/equipment/power-soccer-shop-strike-force.webp"
+     }
+    ]
+   },
+   {
+    "name": "Boccia ramp",
+    "picture": "/equipment/court-boccia-ramp.webp",
+    "models": [
+     {
+      "name": "OCPSA Boccia ramp",
+      "maker": "OCPSA",
+      "picture": "/equipment/ocpsa-boccia-ramp.webp"
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "name": "Box Wheelchairs WCMX Chair",
+    "maker": "Box Wheelchairs",
+    "picture": "/equipment/box-wheelchairs-wcmx-chair.webp"
+   },
+   {
+    "name": "Matsunaga Manufactory CFRP Para-badminton wheelchair",
+    "maker": "Matsunaga Manufactory",
+    "picture": "/equipment/matsunaga-manufactory-cfrp-para-badminton-wheelchair.webp"
+   },
+   {
+    "name": "Melrose Wheelchairs Bowls",
+    "maker": "Melrose Wheelchairs",
+    "picture": "/equipment/melrose-wheelchairs-bowls.webp"
+   },
+   {
+    "name": "Melrose Wheelchairs Lynx",
+    "maker": "Melrose Wheelchairs",
+    "picture": "/equipment/melrose-wheelchairs-lynx.webp"
+   },
+   {
+    "name": "Melrose Wheelchairs Torpedo",
+    "maker": "Melrose Wheelchairs",
+    "picture": "/equipment/melrose-wheelchairs-torpedo.webp"
+   },
+   {
+    "name": "Melrose Wheelchairs Warrior",
+    "maker": "Melrose Wheelchairs",
+    "picture": "/equipment/melrose-wheelchairs-warrior.webp"
+   },
+   {
+    "name": "Melrose Wheelchairs Wolverine",
+    "maker": "Melrose Wheelchairs",
+    "picture": "/equipment/melrose-wheelchairs-wolverine.webp"
+   },
+   {
+    "name": "Ottobock Invader Badminton",
+    "maker": "Ottobock",
+    "picture": "/equipment/ottobock-invader-badminton.webp"
+   },
+   {
+    "name": "OX Engineering BDZ",
+    "maker": "OX Engineering",
+    "picture": "/equipment/ox-engineering-bdz.webp"
+   },
+   {
+    "name": "PER4MAX Thunder Softball",
+    "maker": "PER4MAX",
+    "picture": "/equipment/per4max-thunder-softball.webp"
+   },
+   {
+    "name": "RGK Danza",
+    "maker": "RGK Wheelchairs (Sunrise Medical)",
+    "picture": "/equipment/rgk-danza.webp"
+   },
+   {
+    "name": "RGK Elite RL",
+    "maker": "RGK Wheelchairs (Sunrise Medical)",
+    "picture": "/equipment/rgk-elite-rl.webp"
+   },
+   {
+    "name": "Top End Sports GOAT XT",
+    "maker": "Top End",
+    "picture": "/equipment/top-end-sports-goat-xt.webp"
+   },
+   {
+    "name": "Wolturnus E-Hockey",
+    "maker": "Wolturnus A/S",
+    "picture": "/equipment/wolturnus-e-hockey.webp"
+   }
+  ]
+ },
+ "fishing": {
+  "kinds": [
+   {
+    "name": "Arm cuff for the rod",
+    "picture": "/equipment/fishing-arm-cuff.webp",
+    "models": [
+     {
+      "name": "Strong-Arm Fishing Products Strong Arm / Strong Arm 2 rod holder",
+      "maker": "Strong-Arm Fishing Products",
+      "picture": "/equipment/strong-arm-fishing-products-strong-arm-strong-arm-2-rod-holder.webp"
+     }
+    ]
+   },
+   {
+    "name": "Rod holder for the wheelchair",
+    "picture": "/equipment/fishing-rod-mount.webp",
+    "models": [
+     {
+      "name": "Access to Recreation StrikeFighter Rod Holder",
+      "maker": "Access to Recreation"
+     },
+     {
+      "name": "Be Adaptive Equipment FM200 Limited Mobility Fishing Mount",
+      "maker": "Be Adaptive Equipment",
+      "picture": "/equipment/be-adaptive-equipment-fm200-limited-mobility-fishing-mount.webp"
+     },
+     {
+      "name": "Big Sky Imagination Shop Wheelchair Fishing Pole Holder",
+      "maker": "Big Sky Imagination Shop"
+     },
+     {
+      "name": "Inclusive Air Shock fish-fighting rod holder",
+      "maker": "Inclusive Inc",
+      "picture": "/equipment/inclusive-air-shock-fish-fighting-rod-holder.webp"
+     }
+    ]
+   },
+   {
+    "name": "Electric reel",
+    "picture": "/equipment/fishing-electric-reel.webp",
+    "models": [
+     {
+      "name": "Daiwa Tanacom 300J",
+      "maker": "Daiwa",
+      "picture": "/equipment/daiwa-tanacom-300j.webp"
+     },
+     {
+      "name": "Elec-Tra-Mate motor for a reel",
+      "maker": "Elec-Tra-Mate"
+     }
+    ]
+   },
+   {
+    "name": "Powered rod that casts",
+    "models": []
+   },
+   {
+    "name": "Accessible pier or boat",
+    "picture": "/equipment/fishing-accessible-pier.webp",
+    "models": []
+   }
+  ],
+  "other": []
+ },
+ "fitness": {
+  "kinds": [
+   {
+    "name": "Wrist weights and bands",
+    "picture": "/equipment/fitness-weights.webp",
+    "models": []
+   },
+   {
+    "name": "Portable cable machine",
+    "picture": "/equipment/fitness-cable.webp",
+    "models": []
+   },
+   {
+    "name": "Ski machine",
+    "picture": "/equipment/fitness-skierg.webp",
+    "models": []
+   },
+   {
+    "name": "Seated push and pull machine",
+    "picture": "/equipment/fitness-glide.webp",
+    "models": []
+   },
+   {
+    "name": "Electric stimulation bike",
+    "picture": "/equipment/fitness-fes.webp",
+    "models": []
+   },
+   {
+    "name": "Fitness wheelchair",
+    "picture": "/equipment/fitness-gym-chair.webp",
+    "models": [
+     {
+      "name": "PER4MAX X-Fit",
+      "maker": "PER4MAX",
+      "picture": "/equipment/per4max-x-fit.webp"
+     }
+    ]
+   }
+  ],
+  "other": []
+ },
+ "golf": {
+  "kinds": [
+   {
+    "name": "Single-rider cart",
+    "picture": "/equipment/golf-single-rider.webp",
+    "models": [
+     {
+      "name": "SoloRider single-rider golf cart",
+      "maker": "SoloRider (Regal Research)",
+      "picture": "/equipment/solorider-single-rider-golf-cart.webp"
+     }
+    ]
+   },
+   {
+    "name": "Stand-up cart",
+    "picture": "/equipment/golf-standing.webp",
+    "models": [
+     {
+      "name": "Ottobock ParaGolfer",
+      "maker": "Ottobock",
+      "picture": "/equipment/ottobock-paragolfer.webp"
+     },
+     {
+      "name": "Stand Up and Play Foundation Paramobile",
+      "maker": "Stand Up and Play Foundation",
+      "picture": "/equipment/stand-up-and-play-foundation-paramobile.webp"
+     },
+     {
+      "name": "VertaCat",
+      "maker": "VertaCat",
+      "picture": "/equipment/vertacat.webp"
+     }
+    ]
+   },
+   {
+    "name": "Cart you roll onto",
+    "picture": "/equipment/golf-roll-on.webp",
+    "models": []
+   },
+   {
+    "name": "Fitted clubs and grips",
+    "models": []
+   },
+   {
+    "name": "Swingless club",
+    "models": []
+   }
+  ],
+  "other": []
+ },
+ "horses": {
+  "kinds": [
+   {
+    "name": "Saddle with back support",
+    "picture": "/equipment/horses-support-saddle.webp",
+    "models": []
+   },
+   {
+    "name": "Mounting ramp",
+    "picture": "/equipment/horses-ramp.webp",
+    "models": []
+   },
+   {
+    "name": "Mounting lift",
+    "picture": "/equipment/horses-lift.webp",
+    "models": []
+   },
+   {
+    "name": "Wheelchair carriage",
+    "picture": "/equipment/horses-carriage.webp",
+    "models": []
+   }
+  ],
+  "other": []
+ },
+ "ice": {
+  "kinds": [
+   {
+    "name": "Adjustable hockey sled",
+    "picture": "/equipment/ice-hockey-sled.webp",
+    "models": [
+     {
+      "name": "Canwin sledge hockey sledges",
+      "maker": "Canwin Sports"
+     },
+     {
+      "name": "Unique Inventions Goalie Sled (Cross Leg / Standard)",
+      "maker": "Unique Inventions Inc.",
+      "picture": "/equipment/unique-inventions-goalie-sled.webp"
+     },
+     {
+      "name": "Unique Inventions Icey 1 / Double Amp / Specialty sledges",
+      "maker": "Unique Inventions Inc."
+     },
+     {
+      "name": "Unique Inventions Rev 2x",
+      "maker": "Unique Inventions Inc.",
+      "picture": "/equipment/unique-inventions-rev-2x.webp"
+     },
+     {
+      "name": "Unique Inventions Rev Force 1",
+      "maker": "Unique Inventions Inc.",
+      "picture": "/equipment/unique-inventions-rev-force-1.webp"
+     }
+    ]
+   },
+   {
+    "name": "Custom hockey sled",
+    "picture": "/equipment/ice-performance-sled.webp",
+    "models": [
+     {
+      "name": "Unique Inventions Ballistic (custom)",
+      "maker": "Unique Inventions Inc.",
+      "picture": "/equipment/unique-inventions-ballistic.webp"
+     },
+     {
+      "name": "Unique Inventions Razor",
+      "maker": "Unique Inventions Inc.",
+      "picture": "/equipment/unique-inventions-razor.webp"
+     }
+    ]
+   },
+   {
+    "name": "Skating sled with a push handle",
+    "picture": "/equipment/ice-push-sled.webp",
+    "models": []
+   },
+   {
+    "name": "Curling stones and delivery sticks",
+    "picture": "/equipment/ice-wheelchair-curling.webp",
+    "models": []
+   },
+   {
+    "name": "Skating frame",
+    "models": []
+   }
+  ],
+  "other": []
+ },
+ "paddling": {
+  "kinds": [
+   {
+    "name": "Tandem kayak",
+    "picture": "/equipment/paddling-tandem-kayak.webp",
+    "models": [
+     {
+      "name": "Perception Cove 14.5",
+      "maker": "Perception"
+     }
+    ]
+   },
+   {
+    "name": "Sit-inside kayak",
+    "picture": "/equipment/paddling-sit-inside.webp",
+    "models": [
+     {
+      "name": "Creating Ability Outfitted Kayak (Current Designs Solara 120 + seat + outriggers)",
+      "maker": "Creating Ability",
+      "picture": "/equipment/creating-ability-outfitted-kayak.webp"
+     },
+     {
+      "name": "Perception Joyride 10",
+      "maker": "Perception"
+     },
+     {
+      "name": "Wilderness Systems Pungo 120",
+      "maker": "Wilderness Systems"
+     }
+    ]
+   },
+   {
+    "name": "Sit-on-top kayak",
+    "picture": "/equipment/paddling-sit-on-top.webp",
+    "models": []
+   },
+   {
+    "name": "Canoe",
+    "picture": "/equipment/paddling-canoe.webp",
+    "models": []
+   },
+   {
+    "name": "Seated paddleboard",
+    "picture": "/equipment/paddling-paddleboard.webp",
+    "models": [
+     {
+      "name": "Access Revolution Trident",
+      "maker": "Access Revolution",
+      "picture": "/equipment/access-revolution-trident.webp"
+     }
+    ]
+   },
+   {
+    "name": "Raft",
+    "picture": "/equipment/paddling-raft.webp",
+    "models": []
+   },
+   {
+    "name": "Rowing boat with a fixed seat",
+    "picture": "/equipment/paddling-rowing-shell.webp",
+    "models": [
+     {
+      "name": "Empacher Para rowing single",
+      "maker": "Empacher",
+      "picture": "/equipment/empacher-para-rowing-single.webp"
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "name": "Angle Oar Gamut Paddle Holder System",
+    "maker": "Angle Oar",
+    "picture": "/equipment/angle-oar-gamut-paddle-holder-system.webp"
+   },
+   {
+    "name": "Angle Oar Versa Paddle System",
+    "maker": "Angle Oar",
+    "picture": "/equipment/angle-oar-versa-paddle-system.webp"
+   },
+   {
+    "name": "Creating Ability Kayak Chariot",
+    "maker": "Creating Ability",
+    "picture": "/equipment/creating-ability-kayak-chariot.webp"
+   },
+   {
+    "name": "Creating Ability Stabilizing Outriggers",
+    "maker": "Creating Ability",
+    "picture": "/equipment/creating-ability-stabilizing-outriggers.webp"
+   },
+   {
+    "name": "Creating Ability Transfer Bench",
+    "maker": "Creating Ability",
+    "picture": "/equipment/creating-ability-transfer-bench.webp"
+   },
+   {
+    "name": "Creating Ability Universal Paddling Seat (Basic Seat)",
+    "maker": "Creating Ability",
+    "picture": "/equipment/creating-ability-universal-paddling-seat.webp"
+   },
+   {
+    "name": "Dillenschneider Designs One-Arm Freedom Canoe Paddle",
+    "maker": "Dillenschneider Designs",
+    "picture": "/equipment/dillenschneider-designs-one-arm-freedom-canoe-paddle.webp"
+   },
+   {
+    "name": "Wave Armor Canoe & Kayak Stabilizer Floats (outriggers)",
+    "picture": "/equipment/wave-armor-canoe-kayak-stabilizer-floats.webp"
+   }
+  ]
+ },
+ "running": {
+  "kinds": [
+   {
+    "name": "Racing wheelchair",
+    "picture": "/equipment/running-racing-chair.webp",
+    "models": [
+     {
+      "name": "Bromakin Wheelchairs Aero Racer",
+      "maker": "Bromakin Wheelchairs",
+      "picture": "/equipment/bromakin-wheelchairs-aero-racer.webp"
+     },
+     {
+      "name": "CARBON GPX-T24 (Toyota x OX)",
+      "maker": "OX Engineering",
+      "picture": "/equipment/carbon-gpx-t24.webp"
+     },
+     {
+      "name": "CarbonBike-USA R1",
+      "maker": "Carbonbike USA"
+     },
+     {
+      "name": "CarbonBike-USA Revox-33",
+      "maker": "Carbonbike USA"
+     },
+     {
+      "name": "Honda R&D Sun / Motherson Yachiyo IDOMI",
+      "maker": "Honda Sun",
+      "picture": "/equipment/honda-r-d-sun-motherson-yachiyo-idomi.webp"
+     },
+     {
+      "name": "Honda R&D Sun / Motherson Yachiyo KAKERU Flagship",
+      "maker": "Honda Sun",
+      "picture": "/equipment/honda-r-d-sun-motherson-yachiyo-kakeru-flagship.webp"
+     },
+     {
+      "name": "Honda R&D Sun / Motherson Yachiyo KAKERU Standard",
+      "maker": "Honda Sun",
+      "picture": "/equipment/honda-r-d-sun-motherson-yachiyo-kakeru-standard.webp"
+     },
+     {
+      "name": "Orthotec Sports OT FOXX M3",
+      "maker": "Orthotec",
+      "picture": "/equipment/orthotec-sports-ot-foxx-m3.webp"
+     },
+     {
+      "name": "OX Engineering CARBON GPX",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-carbon-gpx.webp"
+     },
+     {
+      "name": "OX Engineering GP-S",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-gp-s.webp"
+     },
+     {
+      "name": "OX Engineering GPX-R24",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-gpx-r24.webp"
+     },
+     {
+      "name": "OX Engineering GPX-SR",
+      "maker": "OX Engineering",
+      "picture": "/equipment/ox-engineering-gpx-sr.webp"
+     },
+     {
+      "name": "RGK Sprint",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-sprint.webp"
+     },
+     {
+      "name": "RGK Sprint X",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-sprint-x.webp"
+     },
+     {
+      "name": "Top End Sports Eliminator NRG",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-eliminator-nrg.webp"
+     },
+     {
+      "name": "Top End Sports Eliminator OSR (U, Open V or I cage)",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-eliminator-osr.webp"
+     },
+     {
+      "name": "Top End Sports NRG Full Carbon",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-nrg-full-carbon.webp"
+     },
+     {
+      "name": "Top End Sports Sport Racer (SportRC)",
+      "maker": "Top End",
+      "picture": "/equipment/top-end-sports-sport-racer.webp"
+     },
+     {
+      "name": "Wolturnus Amasis",
+      "maker": "Wolturnus A/S",
+      "picture": "/equipment/wolturnus-amasis.webp"
+     }
+    ]
+   },
+   {
+    "name": "Running frame",
+    "picture": "/equipment/running-frame-runner.webp",
+    "models": []
+   },
+   {
+    "name": "Running blade",
+    "picture": "/equipment/running-running-foot.webp",
+    "models": []
+   },
+   {
+    "name": "Throwing frame",
+    "picture": "/equipment/running-throwing-frame.webp",
+    "models": []
+   }
+  ],
+  "other": [
+   {
+    "name": "Joëlette Finisher",
+    "maker": "Joëlette and Co",
+    "picture": "/equipment/jo-lette-finisher.webp"
+   },
+   {
+    "name": "Vipamat Hippocampe Marathon & Trail",
+    "maker": "Vipamat (Hippocampe)",
+    "picture": "/equipment/vipamat-hippocampe-marathon-trail.webp"
+   }
+  ]
+ },
+ "sailing": {
+  "kinds": [
+   {
+    "name": "Small stable sailboat",
+    "picture": "/equipment/sailing-small-keel-dinghy.webp",
+    "models": [
+     {
+      "name": "Hansa 2.3",
+      "maker": "Hansa Sailing",
+      "picture": "/equipment/hansa-2-3.webp"
+     },
+     {
+      "name": "Hansa 303",
+      "maker": "Hansa Sailing",
+      "picture": "/equipment/hansa-303.webp"
+     }
+    ]
+   },
+   {
+    "name": "Solo keelboat with a helper seat",
+    "picture": "/equipment/sailing-martin-16.webp",
+    "models": [
+     {
+      "name": "KAPE Boatworks Martin 16",
+      "maker": "KAPE Boatworks",
+      "picture": "/equipment/kape-boatworks-martin-16.webp"
+     }
+    ]
+   },
+   {
+    "name": "Two-seat keelboat",
+    "picture": "/equipment/sailing-two-seat-keelboat.webp",
+    "models": [
+     {
+      "name": "RS Venture Connect SCS",
+      "maker": "RS Sailing",
+      "picture": "/equipment/rs-venture-connect-scs.webp"
+     }
+    ]
+   },
+   {
+    "name": "Boat with breath or joystick control",
+    "picture": "/equipment/sailing-breath-joystick.webp",
+    "models": [
+     {
+      "name": "University of Utah TetraSail",
+      "maker": "University of Utah",
+      "picture": "/equipment/university-of-utah-tetrasail.webp"
+     }
+    ]
+   },
+   {
+    "name": "Large accessible catamaran",
+    "picture": "/equipment/sailing-roll-on-catamaran.webp",
+    "models": [
+     {
+      "name": "Impossible Dream",
+      "maker": "Impossible Dream (nonprofit)",
+      "picture": "/equipment/impossible-dream.webp"
+     }
+    ]
+   },
+   {
+    "name": "Pontoon boat",
+    "picture": "/equipment/sailing-pontoon.webp",
+    "models": []
+   },
+   {
+    "name": "Motorboat with a ramp",
+    "picture": "/equipment/sailing-ramp-boat.webp",
+    "models": [
+     {
+      "name": "The Wheelyboat Trust Wheelyboat",
+      "maker": "The Wheelyboat Trust",
+      "picture": "/equipment/the-wheelyboat-trust-wheelyboat.webp"
+     }
+    ]
+   }
+  ],
+  "other": []
+ },
+ "shooting": {
+  "kinds": [
+   {
+    "name": "Light bow from a chair",
+    "picture": "/equipment/shooting-light-bow.webp",
+    "models": []
+   },
+   {
+    "name": "Compound bow with a release",
+    "picture": "/equipment/shooting-compound.webp",
+    "models": []
+   },
+   {
+    "name": "Mouth tab",
+    "models": []
+   }
+  ],
+  "other": []
+ },
+ "snow": {
+  "kinds": [
+   {
+    "name": "Bi-ski",
+    "picture": "/equipment/snow-bi-ski.webp",
+    "models": [
+     {
+      "name": "Enabling Technologies Bi-Unique Bi Ski",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-bi-unique-bi-ski.webp"
+     },
+     {
+      "name": "Enabling Technologies Dynamique Bi Ski (7th gen)",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-dynamique-bi-ski.webp"
+     },
+     {
+      "name": "Enabling Technologies Kids Bi-Unique Bi Ski",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-kids-bi-unique-bi-ski.webp"
+     },
+     {
+      "name": "Ferriol Matrat FMS piloted bi-ski",
+      "maker": "Joëlette and Co"
+     },
+     {
+      "name": "GM System X BE FREE",
+      "maker": "GM System"
+     },
+     {
+      "name": "Hands On Concepts Glide bi-ski",
+      "maker": "Hands On Concepts (HOC)",
+      "gone": true
+     }
+    ]
+   },
+   {
+    "name": "Dual ski",
+    "picture": "/equipment/snow-dual-ski.webp",
+    "models": [
+     {
+      "name": "Freedom Factory Mogul Master dual ski",
+      "gone": true,
+      "picture": "/equipment/freedom-factory-mogul-master-dual-ski.webp"
+     },
+     {
+      "name": "Mountain Man FFS Dual Ski (legacy)",
+      "maker": "Mountain Man"
+     },
+     {
+      "name": "Tessier Tandem'Flex",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-tandemflex.webp"
+     },
+     {
+      "name": "Tessier Tempo Dualski",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-tempo-dualski.webp"
+     },
+     {
+      "name": "Tessier Tempo Duo",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-tempo-duo.webp"
+     }
+    ]
+   },
+   {
+    "name": "Mono-ski",
+    "picture": "/equipment/snow-mono-ski.webp",
+    "models": [
+     {
+      "name": "DynAccess Hydra (and Hydra Light)",
+      "maker": "DynAccess Ltd",
+      "picture": "/equipment/dynaccess-hydra.webp"
+     },
+     {
+      "name": "DynAccess Tensor",
+      "maker": "DynAccess Ltd",
+      "picture": "/equipment/dynaccess-tensor.webp"
+     },
+     {
+      "name": "DynAccess Torque 1",
+      "maker": "DynAccess Ltd",
+      "picture": "/equipment/dynaccess-torque-1.webp"
+     },
+     {
+      "name": "DynAccess Torque 2",
+      "maker": "DynAccess Ltd",
+      "picture": "/equipment/dynaccess-torque-2.webp"
+     },
+     {
+      "name": "Enabling Technologies Monique Mono Ski",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-monique-mono-ski.webp"
+     },
+     {
+      "name": "Enabling Technologies Pique-C Mono Ski",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-pique-c-mono-ski.webp"
+     },
+     {
+      "name": "Enabling Technologies Pique-R Mono Ski",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-pique-r-mono-ski.webp"
+     },
+     {
+      "name": "KBG Lynx Mono Ski",
+      "maker": "KBG (Kevin Bramble Goodz)",
+      "picture": "/equipment/kbg-lynx-mono-ski.webp"
+     },
+     {
+      "name": "Praschberger Monoski",
+      "maker": "Praschberger",
+      "picture": "/equipment/praschberger-monoski.webp"
+     },
+     {
+      "name": "Praschberger Monoski Bullet",
+      "maker": "Praschberger",
+      "picture": "/equipment/praschberger-monoski-bullet.webp"
+     },
+     {
+      "name": "Praschberger Snowball",
+      "maker": "Praschberger",
+      "picture": "/equipment/praschberger-snowball.webp"
+     },
+     {
+      "name": "Tessier Scarver (Uniski / Dualski chassis)",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-scarver.webp"
+     },
+     {
+      "name": "Tessier Tempo Access",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-tempo-access.webp"
+     },
+     {
+      "name": "Tessier Tempo Uniski",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-tempo-uniski.webp"
+     },
+     {
+      "name": "unicent IMPULSE / IMPULSE BOOST monoskibob",
+      "maker": "unicent GmbH",
+      "picture": "/equipment/unicent-impulse-impulse-boost-monoskibob.webp"
+     }
+    ]
+   },
+   {
+    "name": "Kart ski",
+    "picture": "/equipment/snow-kart-ski.webp",
+    "models": [
+     {
+      "name": "Tessier Snow'Kart",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-snowkart.webp"
+     }
+    ]
+   },
+   {
+    "name": "TetraSki",
+    "picture": "/equipment/snow-tetraski.webp",
+    "models": [
+     {
+      "name": "Tetradapt Community TetraSki",
+      "maker": "Tetradapt Community",
+      "picture": "/equipment/tetradapt-community-tetraski.webp"
+     }
+    ]
+   },
+   {
+    "name": "Sit-snowboard",
+    "picture": "/equipment/snow-sit-snowboard.webp",
+    "models": [
+     {
+      "name": "Prodaptive Twinrider",
+      "maker": "Prodaptive B.V."
+     }
+    ]
+   },
+   {
+    "name": "Outriggers",
+    "picture": "/equipment/snow-outriggers.webp",
+    "models": [
+     {
+      "name": "Enabling Technologies NEXGen Fixed Outriggers",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-nexgen-fixed-outriggers.webp"
+     },
+     {
+      "name": "Enabling Technologies Superlite Bi Ski Outriggers",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-superlite-bi-ski-outriggers.webp"
+     },
+     {
+      "name": "Enabling Technologies Superlite Mono Ski Outriggers",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-superlite-mono-ski-outriggers.webp"
+     },
+     {
+      "name": "Enabling Technologies Superlite Stand Up Outriggers",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-superlite-stand-up-outriggers.webp"
+     },
+     {
+      "name": "Superlite outriggers (Tessier shop)",
+      "maker": "Tessier",
+      "picture": "/equipment/superlite-outriggers.webp"
+     },
+     {
+      "name": "Tessier Tracer outriggers",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-tracer-outriggers.webp"
+     }
+    ]
+   },
+   {
+    "name": "Snow slider",
+    "picture": "/equipment/snow-snow-slider.webp",
+    "models": [
+     {
+      "name": "Enabling Technologies Alpine Slide Unique II (snow slider)",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-alpine-slide-unique-ii.webp"
+     },
+     {
+      "name": "Enabling Technologies Nordic / XC Slide Unique II",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-nordic-xc-slide-unique-ii.webp"
+     }
+    ]
+   },
+   {
+    "name": "Ski bike",
+    "picture": "/equipment/snow-ski-bike.webp",
+    "models": [
+     {
+      "name": "Sno-Go Ripple",
+      "maker": "Sno-Go",
+      "picture": "/equipment/sno-go-ripple.webp"
+     }
+    ]
+   },
+   {
+    "name": "Cross-country sit-ski",
+    "picture": "/equipment/snow-cross-country-sit-ski.webp",
+    "models": [
+     {
+      "name": "Enabling Technologies Kneeling Cross Country Ski",
+      "maker": "Enabling Technologies",
+      "picture": "/equipment/enabling-technologies-kneeling-cross-country-ski.webp"
+     },
+     {
+      "name": "Exero Technologies Spike Snow (Seated)",
+      "maker": "Exero Technologies"
+     },
+     {
+      "name": "Lasher XC-Ski",
+      "maker": "Lasher"
+     },
+     {
+      "name": "Orthotec cross-country sledge",
+      "maker": "Orthotec",
+      "picture": "/equipment/orthotec-cross-country-sledge.webp"
+     },
+     {
+      "name": "Praschberger Langlaufschlitten (Cross-country sledge)",
+      "maker": "Praschberger",
+      "picture": "/equipment/praschberger-langlaufschlitten.webp"
+     },
+     {
+      "name": "Probst carbon cross-country sledge",
+      "maker": "Probst AG",
+      "picture": "/equipment/probst-carbon-cross-country-sledge.webp"
+     },
+     {
+      "name": "Spokes 'n Motion Kiwi Cross Country sit-ski",
+      "maker": "Spokes 'n Motion",
+      "picture": "/equipment/spokes-n-motion-kiwi-cross-country-sit-ski.webp"
+     },
+     {
+      "name": "Spokes 'n Motion Sprint XC (Models 1-4, Kneeler, Roller)",
+      "maker": "Spokes 'n Motion",
+      "picture": "/equipment/spokes-n-motion-sprint-xc.webp"
+     },
+     {
+      "name": "Tessier Eskaip",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-eskaip.webp"
+     }
+    ]
+   },
+   {
+    "name": "Snowmobile",
+    "picture": "/equipment/snow-snowmobile.webp",
+    "models": []
+   }
+  ],
+  "other": [
+   {
+    "name": "GM System Gotoski",
+    "maker": "GM System"
+   },
+   {
+    "name": "Handi-Technology Snowheel gondola ski cart",
+    "maker": "Handi-Technology",
+    "picture": "/equipment/handi-technology-snowheel-gondola-ski-cart.webp"
+   },
+   {
+    "name": "Innovative Adaptive Technologies Sit Ski Trainer",
+    "maker": "Innovative Adaptive Technologies",
+    "picture": "/equipment/innovative-adaptive-technologies-sit-ski-trainer.webp"
+   },
+   {
+    "name": "Living Spinal Slick Skis caster skis",
+    "maker": "Living Spinal",
+    "picture": "/equipment/living-spinal-slick-skis-caster-skis.webp"
+   },
+   {
+    "name": "Maiden custom sit-skis (skis for mono/bi-skis)",
+    "maker": "Maiden Skis"
+   },
+   {
+    "name": "NICON-TEC Wheelblades S",
+    "maker": "Wheelblades (NICON-TEC)",
+    "picture": "/equipment/nicon-tec-wheelblades-s.webp"
+   },
+   {
+    "name": "NICON-TEC Wheelblades XL",
+    "maker": "Wheelblades (NICON-TEC)",
+    "picture": "/equipment/nicon-tec-wheelblades-xl.webp"
+   },
+   {
+    "name": "Vipamat Hippocampe Front Ski Kit",
+    "maker": "Vipamat (Hippocampe)",
+    "picture": "/equipment/vipamat-hippocampe-front-ski-kit.webp"
+   },
+   {
+    "name": "Vipamat Hippocampe Rear Ski V2 (pair)",
+    "maker": "Vipamat (Hippocampe)",
+    "picture": "/equipment/vipamat-hippocampe-rear-ski-v2.webp"
+   }
+  ]
+ },
+ "surf": {
+  "kinds": [
+   {
+    "name": "Tandem surfboard",
+    "picture": "/equipment/surf-tandem-board.webp",
+    "models": []
+   },
+   {
+    "name": "Lying-down (prone) board",
+    "picture": "/equipment/surf-prone-board.webp",
+    "models": [
+     {
+      "name": "Infinity Surfboards Custom prone board",
+      "maker": "Infinity Surfboards"
+     }
+    ]
+   },
+   {
+    "name": "Waveski",
+    "picture": "/equipment/surf-waveski.webp",
+    "models": [
+     {
+      "name": "Infinity waveski",
+      "maker": "Infinity Surfboards"
+     },
+     {
+      "name": "Island Waveskis Waveski",
+      "maker": "Island Waveskis",
+      "picture": "/equipment/island-waveskis-waveski.webp"
+     },
+     {
+      "name": "Macski",
+      "maker": "Macski Surf Gear",
+      "picture": "/equipment/macski.webp"
+     }
+    ]
+   },
+   {
+    "name": "Powered surfboard",
+    "models": [
+     {
+      "name": "WaveJet surfboard propulsion",
+      "gone": true
+     }
+    ]
+   },
+   {
+    "name": "Sit water ski",
+    "picture": "/equipment/surf-sit-water-ski.webp",
+    "models": [
+     {
+      "name": "LiquidAccess AirSki XGR",
+      "maker": "LiquidAccess",
+      "picture": "/equipment/liquidaccess-airski-xgr.webp"
+     },
+     {
+      "name": "LiquidAccess AOS Ski",
+      "maker": "LiquidAccess",
+      "picture": "/equipment/liquidaccess-aos-ski.webp"
+     },
+     {
+      "name": "LiquidAccess FreshStart Ski",
+      "maker": "LiquidAccess",
+      "picture": "/equipment/liquidaccess-freshstart-ski.webp"
+     },
+     {
+      "name": "LiquidAccess Phoenix Ski",
+      "maker": "LiquidAccess",
+      "picture": "/equipment/liquidaccess-phoenix-ski.webp"
+     },
+     {
+      "name": "LiquidAccess Quad Back",
+      "maker": "LiquidAccess",
+      "picture": "/equipment/liquidaccess-quad-back.webp"
+     },
+     {
+      "name": "LiquidAccess Ski-Seat (cage)",
+      "maker": "LiquidAccess",
+      "picture": "/equipment/liquidaccess-ski-seat.webp"
+     },
+     {
+      "name": "Northeast Passage Skif adaptive water ski",
+      "picture": "/equipment/northeast-passage-skif-adaptive-water-ski.webp"
+     },
+     {
+      "name": "WadeWerx Clinic Ski",
+      "maker": "WadeWerx",
+      "picture": "/equipment/wadewerx-clinic-ski.webp"
+     }
+    ]
+   },
+   {
+    "name": "Sit wakeboard",
+    "picture": "/equipment/surf-sit-wakeboard.webp",
+    "models": [
+     {
+      "name": "LiquidAccess Wakeboard Seat (cage)",
+      "maker": "LiquidAccess",
+      "picture": "/equipment/liquidaccess-wakeboard-seat.webp"
+     },
+     {
+      "name": "Tessier Seated wakeboard frame",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-seated-wakeboard-frame.webp"
+     },
+     {
+      "name": "Tessier Swaik",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-swaik.webp"
+     },
+     {
+      "name": "Tessier Swaik Air",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-swaik-air.webp"
+     }
+    ]
+   },
+   {
+    "name": "Wakesurf board",
+    "picture": "/equipment/surf-wakesurf.webp",
+    "models": []
+   },
+   {
+    "name": "Sit kitesurfing board",
+    "picture": "/equipment/surf-sit-kite.webp",
+    "models": [
+     {
+      "name": "F-ONE Sit-Kite Surfboard",
+      "maker": "F-ONE",
+      "picture": "/equipment/f-one-sit-kite-surfboard.webp"
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "name": "LiquidAccess Delgar Sling",
+    "maker": "LiquidAccess",
+    "picture": "/equipment/liquidaccess-delgar-sling.webp"
+   }
+  ]
+ },
+ "swimming": {
+  "kinds": [
+   {
+    "name": "Pool lift",
+    "picture": "/equipment/swimming-pool-lift.webp",
+    "models": [
+     {
+      "name": "Aqua Creek Power EZ 2",
+      "maker": "Aqua Creek",
+      "picture": "/equipment/aqua-creek-power-ez-2.webp"
+     }
+    ]
+   },
+   {
+    "name": "Pool wheelchair",
+    "picture": "/equipment/swimming-pool-wheelchair.webp",
+    "models": [
+     {
+      "name": "Aqua Creek Pool Access Chair",
+      "maker": "Aqua Creek",
+      "picture": "/equipment/aqua-creek-pool-access-chair.webp"
+     },
+     {
+      "name": "Vipamat Hippocampe Pool",
+      "maker": "Vipamat (Hippocampe)",
+      "picture": "/equipment/vipamat-hippocampe-pool.webp"
+     }
+    ]
+   },
+   {
+    "name": "Steps you scoot down",
+    "picture": "/equipment/swimming-water-steps.webp",
+    "models": [
+     {
+      "name": "Creating Ability SwimStep",
+      "maker": "Creating Ability",
+      "picture": "/equipment/creating-ability-swimstep.webp"
+     }
+    ]
+   },
+   {
+    "name": "Floating beach wheelchair",
+    "picture": "/equipment/swimming-floating-chair.webp",
+    "models": []
+   },
+   {
+    "name": "Floats and life jackets",
+    "picture": "/equipment/swimming-float-aids.webp",
+    "models": [
+     {
+      "name": "Danmar Aquatic Head Float",
+      "maker": "Danmar"
+     }
+    ]
+   },
+   {
+    "name": "Snorkeling gear",
+    "models": []
+   },
+   {
+    "name": "Scuba gear",
+    "picture": "/equipment/swimming-scuba.webp",
+    "models": []
+   }
+  ],
+  "other": []
+ },
+ "trails": {
+  "kinds": [
+   {
+    "name": "Front wheel attachment",
+    "picture": "/equipment/trails-front-wheel.webp",
+    "models": [
+     {
+      "name": "FreeWheel",
+      "maker": "FreeWheel LLC",
+      "picture": "/equipment/freewheel.webp"
+     },
+     {
+      "name": "Rehasense Double Arm 12\" Outdoor Front Track Wheel",
+      "maker": "Rehasense",
+      "picture": "/equipment/rehasense-double-arm-12-outdoor-front-track-wheel.webp"
+     },
+     {
+      "name": "RGK Frontwheel",
+      "maker": "RGK Wheelchairs (Sunrise Medical)",
+      "picture": "/equipment/rgk-frontwheel.webp"
+     },
+     {
+      "name": "Stricker Handbikes Lomo 360",
+      "maker": "Stricker Handbikes",
+      "picture": "/equipment/stricker-handbikes-lomo-360.webp"
+     },
+     {
+      "name": "Triride Triwheel",
+      "maker": "Triride",
+      "picture": "/equipment/triride-triwheel.webp"
+     }
+    ]
+   },
+   {
+    "name": "Powered tracks for your chair",
+    "picture": "/equipment/trails-powered-tracks.webp",
+    "models": [
+     {
+      "name": "Freedom Trax FTX (Extreme)",
+      "maker": "Freedom Trax",
+      "picture": "/equipment/freedom-trax-ftx.webp"
+     }
+    ]
+   },
+   {
+    "name": "Lever-drive chair",
+    "picture": "/equipment/trails-lever-chair.webp",
+    "models": [
+     {
+      "name": "GRIT Freedom Chair 3.0",
+      "maker": "GRIT (Global Research Innovation & Technology)",
+      "picture": "/equipment/grit-freedom-chair-3-0.webp"
+     },
+     {
+      "name": "GRIT Freedom Chair Pro",
+      "maker": "GRIT (Global Research Innovation & Technology)",
+      "picture": "/equipment/grit-freedom-chair-pro.webp"
+     },
+     {
+      "name": "GRIT Freedom Chair Spartan",
+      "maker": "GRIT (Global Research Innovation & Technology)",
+      "picture": "/equipment/grit-freedom-chair-spartan.webp"
+     },
+     {
+      "name": "GRIT Junior",
+      "maker": "GRIT (Global Research Innovation & Technology)",
+      "picture": "/equipment/grit-junior.webp"
+     },
+     {
+      "name": "Mountain Trike",
+      "maker": "Mountain Trike Company",
+      "picture": "/equipment/mountain-trike.webp"
+     },
+     {
+      "name": "Mountain Trike Company eTrike",
+      "maker": "Mountain Trike Company",
+      "picture": "/equipment/mountain-trike-company-etrike.webp"
+     },
+     {
+      "name": "Mountain Trike Company MT Evo",
+      "maker": "Mountain Trike Company",
+      "picture": "/equipment/mountain-trike-company-mt-evo.webp"
+     },
+     {
+      "name": "Mountain Trike for Kids",
+      "maker": "Mountain Trike Company",
+      "picture": "/equipment/mountain-trike-for-kids.webp"
+     }
+    ]
+   },
+   {
+    "name": "One-wheel hiking chair",
+    "picture": "/equipment/trails-one-wheel.webp",
+    "models": [
+     {
+      "name": "BC Mobility Opportunities Society TrailRider",
+      "maker": "BC Mobility Opportunities Society / Kawak Access Equipment",
+      "picture": "/equipment/bc-mobility-opportunities-society-trailrider.webp"
+     },
+     {
+      "name": "e-Joëlette / Joëlette eMotion",
+      "maker": "Joëlette and Co",
+      "picture": "/equipment/e-jo-lette-jo-lette-emotion.webp"
+     },
+     {
+      "name": "Joëlette (single-wheel)",
+      "maker": "Joëlette and Co",
+      "picture": "/equipment/jo-lette.webp"
+     },
+     {
+      "name": "Joëlette Kid",
+      "maker": "Joëlette and Co",
+      "picture": "/equipment/jo-lette-kid.webp"
+     },
+     {
+      "name": "Joëlette TWIN",
+      "maker": "Joëlette and Co"
+     }
+    ]
+   },
+   {
+    "name": "Tandem hiking cart",
+    "picture": "/equipment/trails-hiking-cart.webp",
+    "models": [
+     {
+      "name": "Huckleberry Hiking Cascade Tandem Hiking Cart",
+      "maker": "Huckleberry Hiking",
+      "picture": "/equipment/huckleberry-hiking-cascade-tandem-hiking-cart.webp"
+     }
+    ]
+   },
+   {
+    "name": "Track chair",
+    "picture": "/equipment/trails-track-chair.webp",
+    "models": [
+     {
+      "name": "Action Trackchair AXIS 30",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackchair-axis-30.webp"
+     },
+     {
+      "name": "Action Trackchair AXIS 40",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackchair-axis-40.webp"
+     },
+     {
+      "name": "Action Trackchair EAGLE",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackchair-eagle.webp"
+     },
+     {
+      "name": "Action Trackchair HAWK",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackchair-hawk.webp"
+     },
+     {
+      "name": "Action Trackchair NT",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackchair-nt.webp"
+     },
+     {
+      "name": "Action Trackchair ST",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackchair-st.webp"
+     },
+     {
+      "name": "Action Trackchair STS",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackchair-sts.webp"
+     },
+     {
+      "name": "Action Trackchair Trackstander FALCON",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackstander-falcon.webp"
+     },
+     {
+      "name": "Action Trackchair Trackstander NR",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackstander-nr.webp"
+     },
+     {
+      "name": "Action Trackchair Trackstander TR",
+      "maker": "Action Trackchair (ATZ Manufacturing)",
+      "picture": "/equipment/action-trackchair-trackstander-tr.webp"
+     },
+     {
+      "name": "EcoRover All-Terrain Tracked Powerchair",
+      "maker": "EcoRover Chairs",
+      "picture": "/equipment/ecorover-all-terrain-tracked-powerchair.webp"
+     },
+     {
+      "name": "Freedom Trax FT 1 Pro",
+      "maker": "Freedom Trax",
+      "picture": "/equipment/freedom-trax-ft-1-pro.webp"
+     },
+     {
+      "name": "Rocket Mobility Tomahawk",
+      "maker": "Rocket Mobility",
+      "picture": "/equipment/rocket-mobility-tomahawk.webp"
+     },
+     {
+      "name": "TC Mobility Mongo",
+      "maker": "TC Mobility (Tankchair)"
+     },
+     {
+      "name": "TC Mobility Tankchair (Original)",
+      "maker": "TC Mobility (Tankchair)",
+      "picture": "/equipment/tc-mobility-tankchair.webp"
+     },
+     {
+      "name": "TracFab Electric Tracked Wheelchair",
+      "maker": "Trac Fabrication (TracFab)",
+      "picture": "/equipment/tracfab-electric-tracked-wheelchair.webp"
+     }
+    ]
+   },
+   {
+    "name": "Off-road power wheelchair",
+    "picture": "/equipment/trails-power-4x4.webp",
+    "models": [
+     {
+      "name": "Magic 360 Off-Road",
+      "maker": "Magic Mobility",
+      "picture": "/equipment/magic-360-off-road.webp"
+     },
+     {
+      "name": "Magic Mobility Extreme X8",
+      "maker": "Magic Mobility",
+      "picture": "/equipment/magic-mobility-extreme-x8.webp"
+     },
+     {
+      "name": "Magic Mobility Frontier V4 Off-Road FWD",
+      "maker": "Magic Mobility",
+      "picture": "/equipment/magic-mobility-frontier-v4-off-road-fwd.webp"
+     },
+     {
+      "name": "Magic Mobility Frontier V4 Off-Road RWD",
+      "maker": "Magic Mobility",
+      "picture": "/equipment/magic-mobility-frontier-v4-off-road-rwd.webp"
+     },
+     {
+      "name": "Magic Mobility Frontier V6 All-Terrain",
+      "maker": "Magic Mobility",
+      "picture": "/equipment/magic-mobility-frontier-v6-all-terrain.webp"
+     },
+     {
+      "name": "Magic Mobility XT4",
+      "maker": "Magic Mobility",
+      "picture": "/equipment/magic-mobility-xt4.webp"
+     },
+     {
+      "name": "Mountain Trike Company SDMotion Trike",
+      "maker": "Mountain Trike Company",
+      "picture": "/equipment/mountain-trike-company-sdmotion-trike.webp"
+     },
+     {
+      "name": "Outdoor Extreme Mobility The Nomad",
+      "picture": "/equipment/outdoor-extreme-mobility-the-nomad.webp"
+     },
+     {
+      "name": "PARAVAN PR 4X",
+      "maker": "PARAVAN GmbH",
+      "picture": "/equipment/paravan-pr-4x.webp"
+     },
+     {
+      "name": "Permobil X850 Corpus",
+      "maker": "Permobil (SmartDrive)",
+      "picture": "/equipment/permobil-x850-corpus.webp"
+     },
+     {
+      "name": "Quantum Outback 4x4",
+      "maker": "Quantum Rehab (Pride Mobility)",
+      "picture": "/equipment/quantum-outback-4x4.webp"
+     },
+     {
+      "name": "Trekinetic GTE MK3",
+      "maker": "Trekinetic All Terrain Ltd",
+      "picture": "/equipment/trekinetic-gte-mk3.webp"
+     },
+     {
+      "name": "Trekinetic GTE Series 4",
+      "maker": "Trekinetic All Terrain Ltd",
+      "picture": "/equipment/trekinetic-gte-series-4.webp"
+     }
+    ]
+   },
+   {
+    "name": "Off-road electric vehicle",
+    "picture": "/equipment/trails-off-road-vehicle.webp",
+    "models": [
+     {
+      "name": "Bowhead Corp Ranger 2WD",
+      "maker": "Bowhead",
+      "picture": "/equipment/bowhead-corp-ranger-2wd.webp"
+     },
+     {
+      "name": "Bowhead Corp Ranger 4WD",
+      "maker": "Bowhead",
+      "picture": "/equipment/bowhead-corp-ranger-4wd.webp"
+     },
+     {
+      "name": "Equal Adventure Boma 7.5 Handlebar",
+      "maker": "Equal Adventure (Boma)",
+      "picture": "/equipment/equal-adventure-boma-7-5-handlebar.webp"
+     },
+     {
+      "name": "Equal Adventure Boma 7.5 Joystick",
+      "maker": "Equal Adventure (Boma)"
+     },
+     {
+      "name": "Exotek Exoquad V2",
+      "maker": "Exotek",
+      "picture": "/equipment/exotek-exoquad-v2.webp"
+     },
+     {
+      "name": "Lazelec Mobile Dream",
+      "maker": "Lazelec",
+      "picture": "/equipment/lazelec-mobile-dream.webp"
+     },
+     {
+      "name": "NotAWheelchair The Rig 2.0",
+      "maker": "NotAWheelchair",
+      "picture": "/equipment/notawheelchair-the-rig-2-0.webp"
+     },
+     {
+      "name": "Outrider USA Coyote 4WD",
+      "maker": "Outrider USA",
+      "picture": "/equipment/outrider-usa-coyote-4wd.webp"
+     },
+     {
+      "name": "Quadrix Axess e3",
+      "maker": "Quadrix",
+      "picture": "/equipment/quadrix-axess-e3.webp"
+     },
+     {
+      "name": "Quadrix Axess Touch e3",
+      "maker": "Quadrix",
+      "picture": "/equipment/quadrix-axess-touch-e3.webp"
+     },
+     {
+      "name": "Quadrix Watt's e3",
+      "maker": "Quadrix",
+      "picture": "/equipment/quadrix-watts-e3.webp"
+     },
+     {
+      "name": "TerrainHopper Overlander 2ZR",
+      "maker": "TerrainHopper"
+     },
+     {
+      "name": "TerrainHopper Overlander 4ZX",
+      "maker": "TerrainHopper",
+      "picture": "/equipment/terrainhopper-overlander-4zx.webp"
+     },
+     {
+      "name": "Tessier Trialp",
+      "maker": "Tessier",
+      "picture": "/equipment/tessier-trialp.webp"
+     },
+     {
+      "name": "Zoomability AB ZOOM 2.0",
+      "maker": "Zoomability AB",
+      "picture": "/equipment/zoomability-ab-zoom-2-0.webp"
+     }
+    ]
+   },
+   {
+    "name": "Trail walker",
+    "picture": "/equipment/trails-trail-walker.webp",
+    "models": [
+     {
+      "name": "Trionic Veloped Trek",
+      "maker": "Trionic",
+      "picture": "/equipment/trionic-veloped-trek.webp"
+     }
+    ]
+   }
+  ],
+  "other": [
+   {
+    "name": "AMI Autonomie Sirocco Extreme",
+    "maker": "AMI Autonomie",
+    "picture": "/equipment/ami-autonomie-sirocco-extreme.webp"
+   },
+   {
+    "name": "Batec Scrambler 2 Plus (and Scrambler 2 S Plus)",
+    "maker": "BATEC Mobility",
+    "picture": "/equipment/batec-scrambler-2-plus.webp"
+   },
+   {
+    "name": "Extreme Motus All Terrain Wheelchair",
+    "maker": "Extreme Motus",
+    "picture": "/equipment/extreme-motus-motus-all-terrain-wheelchair.webp"
+   },
+   {
+    "name": "JINRIKI QUICK III",
+    "gone": true
+   },
+   {
+    "name": "Klaxon Mobility Klick Monster",
+    "maker": "Klaxon Mobility (Etac)",
+    "picture": "/equipment/klaxon-mobility-klick-monster.webp"
+   },
+   {
+    "name": "Klaxon Mobility Klick Scrambler",
+    "maker": "Klaxon Mobility (Etac)",
+    "picture": "/equipment/klaxon-mobility-klick-scrambler.webp"
+   },
+   {
+    "name": "Loopwheels (Urban / LT / Extreme)",
+    "maker": "Loopwheels",
+    "picture": "/equipment/loopwheels.webp"
+   },
+   {
+    "name": "Mountain Trike Company MT ePush",
+    "maker": "Mountain Trike Company",
+    "picture": "/equipment/mountain-trike-company-mt-epush.webp"
+   },
+   {
+    "name": "Mountain Trike Company MT Push",
+    "maker": "Mountain Trike Company",
+    "picture": "/equipment/mountain-trike-company-mt-push.webp"
+   },
+   {
+    "name": "Paratrek Trekker (6th generation)",
+    "maker": "Paratrek"
+   },
+   {
+    "name": "Rehasense PAWS Tourer",
+    "maker": "Rehasense",
+    "picture": "/equipment/rehasense-paws-tourer.webp"
+   },
+   {
+    "name": "Rolling in Paradise 20x4\" Fat Wheels",
+    "maker": "Rolling in Paradise",
+    "picture": "/equipment/rolling-in-paradise-20x4-fat-wheels.webp"
+   },
+   {
+    "name": "Spartan Wheel Chariot",
+    "maker": "Spartan Wheel Chariots",
+    "picture": "/equipment/spartan-wheel-chariot.webp"
+   },
+   {
+    "name": "Stricker Handbikes Crossbike GX",
+    "maker": "Stricker Handbikes",
+    "picture": "/equipment/stricker-handbikes-crossbike-gx.webp"
+   },
+   {
+    "name": "Top End Sports Crossfire All Terrain",
+    "maker": "Top End",
+    "picture": "/equipment/top-end-sports-crossfire-all-terrain.webp"
+   },
+   {
+    "name": "Trekinetic K2 MK3",
+    "maker": "Trekinetic All Terrain Ltd",
+    "picture": "/equipment/trekinetic-k2-mk3.webp"
+   },
+   {
+    "name": "Trekinetic K2 Plus One",
+    "maker": "Trekinetic All Terrain Ltd",
+    "picture": "/equipment/trekinetic-k2-plus-one.webp"
+   },
+   {
+    "name": "Triride T-Rocks",
+    "maker": "Triride",
+    "picture": "/equipment/triride-t-rocks.webp"
+   },
+   {
+    "name": "Whirlwind Wheelchair International RoughRider",
+    "maker": "Whirlwind Wheelchair International",
+    "picture": "/equipment/whirlwind-wheelchair-international-roughrider.webp"
+   }
+  ]
+ }
+}

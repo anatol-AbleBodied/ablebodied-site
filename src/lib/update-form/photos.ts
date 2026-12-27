@@ -42,7 +42,7 @@ async function smaller(file: Blob): Promise<Pick<Photo, 'data' | 'width' | 'heig
   }
 }
 
-/** One that was chosen, and the handcycle it was added beside, or '' for the "Photos" part, or IN_TEXT. */
+/** One that was chosen, and the key of what it was added beside, or '' for the "Photos" part, or IN_TEXT. */
 type Chosen = Photo & { at: string };
 const IN_TEXT = 'About it';
 /** Where photos are added and shown. */
@@ -56,7 +56,7 @@ interface Place {
 
 /**
  * Runs the "Photos" part of src/pages/update.astro, and "Add photos" beside each handcycle.
- * `beside` names the handcycles and sports that have one now, `inText` the ids and descriptions of
+ * `beside` gives the keys of those that have one now, `inText` the ids and descriptions of
  * the pictures that are in the text of "About it".
  */
 export function photos(part: HTMLElement, beside: () => string[], inText: () => Map<string, string>) {
@@ -67,7 +67,8 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
     list: part.querySelector('ul') as HTMLElement,
     says: part.querySelector('.says') as HTMLElement,
   };
-  const rows = new Map<string, Place & { sport?: string }>();
+  /** By its key: the name of what it is for, unless two sports have one of that name. */
+  const rows = new Map<string, Place & { of: string; sport?: string }>();
   let chosen: Chosen[] = [];
   /** What the next ones show, until somebody says otherwise. */
   let usual: { of: string; sport?: string } = { of: '' };
@@ -143,7 +144,7 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
         const about = at === IN_TEXT;
         chosen.push({
           ...photo,
-          of: about ? '' : at || usual.of,
+          of: about ? '' : at ? (rows.get(at)?.of ?? at) : usual.of,
           description: '',
           id,
           ...(sport && !about ? { sport } : {}),
@@ -220,8 +221,8 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
   });
 
   return {
-    /** "Add photos" for this handcycle, or for a sport, with those it has. */
-    row(name: string, sport?: string): HTMLElement {
+    /** "Add photos" for this handcycle or equipment, or for a sport, with those it has. */
+    row(name: string, sport?: string, key = name): HTMLElement {
       const row = document.createElement('div');
       row.className = 'photos-of';
       const label = document.createElement('label');
@@ -244,15 +245,19 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
       list.className = 'photo-list';
       list.setAttribute('aria-label', `Photos: ${name}`);
       row.append(label, paste, says, list);
-      const place = { around: row, input, list, says, ...(sport ? { sport } : {}) };
-      rows.set(name, place);
-      listen(place, paste, name);
+      const place = { around: row, input, list, says, of: name, ...(sport ? { sport } : {}) };
+      rows.set(key, place);
+      listen(place, paste, key);
       return row;
     },
     show,
     /** A typed name is corrected: its photos stay with it. */
-    rename(from: string, to: string) {
-      for (const photo of chosen) if (photo.at === from) photo.at = photo.of = to;
+    rename(from: string, to: string, name = to) {
+      for (const photo of chosen)
+        if (photo.at === from) {
+          photo.at = to;
+          photo.of = name;
+        }
     },
     /** Once the last ones are ready. */
     chosen: async (): Promise<Photo[]> => {

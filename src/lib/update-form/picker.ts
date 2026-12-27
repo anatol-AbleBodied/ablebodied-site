@@ -1,11 +1,13 @@
-/** Runs src/components/HandcyclePicker.astro. */
+/** Runs src/components/Picker.astro. */
 export interface Picker {
   chosen(): string[];
+  /** All that can be chosen. */
+  values(): string[];
   choose(names: string[]): void;
   close(): void;
 }
 
-/** `ask` makes what is asked about each chosen handcycle, shown with its name. */
+/** `ask` makes what is asked about each chosen one, shown with its name. */
 export function picker(
   root: HTMLElement,
   onChange: () => void = () => {},
@@ -120,6 +122,7 @@ export function picker(
 
   return {
     chosen: () => ticked().map((box) => box.value),
+    values: () => boxes.map((box) => box.value),
     choose(names) {
       for (const box of boxes) box.checked = names.includes(box.value);
       search.value = '';

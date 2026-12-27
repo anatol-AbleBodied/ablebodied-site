@@ -11,6 +11,7 @@ import offered from '../../data/organization-sports.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf, isIt } from './catalog';
+import { fill, typedNames } from './equipment';
 import { MOST, type Photo, photos } from './photos';
 import { picker } from './picker';
 import { type Ride, rides } from './rides';
@@ -110,28 +111,18 @@ const handcycle = picker(get('handcycle'), () => {
 
 // The ones typed in, that are not in the list.
 const others = get<HTMLInputElement>('o-others');
-const otherNames = () => [...new Set(others.value.split(',').map((name) => name.trim()).filter(Boolean))];
-let typed: string[] = [];
-function showOthers() {
-  const names = otherNames();
-  if (names.length === typed.length)
-    for (const [index, name] of names.entries())
-      if (name !== typed[index]) pictures.rename(typed[index] ?? '', name);
-  typed = names;
-  get('others').replaceChildren(
-    ...names
-      .filter((name) => !handcycles.chosen().includes(name))
-      .map((name) => {
-        const item = document.createElement('li');
-        const label = document.createElement('span');
-        label.textContent = name;
-        item.append(label, pictures.row(name));
-        return item;
-      }),
-  );
+const typed = typedNames(
+  others,
+  get('others'),
+  (name) => handcycles.chosen().includes(name),
+  (name) => pictures.row(name),
+  (from, to) => pictures.rename(from, to),
+);
+function showOthers(fresh = false) {
+  typed.show(fresh);
   pictures.show();
 }
-others.addEventListener('input', showOthers);
+others.addEventListener('input', () => showOthers());
 
 // ---- Sports ----
 
@@ -148,6 +139,39 @@ function showSports() {
 }
 get('sports').addEventListener('change', showSports);
 const recommended = rides(get('rides'));
+
+/** The equipment of every other sport. Its hidden field has the names, as the answer is kept in words. */
+const equipment = OTHERS.map(({ id }) => {
+  const field = get<HTMLInputElement>(`o-${id}-equipment`);
+  const others = get<HTMLInputElement>(`o-${id}-others`);
+  /** Two sports can have the same thing. */
+  const key = (name: string) => `${id}: ${name}`;
+  const write = () => {
+    typed.show();
+    field.value = [...new Set([...tiles.chosen(), ...typed.names()])].join(', ');
+    pictures.show();
+  };
+  const tiles = picker(get(`${id}-tiles`), write, (name) => [pictures.row(name, id, key(name))]);
+  const typed = typedNames(
+    others,
+    get(`${id}-typed`),
+    (name) => tiles.chosen().includes(name),
+    (name) => pictures.row(name, id, key(name)),
+    (from, to) => pictures.rename(key(from), key(to), to),
+  );
+  others.addEventListener('input', write);
+  return {
+    id,
+    keys: () => [...tiles.chosen(), ...typed.names()].map(key),
+    /** After the field is filled in. */
+    start() {
+      tiles.close();
+      fill(tiles, others, field.value);
+      typed.show(true);
+      write();
+    },
+  };
+});
 
 // ---- "About it" ----
 
@@ -177,8 +201,9 @@ const pictures = photos(
   () => {
     const now = sports();
     return [
-      ...(now.includes('cycling') ? [...handcycles.chosen(), ...otherNames()] : []),
+      ...(now.includes('cycling') ? [...handcycles.chosen(), ...typed.names()] : []),
       ...OTHERS.filter(({ id }) => now.includes(id)).map(({ name }) => name),
+      ...equipment.filter(({ id }) => now.includes(id)).flatMap(({ keys }) => keys()),
     ];
   },
   inText,
@@ -208,8 +233,8 @@ function start(
   if (kind === 'Organization') {
     asks.start(subject.handcycles);
     handcycles.choose(subject.handcycles);
-    typed = [];
-    showOthers();
+    showOthers(true);
+    for (const one of equipment) one.start();
     for (const box of sportBoxes) box.checked = known.sports?.includes(box.value) ?? false;
     showSports();
     recommended.start(known.rides);
