@@ -311,6 +311,9 @@ const sentText = (id: string): [values: Values, known: { markdown?: string[] }] 
   return about ? [{ description: about }, { markdown: ['description'] }] : [{}, {}];
 };
 
+/** What the wiki's page calls the handcycles they have, by their names here: a photo is shown with the one it names. */
+const onItsPage = new Map<string, string>();
+
 /** The one asked for last, in case an earlier one's details come after it. */
 let wantedId = '';
 
@@ -330,6 +333,15 @@ async function editOrganization(id: string, name = KNOWN.get(id)?.name ?? '') {
 
 function fillIn(id: string, organization: Known | undefined, now: FromWiki | undefined) {
   const { listed, others } = organization ? handcyclesOf(organization) : { listed: [], others: [] };
+  onItsPage.clear();
+  for (const [name, page] of now?.cycles ?? []) {
+    // Of some it has only the maker, or a name that has no tile.
+    const known = onWikiAs(page) ?? handcyclesOf({ name: '', type: 'program', handcycles: [name] }).listed[0];
+    const tile = known && handcycles.values().includes(known) ? known : undefined;
+    if (tile) listed.push(tile);
+    else if (!others.includes(name)) others.push(name);
+    if (tile && !onItsPage.has(tile)) onItsPage.set(tile, name);
+  }
   /** What earlier answers said that the map has no place for. */
   const earlier = (answered as Record<string, Answered>)[id];
   const type = organization?.type;
@@ -389,6 +401,7 @@ function fillIn(id: string, organization: Known | undefined, now: FromWiki | und
 
 function newOrganization(name: string, say = 'A new organization. Fill in what you know.') {
   wantedId = '';
+  onItsPage.clear();
   getting.hidden = true;
   which.value = name;
   start('Organization', { handcycles: [] }, {}, say);
@@ -590,8 +603,9 @@ async function post(endpoint: string, update: Update) {
 
 /** Some photos, as they are sent. */
 function sending(photos: Photo[]) {
+  const theirs = about() === 'Organization';
   const shown = photos.map(({ of, description, id, sport, about, in: text }) => ({
-    of,
+    of: theirs && !sport ? (onItsPage.get(of) ?? of) : of,
     description,
     id,
     ...(sport ? { sport } : {}),

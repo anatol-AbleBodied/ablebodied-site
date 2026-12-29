@@ -31,5 +31,6 @@ const { id, many = false, label, what, placeholder, none, sections } = Astro.pro
     </div>
     {many && <div class="foot"><button type="button" class="done">Done</button></div>}
   </div>
+  {many && <p class="theirs">These pictures are only examples. Please add photos of the actual ones there.</p>}
   {many && <ul class="chosen" aria-label={`Chosen ${what}`} />}
 </div>
