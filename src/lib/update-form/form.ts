@@ -19,6 +19,7 @@ import { picker } from './picker';
 import { type Ride, rides } from './rides';
 import { type FromWiki, type Listings, detailsFor, listings as fromWiki, names as wikiNames } from './wiki';
 import { OTHERS, SPORTS } from './sports';
+import { texts } from './texts';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type About = 'Organization' | 'Handcycle' | 'Item' | 'Grant' | 'Camp';
@@ -49,6 +50,8 @@ interface Update {
   bySport?: Record<string, { equipment: string; link: string; notes: string }>;
   /** "About it" was written in the text editor, as Markdown. */
   aboutIsMarkdown?: true;
+  /** What was: the names of the changes, and "Note". */
+  markdown?: string[];
   note: string;
   /** Their name with their affiliation, as the sheet has no column for that. */
   by: string;
@@ -169,6 +172,7 @@ function showSports() {
   sportsField.value = SPORTS.filter(({ id }) => now.includes(id)).map(({ name }) => name).join(', ');
   for (const { id } of SPORTS) partOf(id).hidden = !now.includes(id);
   pictures.show();
+  written.show();
 }
 get('sports').addEventListener('change', showSports);
 const recommended = rides(get('rides'));
@@ -206,29 +210,9 @@ const equipment = OTHERS.map(({ id }) => {
   };
 });
 
-// ---- "About it" ----
+// ---- The texts with an editor, and photos ----
 
-const aboutField = get<HTMLTextAreaElement>('o-about');
-/** The pictures in it, with their descriptions. */
-const inText = () =>
-  new Map([...aboutField.value.matchAll(/!\[([^\]]*)\]\(photo:([\w-]+)\)/g)].map(([, text = '', id = '']) => [id, text]));
-let written = false;
-let editor: Promise<{ load(markdown: boolean): void } | undefined> | undefined;
-/** Loads the text editor once. Without it, on a poor connection, the plain field stays. */
-function editAbout(markdown: boolean) {
-  written = markdown;
-  editor ??= import('./editor')
-    .then(({ edit }) =>
-      edit(aboutField, { add: pictures.addToText, see: pictures.see }, () => {
-        written = true;
-        pictures.show();
-      }),
-    )
-    .catch(() => undefined);
-  const subject = subjects.Organization;
-  editor.then((one) => subject === subjects.Organization && one?.load(written));
-}
-
+const written = texts(form, () => pictures);
 const pictures = photos(
   get('photos'),
   () => {
@@ -239,10 +223,11 @@ const pictures = photos(
       ...equipment.filter(({ id }) => now.includes(id)).flatMap(({ keys }) => keys()),
     ];
   },
-  inText,
+  (all) => written.pictures(all),
 );
 for (const { id, name } of OTHERS) partOf(id).append(pictures.row(name, id));
 const mayUse = get<HTMLInputElement>('may-use');
+const note = get<HTMLTextAreaElement>('note');
 const fieldsOf = (kind: About) => [...parts[kind].querySelectorAll<Field>('[data-label][name]')];
 const valueOf = (field: Field) =>
   field instanceof HTMLInputElement && field.type === 'checkbox' ? field.checked : field.value.trim();
@@ -253,7 +238,7 @@ function start(
   subject: Omit<Subject, 'before'>,
   values: Values,
   say: string,
-  known: { sports?: string[]; rides?: Ride[]; markdown?: boolean } = {},
+  known: { sports?: string[]; rides?: Ride[]; markdown?: string[] } = {},
 ) {
   for (const field of fieldsOf(kind)) {
     const value = values[field.name] ?? '';
@@ -261,6 +246,9 @@ function start(
     else field.value = String(value);
     field.removeAttribute('aria-invalid');
   }
+  for (const field of fieldsOf(kind))
+    if (field instanceof HTMLTextAreaElement && field.dataset.rich !== undefined)
+      written.start(field, known.markdown?.includes(field.name));
   // Photos are of the one they were added for.
   pictures.clear();
   if (kind === 'Organization') {
@@ -274,7 +262,6 @@ function start(
   }
   const before = Object.fromEntries(fieldsOf(kind).map((field) => [field.name, valueOf(field)]));
   subjects[kind] = { ...subject, before };
-  if (kind === 'Organization') editAbout(known.markdown ?? false);
   const found = parts[kind].querySelector('.found');
   if (found) {
     found.textContent = say;
@@ -295,6 +282,7 @@ function show() {
   for (const section of form.querySelectorAll<HTMLElement>('[data-about]')) section.hidden = section.dataset.about !== ofForm();
   for (const [name, part] of Object.entries(parts)) part.hidden = name !== kind || !subjects[kind];
   finish.hidden = !subjects[kind];
+  written.show();
   // Nothing of a grant to show.
   get('photos').hidden = kind === 'Grant';
   if (photosAsked) return;
@@ -317,6 +305,11 @@ interface Answered {
   bySport?: Record<string, Partial<Record<'equipment' | 'link' | 'notes', string>>>;
   about?: string;
 }
+/** The text of a handcycle, equipment, grant or camp as it was sent, with its pictures: the wiki's data has only its words. */
+const sentText = (id: string): [values: Values, known: { markdown?: string[] }] => {
+  const about = (answered as Record<string, Answered>)[id]?.about;
+  return about ? [{ description: about }, { markdown: ['description'] }] : [{}, {}];
+};
 
 /** The one asked for last, in case an earlier one's details come after it. */
 let wantedId = '';
@@ -385,7 +378,11 @@ function fillIn(id: string, organization: Known | undefined, now: FromWiki | und
     {
       sports: earlier?.sports ?? sports ?? (!type || type === 'other' ? [] : ['cycling']),
       ...(earlier?.rides ? { rides: earlier.rides } : {}),
-      markdown: earlier?.about !== undefined,
+      // The job that applies the answers keeps these as Markdown.
+      markdown: [
+        ...(earlier?.about ? ['description'] : []),
+        ...Object.keys(earlier?.bySport ?? {}).map((sport) => `${sport}-notes`),
+      ],
     },
   );
 }
@@ -405,11 +402,13 @@ function editHandcycle(name: string) {
     const one = maker.handcycles.find((handcycle) => fullName(maker, handcycle) === name);
     if (!one) continue;
     const { id, wiki, name: model, about: description = '', picture: _, was: __, called: ___, ...details } = one;
+    const [text, known] = sentText(`handcycle-${id}`);
     start(
       'Handcycle',
       { id, wiki, handcycles: [] },
-      { ...details, maker: maker.name, model, description },
+      { ...details, maker: maker.name, model, description, ...text },
       CHANGE_WHAT_IS_WRONG,
+      known,
     );
     return true;
   }
@@ -438,7 +437,8 @@ const onWiki = (kind: string, id: string) => new URL(`/${kind}/${id}`, form.data
 
 function editItem({ id, values }: Listing) {
   equipmentIs = 'Item';
-  start('Item', { id: `item-${id}`, wiki: onWiki('item', id), handcycles: [] }, values, CHANGE_WHAT_IS_WRONG);
+  const [text, known] = sentText(`item-${id}`);
+  start('Item', { id: `item-${id}`, wiki: onWiki('item', id), handcycles: [] }, { ...values, ...text }, CHANGE_WHAT_IS_WRONG, known);
 }
 
 async function editThing(name: string) {
@@ -464,8 +464,9 @@ const grants = get('grants');
 function editFunder({ id, values, grants: given }: Funder) {
   funder.value = values.name ?? '';
   grants.replaceChildren();
-  const all = Object.assign({}, values, ...given.map((grant) => addGrant(grants, grant)));
-  start('Grant', { id: `GRANT-${id}`, wiki: onWiki('grant', id), handcycles: [] }, all, CHANGE_WHAT_IS_WRONG);
+  const [text, known] = sentText(`GRANT-${id}`);
+  const all = Object.assign({}, values, text, ...given.map((grant) => addGrant(grants, grant)));
+  start('Grant', { id: `GRANT-${id}`, wiki: onWiki('grant', id), handcycles: [] }, all, CHANGE_WHAT_IS_WRONG, known);
 }
 
 function newFunder(name: string) {
@@ -505,7 +506,8 @@ function startCamp(id: string | undefined, values: Values, say: string, wiki?: s
   // Some names have a comma in them, so they are looked for, not split.
   const now = String(values.sports ?? '');
   for (const box of campSports) box.checked = now.includes(box.value);
-  start('Camp', { ...(id ? { id } : {}), ...(wiki ? { wiki } : {}), handcycles: [] }, values, say);
+  const [text, known] = sentText(id ?? '');
+  start('Camp', { ...(id ? { id } : {}), ...(wiki ? { wiki } : {}), handcycles: [] }, { ...values, ...text }, say, known);
   campDays[1].min = campDays[0].value;
 }
 get('camp-sports').addEventListener('change', () => {
@@ -588,14 +590,14 @@ async function post(endpoint: string, update: Update) {
 
 /** Some photos, as they are sent. */
 function sending(photos: Photo[]) {
-  const shown = photos.map(({ of, description, id, sport, about }) => ({
+  const shown = photos.map(({ of, description, id, sport, about, in: text }) => ({
     of,
     description,
     id,
     ...(sport ? { sport } : {}),
-    ...(about ? { about } : {}),
+    ...(about ? { about, in: text } : {}),
   }));
-  const lines = shown.map(({ of, description, about }) => [about ? 'In “About it”' : of, description].filter(Boolean).join(': '));
+  const lines = shown.map(({ of, description, in: text }) => [text ? `In “${text}”` : of, description].filter(Boolean).join(': '));
   const photosOf = new Set(lines).size > 1 ? lines.map((line) => line || '(not said)').join('\n') : (lines[0] ?? '');
   return { photos, shown, photosOf };
 }
@@ -623,6 +625,7 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
     Grant: () => value('g-name'),
     Camp: () => value('c-name'),
   }[kind]();
+  const markdown = written.markdown().map((field) => field.dataset.label ?? '');
   const sentId = id ?? { Organization: undefined, Handcycle: undefined, Item: 'item-NEW', Grant: 'GRANT-NEW', Camp: 'CAMP-NEW' }[kind];
   return {
     about: kind === 'Handcycle' || kind === 'Item' ? 'Handcycle' : 'Organization',
@@ -646,11 +649,12 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
               { equipment: value(`o-${id}-equipment`), link: value(`o-${id}-link`), notes: value(`o-${id}-notes`) },
             ]),
           ),
-          ...(written ? { aboutIsMarkdown: true as const } : {}),
+          ...(markdown.includes('About') ? { aboutIsMarkdown: true as const } : {}),
         }
       : {}),
+    ...(markdown.length ? { markdown } : {}),
     ...(added.length ? { ...sending(added), mayUse: mayUse.checked, credit: value('credit') } : {}),
-    note: value('note'),
+    note: note.value.trim(),
     by: `${value('by')} (${affiliation.value === 'None' ? 'no affiliation' : affiliated()})`,
     affiliation: affiliated(),
     email: value('email'),
@@ -752,7 +756,7 @@ form.addEventListener('submit', async (event) => {
       wrong,
     );
   }
-  const added = kind === 'Grant' ? [] : await pictures.chosen();
+  const added = (await pictures.chosen()).filter(({ about }) => about || kind !== 'Grant');
   if (added.length && !mayUse.checked)
     return complain('Please tick the box that says we may show the photos, or take the photos out.', mayUse);
   const update = collect(kind, subject, added);
@@ -787,7 +791,8 @@ form.addEventListener('submit', async (event) => {
     finished('Thank you!', photosAsked
         ? 'We got your photos and will check them soon.'
         : `We got your update about ${update.name} and will check it soon.`);
-    get<HTMLTextAreaElement>('note').value = '';
+    note.value = '';
+    written.start(note);
     pictures.clear();
     if (photosAsked) {
       pictures.of(photosAsked.item, photosAsked.sport);
