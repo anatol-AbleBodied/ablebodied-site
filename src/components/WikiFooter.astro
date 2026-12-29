@@ -1,0 +1,35 @@
+---
+import { SITE } from '../lib/site';
+
+/** The foot of wiki.ablebodied.org, as WikiHeader.astro is its top. */
+---
+
+<footer>
+  <a href={`${SITE.wiki}/`}>Back to the wiki</a>
+  <a href={`${SITE.wiki}/sport/cycling`}>Cycling guide</a>
+  <a href="/">About Able Bodied</a>
+  <a href="/privacy-policy/">Privacy policy</a>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    padding: 20px max(24px, 50% - 584px);
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 639px) {
+    footer {
+      padding-inline: 16px;
+    }
+  }
+</style>

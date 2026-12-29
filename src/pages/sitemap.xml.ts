@@ -11,7 +11,6 @@ const PAGES = [
   '/reserve/',
   '/fundraiser/',
   '/handcycle-map/',
-  '/update/',
   '/virtual/',
   '/order-now/',
   '/go49ers/',

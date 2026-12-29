@@ -104,6 +104,7 @@ const campDetails: Field[] = [
 ---
 
 <Base
+  wiki="/update"
   title="Update the wiki and map"
   description="Add or correct an adaptive sports organization, a piece of equipment, a grant or a camp on the Able Bodied Wiki and map."
 >
@@ -372,12 +373,18 @@ const campDetails: Field[] = [
 <style is:global>
   /* Global: chips and suggestions are made by src/lib/update-form/. */
   .page {
-    width: min(100% - 32px, 820px);
+    width: min(100% - 48px, 1168px);
     margin: 32px auto 64px;
     font: 1rem/1.5 var(--roboto);
 
+    > * {
+      max-width: 820px;
+    }
     [hidden] {
       display: none !important;
+    }
+    h1 {
+      font-size: 2.5rem;
     }
     h2 {
       margin: 32px 0 8px;
@@ -507,7 +514,7 @@ const campDetails: Field[] = [
     .kinds label:has(:checked),
     .offers label:has(:checked) {
       border-color: var(--link);
-      background: #eaf4fb;
+      background: #e6ebf3;
     }
 
     /* Opened by a link that asks for photos of one thing. */
@@ -538,7 +545,7 @@ const campDetails: Field[] = [
       display: none;
     }
     .add:hover {
-      background: #eaf4fb;
+      background: #e6ebf3;
     }
     .add:focus-within {
       outline: 3px solid #e8a317;
@@ -653,7 +660,7 @@ const campDetails: Field[] = [
     }
     [role='listbox'] li:hover,
     [role='listbox'] [aria-selected='true'] {
-      background: #eaf4fb;
+      background: #e6ebf3;
     }
     [role='listbox'] .new {
       color: var(--link);
@@ -768,7 +775,7 @@ const campDetails: Field[] = [
     }
     .tile:has(:checked) {
       border-color: var(--link);
-      background: #eaf4fb;
+      background: #e6ebf3;
       box-shadow: 0 0 0 1px var(--link);
     }
     .tile:has(:focus-visible) {
@@ -976,7 +983,7 @@ const campDetails: Field[] = [
       background: #eef1f4;
     }
     .tools > [aria-pressed='true'] {
-      background: #d9ecf8;
+      background: #d5deea;
     }
     .tools > :focus-within {
       outline: 3px solid #e8a317;
@@ -1086,6 +1093,15 @@ const campDetails: Field[] = [
     }
   }
 
+  @media (max-width: 639px) {
+    .page {
+      width: calc(100% - 32px);
+      margin-top: 24px;
+    }
+    .page h1 {
+      font-size: 2rem;
+    }
+  }
   @media (max-width: 599px) {
     .page .fields {
       grid-template-columns: 1fr;

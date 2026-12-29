@@ -3,6 +3,8 @@ import '@fontsource-variable/roboto/index.css';
 import '../styles/global.css';
 import { SITE } from '../lib/site';
 import Social from '../components/Social.astro';
+import WikiFooter from '../components/WikiFooter.astro';
+import WikiHeader from '../components/WikiHeader.astro';
 
 interface Props {
   title?: string;
@@ -10,11 +12,14 @@ interface Props {
   /** An uploaded photo to show when the page is shared. */
   image?: string;
   type?: 'website' | 'article';
+  /** A page of the wiki, by its path there: with the wiki's header, footer, fonts and colors. */
+  wiki?: string;
 }
 
-const { title, description = SITE.description, image = SITE.shareImage, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title} – ${SITE.name}` : `${SITE.name} – ${SITE.homeTitle}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description = SITE.description, image = SITE.shareImage, type = 'website', wiki } = Astro.props;
+const siteName = wiki ? 'Able Bodied Wiki' : SITE.name;
+const fullTitle = title ? `${title} – ${siteName}` : `${SITE.name} – ${SITE.homeTitle}`;
+const canonical = wiki ? new URL(wiki, SITE.wiki) : new URL(Astro.url.pathname, Astro.site);
 const shareImage = new URL(image, Astro.site);
 const year = new Date().getFullYear();
 
@@ -32,12 +37,20 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {wiki && (
+      <script is:inline define:vars={{ canonical: canonical.href }}>
+        // The wiki shows this page at an address of its own, where cloudflare/wiki/worker.ts in the
+        // TheSciClub repository fetches it from here.
+        if (/^(www\.)?ablebodied\.org$/.test(location.hostname))
+          location.replace(canonical + location.search + location.hash);
+      </script>
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title ?? SITE.name} />
     <meta property="og:description" content={description} />
@@ -47,19 +60,46 @@ const nav = [
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <slot name="head" />
     <!-- Google Analytics: the same Google tag WordPress Site Kit used, so the stats carry on. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NNXJQHK"></script>
-    <script is:inline>
+    {!wiki && <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NNXJQHK"></script>}
+    {!wiki && <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag('js', new Date());
       gtag('config', 'GT-NNXJQHK');
-    </script>
+    </script>}
+    {wiki && (
+      <script is:inline>
+        // Counted as the wiki counts its own pages (wiki/analytics.ts there): in Europe only after a yes,
+        // which the wiki asks for and keeps.
+        (() => {
+          if (location.hostname !== 'wiki.ablebodied.org') return;
+          const asks =
+            /^(?:Europe\/|Arctic\/|Atlantic\/(?:Azores|Canary|Faeroe|Faroe|Jan_Mayen|Madeira|Reykjavik)$|Asia\/(?:Famagusta|Nicosia)$|Africa\/Ceuta$)/;
+          const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          let answer = null;
+          try {
+            answer = localStorage.getItem('wiki-count-visits');
+          } catch {}
+          if ((!zone || asks.test(zone)) && answer !== 'yes') return;
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', 'G-PNJ7M6LKPH', { allow_google_signals: false, allow_ad_personalization_signals: false });
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-PNJ7M6LKPH';
+          document.head.append(script);
+        })();
+      </script>
+    )}
   </head>
-  <body>
+  <body class:list={{ wiki: Boolean(wiki) }}>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
+    {wiki ? <WikiHeader /> : <header class="site-header">
       <div class="bar">
         <a href="/" class="brand" rel="home">
           <img src="/logo.jpg" alt={`${SITE.name} home`} width="180" height="62" />
@@ -73,13 +113,13 @@ const nav = [
           </nav>
         </details>
       </div>
-    </header>
+    </header>}
 
     <main id="main">
       <slot />
     </main>
 
-    <footer class="site-footer">
+    {wiki ? <WikiFooter /> : <footer class="site-footer">
       <div class="wrap">
         <div class="boxes">
           <div><h5>E-mail Us</h5><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
@@ -95,7 +135,7 @@ const nav = [
         </div>
       </div>
       <p class="copyright">Copyright © {year} {SITE.name}</p>
-    </footer>
+    </footer>}
   </body>
 </html>
 
