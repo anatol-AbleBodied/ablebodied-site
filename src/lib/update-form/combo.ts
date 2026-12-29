@@ -8,6 +8,9 @@ export interface Entry {
   choose(): void;
 }
 
+/** Shown at once: thousands would make typing slow. */
+const MOST = 100;
+
 export function combo(
   field: HTMLInputElement,
   list: HTMLUListElement,
@@ -57,8 +60,14 @@ export function combo(
   function suggest(typed = field.value.trim()) {
     const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
     list.replaceChildren();
-    for (const { name, small, find, choose } of entries())
-      if (words.every((word) => find.includes(word))) option(name, small, choose);
+    const found = entries().filter(({ find }) => words.every((word) => find.includes(word)));
+    for (const { name, small, choose } of found.slice(0, MOST)) option(name, small, choose);
+    if (found.length > MOST) {
+      const rest = document.createElement('li');
+      rest.className = 'rest';
+      rest.textContent = `${(found.length - MOST).toLocaleString('en-US')} more. Type a name or city to find yours.`;
+      list.append(rest);
+    }
     option(typed ? `Add “${typed}” as a new one` : 'Add one that isn’t listed', '', () => add(typed)).classList.add('new');
     list.hidden = false;
     list.scrollTop = 0;
