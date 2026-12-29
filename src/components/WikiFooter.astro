@@ -1,14 +1,20 @@
 ---
+import { siFacebook, siInstagram, siTiktok, siYoutube } from 'simple-icons';
 import { SITE } from '../lib/site';
 
 /** The foot of wiki.ablebodied.org (wiki/shell.tsx in Alfredx48/TheSciClub), as WikiHeader.astro is its top. */
+const logos: Record<string, string> = {
+  YouTube: siYoutube.path,
+  Facebook: siFacebook.path,
+  Instagram: siInstagram.path,
+  TikTok: siTiktok.path,
+};
 ---
 
 <footer>
   <div class="links">
     <a href={`${SITE.wiki}/`}>Back to the wiki</a>
-    <a href={`${SITE.wiki}/sport/cycling`}>Cycling guide</a>
-    <a href="/">About Able Bodied</a>
+    <a href={`${SITE.wiki}/#sports`}>All sport guides</a>
   </div>
   <div class="about">
     <p>
@@ -18,9 +24,18 @@ import { SITE } from '../lib/site';
     <p>Mailing address: {SITE.mailingAddress.join(', ')}</p>
     <p>Lessons in San Jose and Sebastopol, California, by appointment only</p>
     <div class="links">
+      <a href="/">About Able Bodied</a>
+      <a href={`mailto:${SITE.email}`}>Email us</a>
       <a href="/privacy-policy/">Privacy policy</a>
-      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      {SITE.social.map(({ label, href }) => <a href={href}>{label}</a>)}
+      <ul>
+        {SITE.social.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-label={label} title={label}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={logos[label]} /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </footer>
@@ -56,6 +71,21 @@ import { SITE } from '../lib/site';
     min-height: 44px;
     font-weight: 700;
     text-underline-offset: 4px;
+  }
+  ul {
+    display: flex;
+    margin: 0 -10px;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    justify-content: center;
+    width: 44px;
+  }
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
   }
   @media (max-width: 639px) {
     footer {
