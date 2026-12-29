@@ -10,6 +10,8 @@ export interface Field {
   hint?: string;
   /** Lines of text, this many to start with. */
   rows?: number;
+  /** With the text editor, src/lib/update-form/editor.ts. */
+  rich?: true;
   /** Suggestions: other text is allowed. */
   list?: string[];
   /** Only these. */
@@ -42,7 +44,7 @@ const same = {
       {field.options.map((option) => <option>{option}</option>)}
     </select>
   ) : field.rows ? (
-    <textarea {...same} rows={field.rows} />
+    <textarea {...same} rows={field.rows} data-rich={field.rich} />
   ) : (
     <input {...same} type={field.type ?? 'text'} required={field.required} list={field.list && `${id}-list`} />
   )}

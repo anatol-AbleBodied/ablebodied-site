@@ -15,8 +15,10 @@ export interface Photo {
   id: string;
   /** Added in another sport's part. */
   sport?: string;
-  /** It stands in the text of "About it". */
+  /** It stands in a text, and is shown only there. */
   about?: true;
+  /** Which text, by its name in the form. */
+  in?: string;
 }
 
 /** Drawing it again makes any kind a JPEG, turns it upright, and leaves out where it was taken. */
@@ -44,7 +46,7 @@ async function smaller(file: Blob): Promise<Pick<Photo, 'data' | 'width' | 'heig
 
 /** One that was chosen, and the key of what it was added beside, or '' for the "Photos" part, or IN_TEXT. */
 type Chosen = Photo & { at: string };
-const IN_TEXT = 'About it';
+const IN_TEXT = 'In a text';
 /** Where photos are added and shown. */
 interface Place {
   /** A paste while the focus is in here is for this one. */
@@ -56,11 +58,11 @@ interface Place {
 
 /**
  * Runs the "Photos" part of src/pages/update.astro, and "Add photos" beside each handcycle.
- * `beside` gives the keys of those that have one now, `inText` the ids and descriptions of
- * the pictures that are in the text of "About it".
+ * `beside` gives the keys of those that have one now, `inText` the pictures that stand in
+ * the texts that are shown, or in any, by their ids.
  */
-export function photos(part: HTMLElement, beside: () => string[], inText: () => Map<string, string>) {
-  const rest = part.querySelector('.with-photos') as HTMLElement;
+export function photos(part: HTMLElement, beside: () => string[], inText: (all?: boolean) => Map<string, { description: string; in: string }>) {
+  const rest = document.querySelector('.with-photos') as HTMLElement;
   const own: Place = {
     around: part,
     input: part.querySelector('input[type="file"]') as HTMLInputElement,
@@ -263,9 +265,9 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
     chosen: async (): Promise<Photo[]> => {
       await reading;
       const text = inText();
-      return kept().map((photo) => (photo.about ? { ...photo, description: text.get(photo.id) ?? '' } : photo));
+      return kept().map((photo) => (photo.about ? { ...photo, ...text.get(photo.id) } : photo));
     },
-    /** For the text of "About it". */
+    /** For one of the texts. */
     addToText: (files: File[], say: (text: string) => void) => queue(files, IN_TEXT, say),
     see(id: string) {
       const photo = chosen.find((one) => one.id === id);
@@ -280,9 +282,11 @@ export function photos(part: HTMLElement, beside: () => string[], inText: () => 
     of(item: string, sport?: string) {
       usual = { of: item, ...(sport ? { sport } : {}) };
     },
+    /** Except those in the note, which is not of one thing. */
     clear() {
       round += 1;
-      chosen = [];
+      const text = inText(true);
+      chosen = chosen.filter(({ at, id }) => at === IN_TEXT && text.has(id));
       usual = { of: '' };
       own.says.textContent = '';
       for (const field of rest.querySelectorAll('input')) {

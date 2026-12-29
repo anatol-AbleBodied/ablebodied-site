@@ -30,8 +30,8 @@ const organization: Field[] = [
   { name: 'country', label: 'Country' },
   { name: 'prices', label: 'Prices', rows: 3, hint: 'Of lessons, rentals and membership' },
   { name: 'hours', label: 'Hours', rows: 3 },
-  { name: 'lodging', label: 'Accessible places to stay nearby', rows: 3 },
-  { name: 'other', label: 'Other useful information', wide: true, rows: 3 },
+  { name: 'lodging', label: 'Accessible places to stay nearby', wide: true, rows: 3, rich: true },
+  { name: 'other', label: 'Other useful information', wide: true, rows: 3, rich: true },
   { name: 'social', label: 'Social media links', wide: true, rows: 3, hint: 'One on each line' },
 ];
 const cycling: Field[] = [
@@ -40,7 +40,7 @@ const cycling: Field[] = [
 ];
 const ofSport = (id: string, sport: string): Field[] => [
   { name: `${id}-link`, called: `${sport}: page`, label: 'Its page on their website', type: 'url', wide: true },
-  { name: `${id}-notes`, called: `${sport}: notes`, label: 'Anything people should know?', wide: true, rows: 2 },
+  { name: `${id}-notes`, called: `${sport}: notes`, label: 'Anything people should know?', wide: true, rows: 2, rich: true },
 ];
 const handcycle: Field[] = [
   { name: 'maker', label: 'Manufacturer', list: MAKERS.map((maker) => maker.name), required: true },
@@ -72,7 +72,7 @@ const item: Field[] = [
   { name: 'weight', label: 'Weight' },
   { name: 'maxRider', label: 'Max rider weight' },
   { name: 'specs', label: 'Sizes and other details', wide: true, rows: 4, hint: 'One on each line, such as Width: 28 in' },
-  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 4 },
+  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 4, rich: true },
 ];
 const funder: Field[] = [
   { name: 'name', label: 'Name of the organization', wide: true, required: true },
@@ -80,7 +80,7 @@ const funder: Field[] = [
   { name: 'publicEmail', label: 'Public e-mail', type: 'email' },
   { name: 'phone', label: 'Phone', type: 'tel' },
   { name: 'place', label: 'Where it is, or the area it helps' },
-  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 3 },
+  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 3, rich: true },
   { name: 'tips', label: 'Good to know', wide: true, rows: 3, hint: 'Advice for people who apply' },
 ];
 const camp: Field[] = [
@@ -99,7 +99,7 @@ const campDetails: Field[] = [
   { name: 'apply', label: 'How to sign up', wide: true, hint: 'With the last day, or that it is full' },
   { name: 'link', label: 'Page to sign up on', type: 'url' },
   { name: 'page', label: 'Page to read more on', type: 'url' },
-  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 4 },
+  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 4, rich: true },
 ];
 ---
 
@@ -208,9 +208,8 @@ const campDetails: Field[] = [
           <div class="fields">
             {organization.map((field) => <FormField field={field} prefix="o" />)}
             <div class="field wide" id="about">
-              <label for="o-about" id="o-about-label">About it</label>
-              {/* src/lib/update-form/editor.ts puts a text editor in its place. */}
-              <textarea id="o-about" name="description" data-label="About" rows="5"></textarea>
+              <label for="o-about">About it</label>
+              <textarea id="o-about" name="description" data-label="About" rows="5" data-rich></textarea>
             </div>
           </div>
         </div>
@@ -245,7 +244,7 @@ const campDetails: Field[] = [
             {handcycle.map((field) => <FormField field={field} prefix="h" none="Not listed" />)}
             <div class="field wide">
               <label for="h-about">About it</label>
-              <textarea id="h-about" name="description" data-label="About" rows="5"></textarea>
+              <textarea id="h-about" name="description" data-label="About" rows="5" data-rich></textarea>
             </div>
           </div>
         </div>
@@ -311,24 +310,24 @@ const campDetails: Field[] = [
           <button type="button" class="add paste">Paste a photo</button>
           <p class="says" role="status"></p>
           <ul class="photo-list" aria-label="Photos to send"></ul>
-          <div class="with-photos" hidden>
-            <label class="agree">
-              <input type="checkbox" id="may-use" />
-              <span>
-                These photos are mine, or I have permission to share them. The people in them agreed too (a parent or
-                guardian for anyone under 18). Able Bodied may show them on its wiki and websites.
-              </span>
-            </label>
-            <div class="field">
-              <label for="credit">Who should we credit?</label>
-              <input id="credit" type="text" aria-describedby="credit-hint" />
-              <small id="credit-hint">Optional. We show it with the photos, such as the photographer or your organization.</small>
-            </div>
+        </div>
+        <div class="with-photos" hidden>
+          <label class="agree">
+            <input type="checkbox" id="may-use" />
+            <span>
+              These photos are mine, or I have permission to share them. The people in them agreed too (a parent or
+              guardian for anyone under 18). Able Bodied may show them on its wiki and websites.
+            </span>
+          </label>
+          <div class="field">
+            <label for="credit">Who should we credit?</label>
+            <input id="credit" type="text" aria-describedby="credit-hint" />
+            <small id="credit-hint">Optional. We show it with the photos, such as the photographer or your organization.</small>
           </div>
         </div>
         <div class="field">
           <label for="note">Anything else we should know?</label>
-          <textarea id="note" rows="3"></textarea>
+          <textarea id="note" data-label="Note" rows="3" data-rich></textarea>
         </div>
         <h2>About you</h2>
         <p>So we can check with you if something isn’t clear. We don’t publish it. <a href="/privacy-policy/" target="_blank">Privacy policy</a></p>
@@ -617,7 +616,7 @@ const campDetails: Field[] = [
       line-height: 1;
       cursor: pointer;
     }
-    #photos .agree {
+    .agree {
       display: flex;
       gap: 12px;
       margin-bottom: 20px;
@@ -969,81 +968,134 @@ const campDetails: Field[] = [
     #rides li button {
       grid-area: remove;
     }
+    /* The text editor, as the one in The SCI Club's app */
     .editor {
       border: 1px solid #858b95;
-      border-radius: 8px;
+      border-radius: 12px;
       background: #fff;
+      overflow: hidden;
     }
-    .editor:has(.ProseMirror:focus) {
-      outline: 3px solid #e8a317;
-      outline-offset: 2px;
+    .editor:has(.ProseMirror:focus, .raw:focus) {
+      border-color: var(--link);
+      box-shadow: 0 0 0 1px var(--link);
     }
-    .tools {
+    .tools,
+    .below {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
-      padding: 6px;
+      padding: 2px 4px;
       border-bottom: 1px solid #d5dae1;
     }
-    .tools > *,
+    .below {
+      gap: 4px;
+      border-width: 1px 0 0;
+    }
+    .tools button,
+    .below button,
     .asking button {
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       min-width: 44px;
       min-height: 44px;
       padding: 4px 10px;
       border: 0;
-      border-radius: 6px;
+      border-radius: 10px;
       background: none;
       color: var(--dark);
       font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .tools > :hover {
+    /* One row on a phone too. */
+    .tools {
+      flex-wrap: nowrap;
+    }
+    .tools button {
+      flex: 0 1 44px;
+      min-width: 30px;
+      padding: 0;
+    }
+    .tools .markdown {
+      margin-left: auto;
+    }
+    .editor button:hover {
       background: #eef1f4;
     }
-    .tools > [aria-pressed='true'] {
+    .editor button[aria-pressed='true'] {
       background: #d5deea;
     }
-    .tools > :focus-within {
-      outline: 3px solid #e8a317;
+    .tools .markdown[aria-pressed='true'] {
+      background: var(--dark);
+      color: #fff;
     }
-    .tools input {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
+    .editor button:focus-visible {
+      outline: 3px solid #e8a317;
+      outline-offset: -3px;
     }
     .asking {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       padding: 6px;
       border-bottom: 1px solid #d5dae1;
+      background: #f1f4f8;
     }
     .asking input {
-      flex: 1;
+      flex: 1 1 12em;
       min-width: 0;
     }
     .asking button {
       color: var(--link);
-      font-weight: 500;
     }
     .editor .says {
       padding: 0 14px 10px;
     }
-    .ProseMirror {
-      min-height: 160px;
+    .ProseMirror,
+    .preview {
       padding: 12px 14px;
       color: var(--dark);
       overflow-wrap: anywhere;
       white-space: pre-wrap;
     }
+    .ProseMirror {
+      position: relative;
+      min-height: 120px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
     .ProseMirror:focus {
       outline: none;
     }
-    .ProseMirror :is(h2, h3) {
+    .empty .ProseMirror::before {
+      content: attr(aria-placeholder);
+      position: absolute;
+      color: #5b616b;
+      pointer-events: none;
+    }
+    .editor .raw {
+      min-height: 120px;
+      border: 0;
+      border-radius: 0;
+      outline: none;
+      font: 0.9375rem/1.5 ui-monospace, monospace;
+    }
+    .preview {
+      margin: 8px;
+      border: 1px dashed #858b95;
+      border-radius: 12px;
+    }
+    .preview .title {
+      margin-bottom: 8px;
+      color: #5b616b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    :is(.ProseMirror, .preview) :is(h2, h3) {
       margin: 16px 0 8px;
       font-size: 1.25rem;
     }
@@ -1053,23 +1105,43 @@ const campDetails: Field[] = [
     .ProseMirror > :first-child {
       margin-top: 0;
     }
-    .ProseMirror :is(ul, ol) {
+    :is(.ProseMirror, .preview) > :last-child {
+      margin-bottom: 0;
+    }
+    :is(.ProseMirror, .preview) :is(ul, ol) {
       margin: 0 0 12px;
       padding-left: 24px;
     }
-    .ProseMirror li > p {
+    :is(.ProseMirror, .preview) li > p {
       margin: 0 0 4px;
+    }
+    .editor blockquote {
+      margin: 0 0 12px;
+      padding-left: 16px;
+      border-left: 4px solid #d5dae1;
     }
     .editor figure {
       position: relative;
       width: min(100%, 360px);
       margin: 0 0 12px;
     }
+    .preview figure {
+      width: fit-content;
+      max-width: 100%;
+    }
     .editor figure :is(img, span) {
       display: block;
       width: 100%;
       margin-bottom: 8px;
       border-radius: 8px;
+    }
+    .preview figure img {
+      width: auto;
+      max-width: 100%;
+      max-height: 448px;
+    }
+    .editor figcaption {
+      font-size: 0.9375rem;
     }
     .editor figure span {
       padding: 32px 12px;
