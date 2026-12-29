@@ -1,6 +1,6 @@
 /**
  * Runs src/pages/update.astro. ?org=ORG-012, ?handcycle=bowhead-rx, ?item=Sit-ski (its name),
- * ?grant=kelly-brush or ?camp=stowe-monoski-camp opens it on that one, ?name=... on an organization that it doesn't know, with its ?org=... if it has one. With #photos
+ * ?grant=kelly-brush or ?camp=stowe-monoski-camp opens it on that one, ?name=... on an organization that the wiki doesn't have. With #photos
  * it starts there. ?org=ORG-012&item=Bowhead+RX asks only for photos of that one there.
  */
 import answered from '../../data/answers.json';
@@ -10,13 +10,14 @@ import details from '../../data/organization-details.json';
 import offered from '../../data/organization-sports.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
-import { MAKERS, fullName, handcyclesOf, isIt } from './catalog';
+import { MAKERS, fullName, handcyclesOf, isIt, onWikiAs } from './catalog';
 import { type Entry, combo } from './combo';
 import { fill, typedNames } from './equipment';
 import { addGrant } from './grants';
 import { MOST, type Photo, photos } from './photos';
 import { picker } from './picker';
 import { type Ride, rides } from './rides';
+import { type FromWiki, type Listings, detailsFor, listings as fromWiki, names as wikiNames } from './wiki';
 import { OTHERS, SPORTS } from './sports';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -61,6 +62,7 @@ const form = get<HTMLFormElement>('update');
 /** With the class only-photos it asks for nothing else. */
 const page = form.closest('.page') as HTMLElement;
 const which = get<HTMLInputElement>('which');
+const getting = get('getting');
 const finish = get('finish');
 const problem = get('problem');
 const send = get<HTMLButtonElement>('send');
@@ -94,13 +96,34 @@ const TYPES = {
 };
 /** On the map, or only on the wiki: then all that is known is here, and `type` can be another kind. */
 type Known = Omit<Organization, 'type'> & { type: keyof typeof TYPES; social?: string; prices?: string; page?: string };
-const ORGANIZATIONS = [...(organizations as Known[]), ...(more as Known[])]
-  .map((organization) => {
-    const { name, city, region, country } = organization;
-    const place = [city, region, country === 'USA' ? '' : country].filter(Boolean).join(', ');
-    return { organization, place, find: `${name} ${place}`.toLowerCase() };
-  })
-  .sort((a, b) => a.organization.name.localeCompare(b.organization.name));
+const entry = (name: string, small: string, find: string, choose: () => void): Entry => ({
+  name,
+  small,
+  find: `${name} ${small} ${find}`.toLowerCase(),
+  choose,
+});
+/** The map's, by id. The wiki has many more. */
+const KNOWN = new Map([...(organizations as Known[]), ...(more as Known[])].map((one) => [one.id, one]));
+const townOf = ({ city, region, country }: Known) =>
+  [city, region, country === 'USA' ? '' : country].filter(Boolean).join(', ');
+const toChoose = (all: [id: string, name: string, town: string][]) =>
+  all
+    .map(([id, name, town]) => entry(name, town, '', () => editOrganization(id, name)))
+    .sort((one, other) => one.name.localeCompare(other.name));
+/** Until the wiki's list has come, or without it, those of the map. */
+let choices = toChoose([...KNOWN.values()].map((one) => [one.id, one.name, townOf(one)]));
+let listing: Promise<void> | undefined;
+/** Every organization of the wiki, and the places of the map that it has under another's name. */
+const loadNames = () =>
+  (listing ??= wikiNames().then(
+    (all) => {
+      const there = new Set(all.map(([id]) => id));
+      const others = [...KNOWN.values()].filter(({ id }) => !there.has(id));
+      choices = toChoose([...all, ...others.map((one): [string, string, string] => [one.id, one.name, townOf(one)])]);
+      organizationList.refresh();
+    },
+    () => (listing = undefined),
+  ));
 
 const asks = asker({ eAssist: get<HTMLInputElement>('o-eAssist'), quads: get<HTMLInputElement>('o-quads') }, () =>
   handcycles.chosen(),
@@ -295,42 +318,72 @@ interface Answered {
   about?: string;
 }
 
-function editOrganization(organization: Known) {
-  const { listed, others } = handcyclesOf(organization);
-  const { id, name, wiki, type } = organization;
+/** The one asked for last, in case an earlier one's details come after it. */
+let wantedId = '';
+
+/** Fills in what the wiki says of it now, with what only the map knows. False: neither knows it. */
+async function editOrganization(id: string, name = KNOWN.get(id)?.name ?? '') {
+  wantedId = id;
+  which.value = name;
+  getting.hidden = false;
+  const now = await detailsFor(id).catch(() => undefined);
+  if (wantedId !== id) return true;
+  getting.hidden = true;
+  const known = KNOWN.get(id);
+  if (!now && !known) return false;
+  fillIn(id, known, now);
+  return true;
+}
+
+function fillIn(id: string, organization: Known | undefined, now: FromWiki | undefined) {
+  const { listed, others } = organization ? handcyclesOf(organization) : { listed: [], others: [] };
   /** What earlier answers said that the map has no place for. */
   const earlier = (answered as Record<string, Answered>)[id];
-  which.value = name;
+  const type = organization?.type;
+  const values: Values = {
+    ...(organization
+      ? {
+          social: organization.social ?? '',
+          prices: organization.prices ?? '',
+          page: organization.page ?? '',
+          ...(details as Record<string, Values>)[id],
+          name: organization.name,
+          website: organization.website ?? '',
+          phone: organization.phone ?? '',
+          street: organization.street ?? '',
+          city: organization.city ?? '',
+          region: organization.region ?? '',
+          country: organization.country ?? '',
+          description: [organization.cycling, organization.about].filter(Boolean).join('\n\n'),
+          others: others.join(', '),
+        }
+      : {}),
+    ...now?.values,
+    ...(type ? { type: TYPES[type] } : {}),
+    // The map's, which has asked them all.
+    ...(organization?.offers
+      ? Object.fromEntries(['lessons', 'rentals', 'events'].map((one) => [one, organization.offers?.includes(one as 'lessons') ?? false]))
+      : {}),
+    ...(earlier?.about ? { description: earlier.about } : {}),
+    ...Object.fromEntries(
+      Object.entries(earlier?.bySport ?? {}).flatMap(([sport, said]) =>
+        Object.entries(said).map(([field, value]) => [`${sport}-${field}`, value]),
+      ),
+    ),
+  };
+  which.value = String(values.name);
+  const sports = now?.sports.length ? now.sports : (offered as Record<string, string[]>)[id];
   start(
     'Organization',
-    { id, wiki, handcycles: listed },
     {
-      social: organization.social ?? '',
-      prices: organization.prices ?? '',
-      page: organization.page ?? '',
-      ...(details as Record<string, Values>)[id],
-      name,
-      type: TYPES[type],
-      website: organization.website ?? '',
-      phone: organization.phone ?? '',
-      street: organization.street ?? '',
-      city: organization.city ?? '',
-      region: organization.region ?? '',
-      country: organization.country ?? '',
-      description: earlier?.about ?? [organization.cycling, organization.about].filter(Boolean).join('\n\n'),
-      others: others.join(', '),
-      lessons: organization.offers?.includes('lessons') ?? false,
-      rentals: organization.offers?.includes('rentals') ?? false,
-      events: organization.offers?.includes('events') ?? false,
-      ...Object.fromEntries(
-        Object.entries(earlier?.bySport ?? {}).flatMap(([sport, said]) =>
-          Object.entries(said).map(([field, value]) => [`${sport}-${field}`, value]),
-        ),
-      ),
+      id,
+      wiki: now ? new URL(now.address, form.dataset.wiki).href : organization?.wiki,
+      handcycles: [...new Set([...listed, ...(now?.handcycles.flatMap((slug) => onWikiAs(slug) ?? []) ?? [])])],
     },
+    values,
     CHANGE_WHAT_IS_WRONG,
     {
-      sports: earlier?.sports ?? (offered as Record<string, string[]>)[id] ?? (type === 'other' ? [] : ['cycling']),
+      sports: earlier?.sports ?? sports ?? (!type || type === 'other' ? [] : ['cycling']),
       ...(earlier?.rides ? { rides: earlier.rides } : {}),
       markdown: earlier?.about !== undefined,
     },
@@ -338,6 +391,8 @@ function editOrganization(organization: Known) {
 }
 
 function newOrganization(name: string, say = 'A new organization. Fill in what you know.') {
+  wantedId = '';
+  getting.hidden = true;
   which.value = name;
   start('Organization', { handcycles: [] }, {}, say);
   // After `start`, so that its name counts as a change.
@@ -363,20 +418,16 @@ function editHandcycle(name: string) {
 
 // ---- Other equipment, grants and camps ----
 
-interface Listing {
-  id: string;
-  values: Record<string, string>;
-}
-type Funder = Listing & { grants: Record<string, string>[] };
-/** `before`: the month of the last one, when the next is not known. */
-type Camp = Listing & { before?: string };
-let listings: { items: Listing[]; grants: Funder[]; camps: Camp[] } = { items: [], grants: [], camps: [] };
+type Listing = Listings['items'][number];
+type Funder = Listings['grants'][number];
+type Camp = Listings['camps'][number];
+let listings: Listings = { items: [], grants: [], camps: [] };
 let loading: Promise<void> | undefined;
 /** What the wiki says of them, once. Without it, on a poor connection, new ones can still be added. */
 const load = () =>
-  (loading ??= import('../../data/listings.json').then(
-    ({ default: all }) => {
-      listings = all as unknown as typeof listings;
+  (loading ??= fromWiki().then(
+    (all) => {
+      listings = all;
       funders.refresh();
       camps.refresh();
     },
@@ -425,12 +476,7 @@ function newFunder(name: string) {
   get<HTMLInputElement>('g-name').value = name;
 }
 
-const entry = (name: string, small: string, find: string, choose: () => void): Entry => ({
-  name,
-  small,
-  find: `${name} ${small} ${find}`.toLowerCase(),
-  choose,
-});
+
 const funders = combo(
   funder,
   get('funder-list'),
@@ -456,7 +502,8 @@ const longDay = (date: string) =>
   new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 function startCamp(id: string | undefined, values: Values, say: string, wiki?: string) {
-  const now = String(values.sports ?? '').split(', ');
+  // Some names have a comma in them, so they are looked for, not split.
+  const now = String(values.sports ?? '');
   for (const box of campSports) box.checked = now.includes(box.value);
   start('Camp', { ...(id ? { id } : {}), ...(wiki ? { wiki } : {}), handcycles: [] }, values, say);
   campDays[1].min = campDays[0].value;
@@ -494,19 +541,14 @@ const camps = combo(
 
 // ---- Which organization ----
 
-combo(
+const organizationList = combo(
   which,
   get('which-list'),
-  () =>
-    ORGANIZATIONS.map(({ organization, place, find }) => ({
-      name: organization.name,
-      small: place,
-      find,
-      choose: () => editOrganization(organization),
-    })),
+  () => choices,
   newOrganization,
   () => subjects.Organization !== undefined,
 );
+which.addEventListener('focus', loadNames);
 
 for (const radio of form.querySelectorAll('[name="about"]')) 
   radio.addEventListener('change', () => {
@@ -660,6 +702,8 @@ function finished(title: string, say: string, byEmail?: Update) {
   heading.textContent = title;
   (after.querySelector('.say') as HTMLElement).textContent = say;
   (after.querySelector('.by-email') as HTMLElement).hidden = !byEmail;
+  // Whoever still has to send it has enough to do.
+  (after.querySelector('.join') as HTMLElement).hidden = byEmail !== undefined;
   get('again').textContent = byEmail ? 'Back to the form' : 'Send another update';
   if (byEmail) {
     const text = inWords(byEmail);
@@ -825,11 +869,10 @@ const toPhotos = location.hash === '#photos';
 const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ofKind = (kind: ReturnType<typeof ofForm>) =>
   ((form.querySelector(`[name="about"][value="${kind}"]`) as HTMLInputElement).checked = true);
-const organization = ORGANIZATIONS.find((one) => one.organization.id === asked.get('org'));
-if (organization) editOrganization(organization.organization);
+const id = asked.get('org');
+const organization = id !== null && /^[\w-]{1,60}$/.test(id) && (await editOrganization(id, inAddress('name') || undefined));
 const named = asked.get('name');
 const item = inAddress('item');
-const id = asked.get('org');
 const wanted = asked.get('handcycle');
 if (named && !organization && id && /^[\w-]{1,60}$/.test(id)) {
   which.value = named.slice(0, 200);
@@ -842,16 +885,21 @@ for (const maker of MAKERS)
       thing.choose([fullName(maker, one)]);
       editHandcycle(fullName(maker, one));
     }
+if (wanted && !toPhotos && !subjects.Handcycle && inAddress('name')) {
+  // One that the wiki has and this form doesn't know yet.
+  equipmentIs = 'Handcycle';
+  start('Handcycle', { id: plain(wanted), handcycles: [] }, { model: inAddress('name') }, 'Tell us what to add or correct.');
+}
 
 const maker = inAddress('maker');
 if (maker && !subjects.Organization) {
   // The wiki's name for it can be shorter, or longer: "Bowhead" is "Bowhead Corp" here.
   const words = `${plain(maker)}-`;
-  const makers = ORGANIZATIONS.map((one) => one.organization).filter(({ type }) => type === 'maker' || type === 'equipment');
+  const makers = [...KNOWN.values()].filter(({ type }) => type === 'maker' || type === 'equipment');
   const known =
     makers.find(({ name }) => plain(name) === plain(maker)) ??
     makers.find(({ name }) => `${plain(name)}-`.startsWith(words) || words.startsWith(`${plain(name)}-`));
-  if (known) editOrganization(known);
+  if (known) await editOrganization(known.id);
   else if (toPhotos) start('Organization', { id: `maker-${plain(maker)}`, handcycles: [] }, { name: maker }, '');
 }
 show();

@@ -45,6 +45,13 @@ export const fullName = (maker: Maker, handcycle: Handcycle) =>
     : `${maker.make} ${handcycle.name}`;
 export const isIt = (handcycle: Handcycle, id: string | null) =>
   id !== null && (handcycle.id === id || (handcycle.was?.includes(id) ?? false));
+/** The full name of one, by its address on the wiki. */
+export function onWikiAs(slug: string): string | undefined {
+  for (const maker of MAKERS)
+    for (const one of maker.handcycles)
+      if (!one.byFoot && one.wiki.endsWith(`/handcycle/${slug}`)) return fullName(maker, one);
+  return undefined;
+}
 export const unknownModel = (maker: Maker) => `${maker.name} (model not known)`;
 
 const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
