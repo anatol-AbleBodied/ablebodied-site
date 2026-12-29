@@ -1,24 +1,54 @@
 ---
 import { SITE } from '../lib/site';
 
-/** The foot of wiki.ablebodied.org, as WikiHeader.astro is its top. */
+/** The foot of wiki.ablebodied.org (wiki/shell.tsx in Alfredx48/TheSciClub), as WikiHeader.astro is its top. */
 ---
 
 <footer>
-  <a href={`${SITE.wiki}/`}>Back to the wiki</a>
-  <a href={`${SITE.wiki}/sport/cycling`}>Cycling guide</a>
-  <a href="/">About Able Bodied</a>
-  <a href="/privacy-policy/">Privacy policy</a>
+  <div class="links">
+    <a href={`${SITE.wiki}/`}>Back to the wiki</a>
+    <a href={`${SITE.wiki}/sport/cycling`}>Cycling guide</a>
+    <a href="/">About Able Bodied</a>
+  </div>
+  <div class="about">
+    <p>
+      {SITE.name} is a nonprofit, tax-exempt charitable organization (tax ID number {SITE.ein}) under Section 501(c)(3)
+      of the Internal Revenue Code. Donations are tax-deductible as allowed by law.
+    </p>
+    <p>Mailing address: {SITE.mailingAddress.join(', ')}</p>
+    <p>Lessons in San Jose and Sebastopol, California, by appointment only</p>
+    <div class="links">
+      <a href="/privacy-policy/">Privacy policy</a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      {SITE.social.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </div>
+  </div>
 </footer>
 
 <style>
   footer {
+    padding: 20px max(24px, 50% - 584px) 24px;
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  .links {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 32px;
-    padding: 20px max(24px, 50% - 584px);
+  }
+  .about {
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
-    background: #fff;
+    font-size: 15px;
+  }
+  .about p {
+    max-width: 960px;
+    margin: 0 0 8px;
+  }
+  .about .links {
+    gap: 0 24px;
+    margin-top: -4px;
   }
   a {
     display: flex;
