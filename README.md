@@ -50,7 +50,12 @@ and needs no key.
 
 ## The update form
 
-https://ablebodied.org/update/ is where people send changes to an organization,
+It is a page of the wiki, in the wiki's look, that this repository holds. The wiki's
+Worker (`cloudflare/wiki/worker.ts` in the TheSciClub repository) fetches it from
+https://ablebodied.org/update/, which forwards visitors to the wiki's address. Its
+top and foot are copies of the wiki's: `src/components/WikiHeader.astro`.
+
+https://wiki.ablebodied.org/update is where people send changes to an organization,
 a piece of equipment, a grant or a camp. Answers become rows in the "Form updates" tab of the handcycling
 spreadsheet, for somebody to check; nothing on the wiki or map changes by
 itself. `?org=ORG-012`, `?handcycle=bowhead-rx`, `?item=Bi-ski` (its name),
