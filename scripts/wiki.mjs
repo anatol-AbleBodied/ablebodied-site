@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const SITE = 'https://wiki.ablebodied.org';
-const folder = process.argv[2];
+export const folder = process.argv[2];
 if (!folder || !fs.existsSync(path.join(folder, 'data/handcycles.json')))
   throw new Error('Give the wiki folder of a TheSciClub checkout, such as: pnpm handcycles ../TheSciClub/wiki');
 

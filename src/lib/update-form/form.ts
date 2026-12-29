@@ -1,6 +1,6 @@
 /**
- * Runs src/pages/update.astro. ?org=ORG-012 or ?handcycle=bowhead-rx opens it on that one,
- * ?name=... on an organization that it doesn't know, with its ?org=... if it has one. With #photos
+ * Runs src/pages/update.astro. ?org=ORG-012, ?handcycle=bowhead-rx, ?item=Sit-ski (its name),
+ * ?grant=kelly-brush or ?camp=stowe-monoski-camp opens it on that one, ?name=... on an organization that it doesn't know, with its ?org=... if it has one. With #photos
  * it starts there. ?org=ORG-012&item=Bowhead+RX asks only for photos of that one there.
  */
 import answered from '../../data/answers.json';
@@ -11,19 +11,23 @@ import offered from '../../data/organization-sports.json';
 import type { Organization } from '../handcycle-map/places';
 import { asker } from './asks';
 import { MAKERS, fullName, handcyclesOf, isIt } from './catalog';
+import { type Entry, combo } from './combo';
 import { fill, typedNames } from './equipment';
+import { addGrant } from './grants';
 import { MOST, type Photo, photos } from './photos';
 import { picker } from './picker';
 import { type Ride, rides } from './rides';
 import { OTHERS, SPORTS } from './sports';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-type About = 'Organization' | 'Handcycle';
+type About = 'Organization' | 'Handcycle' | 'Item' | 'Grant' | 'Camp';
 type Values = Record<string, string | boolean>;
 
 /** What scripts/update-form.gs gets. */
 interface Update {
-  about: About;
+  /** It takes only these two: the others have an id that begins with item-, GRANT- or CAMP-. */
+  about: 'Organization' | 'Handcycle';
+  kind?: 'Equipment' | 'Grant' | 'Camp';
   /** Absent: a new one. */
   id?: string;
   name: string;
@@ -57,15 +61,14 @@ const form = get<HTMLFormElement>('update');
 /** With the class only-photos it asks for nothing else. */
 const page = form.closest('.page') as HTMLElement;
 const which = get<HTMLInputElement>('which');
-const whichList = get<HTMLUListElement>('which-list');
 const finish = get('finish');
 const problem = get('problem');
 const send = get<HTMLButtonElement>('send');
 const after = get('after');
-const sections = {
-  Organization: form.querySelector<HTMLElement>('[data-about="Organization"]') as HTMLElement,
-  Handcycle: form.querySelector<HTMLElement>('[data-about="Handcycle"]') as HTMLElement,
-};
+/** What is asked about one of each, once it is chosen. */
+const parts = Object.fromEntries(
+  [...form.querySelectorAll<HTMLElement>('[data-part]')].map((part) => [part.dataset.part, part]),
+) as Record<About, HTMLElement>;
 
 /** What is being updated on each side of the form, as it was when it was chosen. */
 interface Subject {
@@ -75,7 +78,13 @@ interface Subject {
   handcycles: string[];
 }
 const subjects: Partial<Record<About, Subject>> = {};
-const about = () => new FormData(form).get('about') as About;
+/** Equipment has two sets of questions. */
+let equipmentIs: 'Handcycle' | 'Item' = 'Handcycle';
+const ofForm = () => new FormData(form).get('about') as 'Organization' | 'Equipment' | 'Grant' | 'Camp';
+const about = (): About => {
+  const now = ofForm();
+  return now === 'Equipment' ? equipmentIs : now;
+};
 
 const TYPES = {
   program: 'Handcycling program',
@@ -104,9 +113,10 @@ const handcycles = picker(
   },
   (name) => [asks.ask(name), pictures.row(name)],
 );
-const handcycle = picker(get('handcycle'), () => {
-  const [name] = handcycle.chosen();
-  if (name) editHandcycle(name);
+/** A handcycle or any other equipment. */
+const thing = picker(get('thing'), () => {
+  const [name] = thing.chosen();
+  if (name) editThing(name);
 });
 
 // The ones typed in, that are not in the list.
@@ -210,7 +220,7 @@ const pictures = photos(
 );
 for (const { id, name } of OTHERS) partOf(id).append(pictures.row(name, id));
 const mayUse = get<HTMLInputElement>('may-use');
-const fieldsOf = (kind: About) => [...sections[kind].querySelectorAll<Field>('[data-label][name]')];
+const fieldsOf = (kind: About) => [...parts[kind].querySelectorAll<Field>('[data-label][name]')];
 const valueOf = (field: Field) =>
   field instanceof HTMLInputElement && field.type === 'checkbox' ? field.checked : field.value.trim();
 
@@ -242,7 +252,7 @@ function start(
   const before = Object.fromEntries(fieldsOf(kind).map((field) => [field.name, valueOf(field)]));
   subjects[kind] = { ...subject, before };
   if (kind === 'Organization') editAbout(known.markdown ?? false);
-  const found = sections[kind].querySelector('.found');
+  const found = parts[kind].querySelector('.found');
   if (found) {
     found.textContent = say;
     if (subject.wiki) {
@@ -259,18 +269,19 @@ function start(
 
 function show() {
   const kind = about();
-  for (const [name, section] of Object.entries(sections)) section.hidden = name !== kind;
-  for (const name of ['Organization', 'Handcycle'] as const) {
-    const rest = sections[name].querySelector<HTMLElement>('.rest');
-    if (rest) rest.hidden = !subjects[name];
-  }
+  for (const section of form.querySelectorAll<HTMLElement>('[data-about]')) section.hidden = section.dataset.about !== ofForm();
+  for (const [name, part] of Object.entries(parts)) part.hidden = name !== kind || !subjects[kind];
   finish.hidden = !subjects[kind];
+  // Nothing of a grant to show.
+  get('photos').hidden = kind === 'Grant';
   if (photosAsked) return;
   get('photos-title').textContent = kind === 'Organization' ? 'Other photos' : 'Photos';
   get('photos-say').textContent =
     kind === 'Organization'
       ? 'Such as people riding, the place or an event. For photos of a handcycle, use the button with its name above.'
-      : 'Photos of it, and of people riding it, help the most.';
+      : kind === 'Camp'
+        ? 'Such as people taking part, or the place.'
+        : `Photos of it, and of people ${kind === 'Handcycle' ? 'riding' : 'using'} it, help the most.`;
   problem.hidden = true;
 }
 
@@ -333,6 +344,7 @@ function newOrganization(name: string, say = 'A new organization. Fill in what y
   get<HTMLInputElement>('o-name').value = name;
 }
 
+/** Whether it is one. */
 function editHandcycle(name: string) {
   for (const maker of MAKERS) {
     const one = maker.handcycles.find((handcycle) => fullName(maker, handcycle) === name);
@@ -344,88 +356,173 @@ function editHandcycle(name: string) {
       { ...details, maker: maker.name, model, description },
       CHANGE_WHAT_IS_WRONG,
     );
+    return true;
   }
+  return false;
 }
+
+// ---- Other equipment, grants and camps ----
+
+interface Listing {
+  id: string;
+  values: Record<string, string>;
+}
+type Funder = Listing & { grants: Record<string, string>[] };
+/** `before`: the month of the last one, when the next is not known. */
+type Camp = Listing & { before?: string };
+let listings: { items: Listing[]; grants: Funder[]; camps: Camp[] } = { items: [], grants: [], camps: [] };
+let loading: Promise<void> | undefined;
+/** What the wiki says of them, once. Without it, on a poor connection, new ones can still be added. */
+const load = () =>
+  (loading ??= import('../../data/listings.json').then(
+    ({ default: all }) => {
+      listings = all as unknown as typeof listings;
+      funders.refresh();
+      camps.refresh();
+    },
+    () => (loading = undefined),
+  ));
+
+const onWiki = (kind: string, id: string) => new URL(`/${kind}/${id}`, form.dataset.wiki).href;
+
+function editItem({ id, values }: Listing) {
+  equipmentIs = 'Item';
+  start('Item', { id: `item-${id}`, wiki: onWiki('item', id), handcycles: [] }, values, CHANGE_WHAT_IS_WRONG);
+}
+
+async function editThing(name: string) {
+  equipmentIs = 'Handcycle';
+  if (editHandcycle(name)) return;
+  await load();
+  // Another was chosen since.
+  if (thing.chosen()[0] !== name) return;
+  const known = listings.items.find(({ values }) => values.name === name);
+  if (known) editItem(known);
+  else newItem(name);
+}
+
+function newItem(name = '') {
+  equipmentIs = 'Item';
+  start('Item', { handcycles: [] }, {}, 'New equipment. Fill in what you know.');
+  get<HTMLInputElement>('i-name').value = name;
+}
+
+const funder = get<HTMLInputElement>('funder');
+const grants = get('grants');
+
+function editFunder({ id, values, grants: given }: Funder) {
+  funder.value = values.name ?? '';
+  grants.replaceChildren();
+  const all = Object.assign({}, values, ...given.map((grant) => addGrant(grants, grant)));
+  start('Grant', { id: `GRANT-${id}`, wiki: onWiki('grant', id), handcycles: [] }, all, CHANGE_WHAT_IS_WRONG);
+}
+
+function newFunder(name: string) {
+  funder.value = name;
+  grants.replaceChildren();
+  addGrant(grants);
+  start('Grant', { handcycles: [] }, {}, 'New here. Fill in what you know about the organization, then its grant.');
+  get<HTMLInputElement>('g-name').value = name;
+}
+
+const entry = (name: string, small: string, find: string, choose: () => void): Entry => ({
+  name,
+  small,
+  find: `${name} ${small} ${find}`.toLowerCase(),
+  choose,
+});
+const funders = combo(
+  funder,
+  get('funder-list'),
+  () =>
+    listings.grants.map((one) =>
+      entry(one.values.name ?? '', one.grants.map(({ name }) => name).join(', '), one.values.place ?? '', () =>
+        editFunder(one),
+      ),
+    ),
+  newFunder,
+  () => subjects.Grant !== undefined,
+);
+get('new-grant').addEventListener('click', () => {
+  // Its empty fields are no change.
+  Object.assign(subjects.Grant?.before ?? {}, addGrant(grants));
+  grants.lastElementChild?.querySelector('input')?.focus();
+});
+
+const camp = get<HTMLInputElement>('camp');
+const campSports = [...get('camp-sports').querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+const campDays = [get<HTMLInputElement>('c-from'), get<HTMLInputElement>('c-to')] as const;
+const longDay = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+function startCamp(id: string | undefined, values: Values, say: string, wiki?: string) {
+  const now = String(values.sports ?? '').split(', ');
+  for (const box of campSports) box.checked = now.includes(box.value);
+  start('Camp', { ...(id ? { id } : {}), ...(wiki ? { wiki } : {}), handcycles: [] }, values, say);
+  campDays[1].min = campDays[0].value;
+}
+get('camp-sports').addEventListener('change', () => {
+  get<HTMLInputElement>('c-sports').value = campSports.filter((box) => box.checked).map((box) => box.value).join(', ');
+});
+campDays[0].addEventListener('input', () => (campDays[1].min = campDays[0].value));
+
+function editCamp({ id, values, before }: Camp) {
+  camp.value = values.name ?? '';
+  if (before)
+    startCamp(`CAMP-${id}`, values, `The last one we know of was in ${before} 2026. Add the next dates if you know them.`);
+  else startCamp(`CAMP-${id}`, values, CHANGE_WHAT_IS_WRONG, onWiki('camp', id));
+}
+
+function newCamp(name: string) {
+  camp.value = name;
+  startCamp(undefined, {}, 'A new camp. Fill in what you know.');
+  get<HTMLInputElement>('c-name').value = name;
+}
+
+const camps = combo(
+  camp,
+  get('camp-list'),
+  () =>
+    listings.camps.map((one) => {
+      const { name = '', where = '', from, host = '', sports = '' } = one.values;
+      const when = from ? longDay(from) : 'next dates not known';
+      return entry(name, `${where} · ${when}`, `${host} ${sports}`, () => editCamp(one));
+    }),
+  newCamp,
+  () => subjects.Camp !== undefined,
+);
 
 // ---- Which organization ----
 
-let at = -1;
-const options = () => [...whichList.querySelectorAll<HTMLElement>('[role="option"]')];
+combo(
+  which,
+  get('which-list'),
+  () =>
+    ORGANIZATIONS.map(({ organization, place, find }) => ({
+      name: organization.name,
+      small: place,
+      find,
+      choose: () => editOrganization(organization),
+    })),
+  newOrganization,
+  () => subjects.Organization !== undefined,
+);
 
-function mark(index: number) {
-  at = index;
-  for (const [i, option] of options().entries()) option.setAttribute('aria-selected', String(i === at));
-  const option = options()[at];
-  option?.scrollIntoView({ block: 'nearest' });
-  if (option) which.setAttribute('aria-activedescendant', option.id);
-  else which.removeAttribute('aria-activedescendant');
-}
-
-function closeList() {
-  whichList.hidden = true;
-  which.setAttribute('aria-expanded', 'false');
-  mark(-1);
-}
-
-function option(label: string, place: string, choose: () => void) {
-  const item = document.createElement('li');
-  item.id = `which-${whichList.childElementCount}`;
-  item.setAttribute('role', 'option');
-  item.append(label);
-  if (place) {
-    const small = document.createElement('small');
-    small.textContent = place;
-    item.append(small);
-  }
-  // Not a press: the field must not lose focus first.
-  item.addEventListener('mousedown', (event) => event.preventDefault());
-  item.addEventListener('click', () => {
-    choose();
-    closeList();
+for (const radio of form.querySelectorAll('[name="about"]')) 
+  radio.addEventListener('change', () => {
+    load();
+    show();
   });
-  whichList.append(item);
-  return item;
-}
-
-function suggest(typed = which.value.trim()) {
-  const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
-  whichList.replaceChildren();
-  for (const { organization, place, find } of ORGANIZATIONS)
-    if (words.every((word) => find.includes(word)))
-      option(organization.name, place, () => editOrganization(organization));
-  option(typed ? `Add “${typed}” as a new one` : 'Add one that isn’t listed', '', () =>
-    newOrganization(typed),
-  ).classList.add('new');
-  whichList.hidden = false;
-  whichList.scrollTop = 0;
-  which.setAttribute('aria-expanded', 'true');
-  mark(-1);
-}
-
-which.addEventListener('input', () => suggest());
-// Opened on a chosen one, the list shows them all again.
-which.addEventListener('click', () => {
-  which.select();
-  suggest(subjects.Organization ? '' : which.value.trim());
+get('new-item').addEventListener('click', () => {
+  thing.choose([]);
+  thing.close();
+  newItem();
+  get('i-name').focus();
 });
-which.addEventListener('blur', closeList);
-which.addEventListener('keydown', (event) => {
-  const count = options().length;
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    event.preventDefault();
-    if (whichList.hidden) suggest(subjects.Organization ? '' : which.value.trim());
-    else if (event.key === 'ArrowDown') mark((at + 1) % count);
-    else mark(at <= 0 ? count - 1 : at - 1);
-  } else if (event.key === 'Enter') {
-    event.preventDefault();
-    if (!whichList.hidden) options()[Math.max(at, 0)]?.click();
-  } else if (event.key === 'Escape') closeList();
-});
-
-for (const radio of form.querySelectorAll('[name="about"]')) radio.addEventListener('change', show);
 get('new-handcycle').addEventListener('click', () => {
-  handcycle.choose([]);
-  handcycle.close();
+  thing.choose([]);
+  thing.close();
+  equipmentIs = 'Handcycle';
   start('Handcycle', { handcycles: [] }, {}, 'A new handcycle. Fill in what you know.');
   get('h-maker').focus();
 });
@@ -477,10 +574,18 @@ function collect(kind: About, subject: Subject, added: Photo[]): Update {
   const offers = sports();
   const now = offers.includes('cycling') ? handcycles.chosen() : subject.handcycles;
   const others = OTHERS.filter(({ id }) => offers.includes(id));
-  const name = kind === 'Organization' ? value('o-name') : `${value('h-maker')} ${value('h-model')}`.trim();
+  const name = {
+    Organization: () => value('o-name'),
+    Handcycle: () => `${value('h-maker')} ${value('h-model')}`.trim(),
+    Item: () => value('i-name'),
+    Grant: () => value('g-name'),
+    Camp: () => value('c-name'),
+  }[kind]();
+  const sentId = id ?? { Organization: undefined, Handcycle: undefined, Item: 'item-NEW', Grant: 'GRANT-NEW', Camp: 'CAMP-NEW' }[kind];
   return {
-    about: kind,
-    ...(id ? { id } : {}),
+    about: kind === 'Handcycle' || kind === 'Item' ? 'Handcycle' : 'Organization',
+    ...(kind === 'Item' ? { kind: 'Equipment' as const } : kind === 'Grant' || kind === 'Camp' ? { kind } : {}),
+    ...(sentId ? { id: sentId } : {}),
     name,
     ...(wiki ? { wiki } : {}),
     changes,
@@ -536,7 +641,7 @@ function complain(text: string, field?: HTMLElement) {
 /** The same in words, for an e-mail. */
 const inWords = (update: Update) =>
   [
-    `${update.about}: ${update.name} (${update.id ?? 'new'})`,
+    `${update.kind ?? update.about}: ${update.name} (${update.id ?? 'new'})`,
     ...update.changes.map(({ field, from, to }) => `${field}: ${from ? `${from} → ` : ''}${to || '(remove)'}`),
     ...(update.handcycles?.added.length ? [`Handcycles added: ${update.handcycles.added.join(', ')}`] : []),
     ...(update.handcycles?.removed.length
@@ -603,7 +708,7 @@ form.addEventListener('submit', async (event) => {
       wrong,
     );
   }
-  const added = await pictures.chosen();
+  const added = kind === 'Grant' ? [] : await pictures.chosen();
   if (added.length && !mayUse.checked)
     return complain('Please tick the box that says we may show the photos, or take the photos out.', mayUse);
   const update = collect(kind, subject, added);
@@ -646,8 +751,8 @@ form.addEventListener('submit', async (event) => {
       return;
     }
     delete subjects[kind];
-    which.value = '';
-    handcycle.choose([]);
+    for (const field of [which, funder, camp]) field.value = '';
+    thing.choose([]);
   } catch {
     finished('That didn’t go through', added.length
         ? 'Your update isn’t lost. Please e-mail it to us instead, and attach your photos.'
@@ -718,7 +823,7 @@ const asked = new URLSearchParams(location.search);
 const inAddress = (key: string) => asked.get(key)?.trim().slice(0, 120) ?? '';
 const toPhotos = location.hash === '#photos';
 const plain = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const ofKind = (kind: About) =>
+const ofKind = (kind: ReturnType<typeof ofForm>) =>
   ((form.querySelector(`[name="about"][value="${kind}"]`) as HTMLInputElement).checked = true);
 const organization = ORGANIZATIONS.find((one) => one.organization.id === asked.get('org'));
 if (organization) editOrganization(organization.organization);
@@ -730,11 +835,11 @@ if (named && !organization && id && /^[\w-]{1,60}$/.test(id)) {
   which.value = named.slice(0, 200);
   start('Organization', { id, handcycles: [] }, { name: which.value }, 'We don’t have its details here yet. Fill in what you know.');
 } else if (named && !organization && !wanted) newOrganization(named, 'It isn’t on our map yet. Fill in what you know.');
-if (wanted || asked.has('handcycles')) ofKind('Handcycle');
+if (wanted || asked.has('handcycles') || asked.has('equipment')) ofKind('Equipment');
 for (const maker of MAKERS)
   for (const one of maker.handcycles)
     if (isIt(one, wanted)) {
-      handcycle.choose([fullName(maker, one)]);
+      thing.choose([fullName(maker, one)]);
       editHandcycle(fullName(maker, one));
     }
 
@@ -772,7 +877,7 @@ else if (maker && toPhotos)
     more: subjects.Organization?.id?.startsWith('maker-') ? '' : name,
   });
 else if (wanted && toPhotos && (subjects.Handcycle || inAddress('name'))) {
-  const [chosen = ''] = handcycle.chosen();
+  const [chosen = ''] = thing.chosen();
   // One that the wiki has and this form doesn't know yet.
   if (!chosen) start('Handcycle', { id: plain(wanted), handcycles: [] }, { model: inAddress('name') }, '');
   onlyPhotos({
@@ -781,11 +886,33 @@ else if (wanted && toPhotos && (subjects.Handcycle || inAddress('name'))) {
     item: '',
     more: chosen,
   });
-} else if (item && !id && toPhotos) {
-  // Such as a sit-ski: the answer is only its photos, under its name.
-  ofKind('Handcycle');
-  start('Handcycle', { id: `item-${plain(item)}`, handcycles: [] }, { model: item }, '');
-  onlyPhotos({ title: `Photos of the ${item}`, hint: 'Of people using it, if you can, and of the whole of it.', item: '' });
+} else if (item && !id) {
+  ofKind('Equipment');
+  await load();
+  const known = listings.items.find(({ values }) => values.name === item);
+  if (known) {
+    thing.choose([item]);
+    editItem(known);
+  } else {
+    // A kind of equipment, such as a sit-ski, which has a page too.
+    equipmentIs = 'Item';
+    start('Item', { id: `item-${plain(item)}`, handcycles: [] }, { name: item }, 'Tell us what to add or correct.');
+  }
+  if (toPhotos)
+    onlyPhotos({
+      title: `Photos of the ${item}`,
+      hint: 'Of people using it, if you can, and of the whole of it.',
+      item: '',
+      more: known ? `the ${item}` : '',
+    });
+} else if (asked.has('grant') || asked.has('camp')) {
+  ofKind(asked.has('grant') ? 'Grant' : 'Camp');
+  show();
+  await load();
+  const funder = listings.grants.find((one) => one.id === asked.get('grant'));
+  const camp = listings.camps.find((one) => one.id === asked.get('camp'));
+  if (funder) editFunder(funder);
+  else if (camp) editCamp(camp);
 }
 // Hidden until now, so the browser could not go there itself.
 if (toPhotos && !finish.hidden) get('photos').scrollIntoView({ behavior: 'instant' });

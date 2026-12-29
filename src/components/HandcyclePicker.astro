@@ -1,61 +1,21 @@
 ---
-import { MAKERS, fullName, unknownModel, type Maker } from '../lib/update-form/catalog';
+import { handcycleSections } from '../lib/update-form/tiles';
 import Picker from './Picker.astro';
-import type { Section } from './PickerSection.astro';
 
-/** Every handcycle with its picture, by manufacturer. */
+/** Every handcycle with its picture, by manufacturer, to tick any number. */
 interface Props {
   id: string;
-  /** Tick any number, or choose one. */
-  many?: boolean;
   label: string;
 }
-const { id, many = false, label } = Astro.props;
-const facts = (one: Maker['handcycles'][number]) =>
-  [
-    one.style,
-    one.eAssist === 'Yes'
-      ? 'e-assist'
-      : one.eAssist === 'Optional'
-        ? 'optional e-assist'
-        : one.eAssist === 'Motor only'
-          ? 'motor only'
-          : '',
-    one.quad === 'Yes' ? 'quad options' : '',
-  ]
-    .filter(Boolean)
-    .join(' · ');
-const sectionOf = (maker: Maker): Section => ({
-  title: maker.name,
-  open: maker.first,
-  tiles: [
-    ...maker.handcycles
-      .filter((one) => !many || !one.byFoot)
-      .map((one) => ({
-        value: fullName(maker, one),
-        name: one.name,
-        small: facts(one),
-        picture: one.picture,
-        find: `${maker.name} ${one.name} ${one.style ?? ''}`,
-      })),
-    ...(many
-      ? [{ value: unknownModel(maker), name: 'Not sure which model', small: `or another ${maker.name}`, unsure: true, find: maker.name }]
-      : []),
-  ],
-});
-const others = MAKERS.filter((maker) => !maker.first).map(sectionOf);
-const sections: Section[] = [
-  ...MAKERS.filter((maker) => maker.first).map(sectionOf),
-  { title: 'Other manufacturers', count: others.length, sections: others },
-];
+const { id, label } = Astro.props;
 ---
 
 <Picker
   id={id}
-  many={many}
+  many
   label={label}
   what="handcycles"
   placeholder="Search by model or manufacturer"
   none="No handcycle by that name."
-  sections={sections}
+  sections={handcycleSections(true)}
 />

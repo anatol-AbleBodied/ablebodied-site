@@ -50,10 +50,11 @@ and needs no key.
 
 ## The update form
 
-https://ablebodied.org/update/ is where people send changes to an organization
-or a handcycle. Answers become rows in the "Form updates" tab of the handcycling
+https://ablebodied.org/update/ is where people send changes to an organization,
+a piece of equipment, a grant or a camp. Answers become rows in the "Form updates" tab of the handcycling
 spreadsheet, for somebody to check; nothing on the wiki or map changes by
-itself. `?org=ORG-012` or `?handcycle=bowhead-rx` opens it on that one, and
+itself. `?org=ORG-012`, `?handcycle=bowhead-rx`, `?item=Bi-ski` (its name),
+`?grant=kelly-brush` or `?camp=stowe-monoski-camp` opens it on that one, and
 `?name=...` on an organization that has a wiki page but isn't on the map.
 Links for photos only: `?org=ORG-012&sport=paddling#photos`,
 `?org=ORG-012&item=Stricker+Lipo`, `?handcycle=bowhead-rx#photos`,
@@ -71,6 +72,10 @@ organization or handcycle that may not be known here.
   `scripts/handcycles.mjs`.
 - **Other sports' equipment and pictures** come from the wiki's guides: run
   `pnpm equipment ../TheSciClub/wiki` and commit what it changes.
+- **What is known of each grant, camp and piece of equipment** comes from there
+  too: run `pnpm listings ../TheSciClub/wiki`. Answers about them have an ID that
+  begins with `GRANT-`, `CAMP-` or `item-`; the spreadsheet's "About" column calls
+  them Organization or Handcycle, the only two its script knows.
 - **Organizations** are the map's. What only their wiki pages say (prices, hours,
   social media and so on) comes from there: run
   `pnpm organizations ../TheSciClub/wiki` and commit what it changes.
