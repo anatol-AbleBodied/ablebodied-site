@@ -3,8 +3,10 @@ import Base from '../layouts/Base.astro';
 import FormField, { type Field } from '../components/FormField.astro';
 import EquipmentPicker from '../components/EquipmentPicker.astro';
 import HandcyclePicker from '../components/HandcyclePicker.astro';
+import Picker from '../components/Picker.astro';
 import { MAKERS } from '../lib/update-form/catalog';
 import { OTHERS, SPORTS } from '../lib/update-form/sports';
+import { everySection } from '../lib/update-form/tiles';
 import { SITE } from '../lib/site';
 
 const styles = [...new Set(MAKERS.flatMap((maker) => maker.handcycles.map((one) => one.style)))]
@@ -60,11 +62,50 @@ const handcycle: Field[] = [
     hint: 'One we may use, such as from the maker’s site or a shared photo',
   },
 ];
+const item: Field[] = [
+  { name: 'name', label: 'Name', required: true, hint: 'As its maker calls it' },
+  { name: 'maker', label: 'Manufacturer' },
+  { name: 'sport', label: 'What it is for', options: OTHERS.map(({ name }) => name) },
+  { name: 'kind', label: 'What kind it is', hint: 'Such as sit-ski or beach wheelchair' },
+  { name: 'price', label: 'Price', hint: 'With the currency, such as $5,999' },
+  { name: 'website', label: 'Product page', type: 'url' },
+  { name: 'weight', label: 'Weight' },
+  { name: 'maxRider', label: 'Max rider weight' },
+  { name: 'specs', label: 'Sizes and other details', wide: true, rows: 4, hint: 'One on each line, such as Width: 28 in' },
+  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 4 },
+];
+const funder: Field[] = [
+  { name: 'name', label: 'Name of the organization', wide: true, required: true },
+  { name: 'website', label: 'Website', type: 'url' },
+  { name: 'publicEmail', label: 'Public e-mail', type: 'email' },
+  { name: 'phone', label: 'Phone', type: 'tel' },
+  { name: 'place', label: 'Where it is, or the area it helps' },
+  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 3 },
+  { name: 'tips', label: 'Good to know', wide: true, rows: 3, hint: 'Advice for people who apply' },
+];
+const camp: Field[] = [
+  { name: 'name', label: 'Name of the camp', wide: true, required: true },
+  { name: 'host', label: 'Who runs it', wide: true },
+  { name: 'from', label: 'First day', type: 'date' },
+  { name: 'to', label: 'Last day', type: 'date' },
+  { name: 'where', label: 'City and state' },
+  { name: 'at', label: 'Place', hint: 'Such as the resort, park or building' },
+];
+const campDetails: Field[] = [
+  { name: 'cost', label: 'Cost' },
+  { name: 'help', label: 'Help with the cost', hint: 'Such as scholarships' },
+  { name: 'who', label: 'Who can come', rows: 3, hint: 'Such as ages, disabilities or experience' },
+  { name: 'plan', label: 'The plan', rows: 3, hint: 'What happens each day' },
+  { name: 'apply', label: 'How to sign up', wide: true, hint: 'With the last day, or that it is full' },
+  { name: 'link', label: 'Page to sign up on', type: 'url' },
+  { name: 'page', label: 'Page to read more on', type: 'url' },
+  { name: 'description', called: 'About', label: 'About it', wide: true, rows: 4 },
+];
 ---
 
 <Base
-  title="Update the handcycling wiki"
-  description="Tell us what has changed at a handcycling organization or with a handcycle, so the Able Bodied Wiki and map stay right."
+  title="Update the wiki and map"
+  description="Add or correct an adaptive sports organization, a piece of equipment, a grant or a camp on the Able Bodied Wiki and map."
 >
   <div class="page">
     <h1 class="usual">Update the wiki and map</h1>
@@ -77,11 +118,13 @@ const handcycle: Field[] = [
 
     <noscript><p><b>This form needs JavaScript turned on.</b> You can also write to {SITE.email}.</p></noscript>
 
-    <form id="update" data-endpoint={SITE.updateForm} data-email={SITE.email} novalidate hidden>
+    <form id="update" data-endpoint={SITE.updateForm} data-email={SITE.email} data-wiki={SITE.wiki} novalidate hidden>
       <fieldset class="kinds">
         <legend>What are you updating?</legend>
         <label><input type="radio" name="about" value="Organization" checked /> An organization</label>
-        <label><input type="radio" name="about" value="Handcycle" /> A handcycle</label>
+        <label><input type="radio" name="about" value="Equipment" /> A piece of equipment</label>
+        <label><input type="radio" name="about" value="Grant" /> A grant</label>
+        <label><input type="radio" name="about" value="Camp" /> A camp</label>
       </fieldset>
 
       <section data-about="Organization">
@@ -93,7 +136,7 @@ const handcycle: Field[] = [
           />
           <ul id="which-list" role="listbox" aria-label="Organizations" hidden></ul>
         </div>
-        <div class="rest" hidden>
+        <div data-part="Organization" hidden>
           <p class="found"></p>
           <fieldset class="offers" id="sports">
             <legend>Which sports do they offer?</legend>
@@ -108,7 +151,7 @@ const handcycle: Field[] = [
             <h2>Cycling</h2>
             <div class="field" id="have">
               <span class="name">Handcycles they have</span>
-              <HandcyclePicker id="handcycles" many label="Choose handcycles" />
+              <HandcyclePicker id="handcycles" label="Choose handcycles" />
               {/* Written by src/lib/update-form/asks.ts from the ticks beside each chosen handcycle. */}
               <input type="hidden" id="o-eAssist" name="eAssist" data-label="With e-assist" />
               <input type="hidden" id="o-quads" name="quads" data-label="Adapted for quads" />
@@ -171,13 +214,30 @@ const handcycle: Field[] = [
         </div>
       </section>
 
-      <section data-about="Handcycle" hidden>
+      <section data-about="Equipment" hidden>
         <div class="field">
-          <span class="name">Which handcycle?</span>
-          <HandcyclePicker id="handcycle" label="Choose a handcycle" />
-          <button type="button" class="link" id="new-handcycle">It isn’t in the list: add a new one</button>
+          <span class="name">Which one?</span>
+          <Picker
+            id="thing"
+            label="Choose a piece of equipment"
+            what="equipment"
+            placeholder="Search by name, kind or maker"
+            none="Nothing by that name. You can add it below."
+            sections={everySection()}
+          />
+          <p class="not-listed">
+            <span>It isn’t in the list?</span>
+            <button type="button" class="link" id="new-handcycle">Add a handcycle</button>
+            <button type="button" class="link" id="new-item">Add other equipment</button>
+          </p>
         </div>
-        <div class="rest" hidden>
+        <div data-part="Item" hidden>
+          <p class="found"></p>
+          <div class="fields">
+            {item.map((field) => <FormField field={field} prefix="i" />)}
+          </div>
+        </div>
+        <div data-part="Handcycle" hidden>
           <p class="found"></p>
           <div class="fields">
             {handcycle.map((field) => <FormField field={field} prefix="h" none="Not listed" />)}
@@ -185,6 +245,54 @@ const handcycle: Field[] = [
               <label for="h-about">About it</label>
               <textarea id="h-about" name="description" data-label="About" rows="5"></textarea>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-about="Grant" hidden>
+        <div class="field combo">
+          <label for="funder">Which grant, or who gives it?</label>
+          <input
+            id="funder" type="text" role="combobox" autocomplete="off" aria-expanded="false"
+            aria-controls="funder-list" aria-autocomplete="list" placeholder="Type the name of a grant or organization"
+          />
+          <ul id="funder-list" role="listbox" aria-label="Organizations that give grants" hidden></ul>
+        </div>
+        <div data-part="Grant" hidden>
+          <p class="found"></p>
+          <div class="fields">
+            {funder.map((field) => <FormField field={field} prefix="g" />)}
+          </div>
+          {/* Written by src/lib/update-form/grants.ts. */}
+          <div id="grants"></div>
+          <button type="button" class="add" id="new-grant">Add another grant</button>
+        </div>
+      </section>
+
+      <section data-about="Camp" hidden>
+        <div class="field combo">
+          <label for="camp">Which camp?</label>
+          <input
+            id="camp" type="text" role="combobox" autocomplete="off" aria-expanded="false"
+            aria-controls="camp-list" aria-autocomplete="list" placeholder="Type a name, city, state or sport"
+          />
+          <ul id="camp-list" role="listbox" aria-label="Camps" hidden></ul>
+        </div>
+        <div data-part="Camp" hidden>
+          <p class="found"></p>
+          <div class="fields">
+            {camp.map((field) => <FormField field={field} prefix="c" />)}
+          </div>
+          <fieldset class="offers" id="camp-sports">
+            <legend>Which sports?</legend>
+            {SPORTS.map(({ name, about }) => (
+              <label title={about}><input type="checkbox" value={name} /> {name}</label>
+            ))}
+            {/* Written from the ticks. */}
+            <input type="hidden" id="c-sports" name="sports" data-label="Sports" />
+          </fieldset>
+          <div class="fields">
+            {campDetails.map((field) => <FormField field={field} prefix="c" />)}
           </div>
         </div>
       </section>
@@ -231,7 +339,7 @@ const handcycle: Field[] = [
               <option value="">Please choose</option>
               {['Staff', 'Volunteer', 'Participant or member', 'Maker or dealer', 'Other', 'None'].map((one) => <option>{one}</option>)}
             </select>
-            <small id="affiliation-hint">With the organization or handcycle this is about. “None” is fine too.</small>
+            <small id="affiliation-hint">With what this is about, or who runs or makes it. “None” is fine too.</small>
           </div>
           <div class="field" id="other-affiliation" hidden>
             <label for="affiliation-other">Which one</label>
@@ -492,10 +600,32 @@ const handcycle: Field[] = [
       cursor: pointer;
     }
 
+    .not-listed {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 20px;
+      margin: 4px 0 0;
+    }
+    .grant {
+      margin: 0;
+      padding-top: 24px;
+      border-top: 1px solid #d5dae1;
+    }
+    .grant legend {
+      float: left;
+      width: 100%;
+      margin-bottom: 16px;
+      font-size: 1.25rem;
+    }
+    .grant .fields {
+      clear: both;
+    }
+
     .combo {
       position: relative;
     }
-    #which-list {
+    [role='listbox'] {
       position: absolute;
       z-index: 5;
       left: 0;
@@ -510,22 +640,22 @@ const handcycle: Field[] = [
       box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
       list-style: none;
     }
-    #which-list li {
+    [role='listbox'] li {
       padding: 9px 12px;
       border-radius: 6px;
       color: var(--dark);
       cursor: pointer;
     }
-    #which-list li small {
+    [role='listbox'] li small {
       display: block;
       color: #5b616b;
       font-size: 0.875rem;
     }
-    #which-list li:hover,
-    #which-list [aria-selected='true'] {
+    [role='listbox'] li:hover,
+    [role='listbox'] [aria-selected='true'] {
       background: #eaf4fb;
     }
-    #which-list .new {
+    [role='listbox'] .new {
       color: var(--link);
       font-weight: 500;
     }
