@@ -878,9 +878,9 @@ const campDetails: Field[] = [
     }
     .chosen > li {
       display: grid;
-      grid-template: 'picture name asks remove' auto 'photos photos photos photos' auto / auto 1fr auto auto;
+      grid-template: 'picture name remove' auto 'picture photos photos' auto 'picture asks asks' 1fr / 152px 1fr auto;
       align-items: center;
-      column-gap: 8px;
+      column-gap: 16px;
       min-height: 44px;
       padding-left: 12px;
       border: 1px solid #d5dae1;
@@ -889,19 +889,32 @@ const campDetails: Field[] = [
       color: var(--dark);
       overflow: hidden;
     }
-    .chosen > li:has(> img) {
-      padding-left: 6px;
+    .theirs {
+      margin: 10px 0 0;
+    }
+    .theirs:not(:has(+ .chosen > li)) {
+      display: none;
     }
     .chosen > li > span:first-of-type {
       grid-area: name;
+      font-weight: 500;
     }
     .photos-of {
       grid-area: photos;
-      padding: 0 12px 12px 0;
+      padding: 0 12px 4px 0;
     }
     .photos-of .add {
+      gap: 8px;
       min-height: 44px;
       padding: 6px 18px;
+      vertical-align: top;
+    }
+    .photos-of label.add {
+      background: var(--link);
+      color: #fff;
+    }
+    .photos-of label.add:hover {
+      text-decoration: underline;
     }
     .photos-of .photo-list {
       margin: 12px 0 0;
@@ -915,9 +928,6 @@ const campDetails: Field[] = [
     }
     .typed .photos-of {
       margin-top: 8px;
-    }
-    .chosen > li:has(> img) .photos-of {
-      padding-left: 6px;
     }
     [data-sport] {
       margin-bottom: 24px;
@@ -1169,10 +1179,18 @@ const campDetails: Field[] = [
       min-height: 44px;
       cursor: pointer;
     }
-    .chosen > li > img {
+    .chosen > li > .no-picture {
+      display: grid;
+    }
+    .chosen > li > :is(img, .no-picture) {
       grid-area: picture;
-      width: 48px;
-      height: 36px;
+      align-self: start;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      margin: 12px 0;
+      border-radius: 6px;
+      object-fit: contain;
     }
     .chosen > li > button {
       grid-area: remove;
@@ -1219,10 +1237,8 @@ const campDetails: Field[] = [
       grid-area: link;
     }
     .page .chosen > li {
-      grid-template: 'picture name remove' auto 'asks asks asks' auto 'photos photos photos' auto / auto 1fr auto;
-    }
-    .page .asks {
-      padding: 0 6px;
+      grid-template-columns: 104px 1fr auto;
+      column-gap: 12px;
     }
   }
 </style>

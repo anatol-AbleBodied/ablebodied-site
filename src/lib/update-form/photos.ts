@@ -3,6 +3,9 @@
 /** Sent a few at a time: scripts/update-form.gs takes 8. */
 export const MOST = 24;
 const LONG_SIDE = 2000;
+/** The wiki's icon, from Lucide. */
+const CAMERA =
+  '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>';
 
 /** What is sent: a JPEG in base64. */
 export interface Photo {
@@ -234,6 +237,7 @@ export function photos(part: HTMLElement, beside: () => string[], inText: (all?:
       input.accept = 'image/*';
       input.multiple = true;
       input.setAttribute('aria-label', `Add photos: ${name}`);
+      label.insertAdjacentHTML('beforeend', CAMERA);
       label.append(input, 'Add photos');
       const paste = document.createElement('button');
       paste.type = 'button';

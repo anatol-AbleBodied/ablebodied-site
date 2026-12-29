@@ -10,6 +10,8 @@ export interface FromWiki {
   sports: string[];
   /** Their pages' names. */
   handcycles: string[];
+  /** All that its page shows under cycling: the name there, and its page's name or ''. */
+  cycles?: [name: string, page: string][];
   /** By the names of the form's fields. */
   values: Record<string, string | boolean>;
 }

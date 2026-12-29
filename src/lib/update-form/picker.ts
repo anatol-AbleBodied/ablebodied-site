@@ -57,6 +57,11 @@ export function picker(
           small.src = picture.src;
           small.alt = '';
           chip.append(small);
+        } else if (ask) {
+          const none = document.createElement('small');
+          none.className = 'no-picture';
+          none.textContent = 'No picture yet';
+          chip.append(none);
         }
         const remove = document.createElement('button');
         remove.type = 'button';
