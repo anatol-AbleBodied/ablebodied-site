@@ -4,6 +4,8 @@
  * rows there and never changes another tab. Photos go to a folder in your
  * Google Drive that only you can open, with links to them in the row. Each
  * update is also e-mailed to the addresses in TELL, soon after it is sent.
+ * Feedback from the foot of the wiki's and the site's pages goes to the
+ * "Feedback" tab, and is e-mailed the same way.
  *
  * To set it up:
  * 1. In the spreadsheet, open Extensions > Apps Script, paste this whole file
@@ -22,6 +24,9 @@ const COLUMNS = [
   'Handcycles removed', 'Handcycles there now', 'Note', 'Sent by', 'Their e-mail',
   'Wiki page', 'Data', 'Result', 'Photos', 'Photo credit', 'Photos of',
 ];
+// Feedback about the wiki and ablebodied.org, from the button at the foot of their pages.
+const FEEDBACK_TAB = 'Feedback';
+const FEEDBACK_COLUMNS = ['Sent', 'Status', 'Page', 'Feedback', 'Their e-mail', 'Browser', 'What we did'];
 const LONGEST = 40000; // A cell holds 50,000 characters.
 const A_DAY = 300; // More than this in a day is not people.
 const FOLDER = 'Form updates: photos';
@@ -33,9 +38,10 @@ const REVIEW = 'https://claude.ai/artifact/3nCcgMCvwLcfP9x9fZ8EqW'; // Only you 
 const LONGEST_PHOTO = 4000000; // Letters of base64: 3 MB. The form sends about 0.5 MB.
 
 function setUp() {
-  tab();
+  tab(TAB, COLUMNS);
+  tab(FEEDBACK_TAB, FEEDBACK_COLUMNS);
   console.log(`The photos will be in ${folder().getUrl()}`);
-  email('Test: wiki updates will be e-mailed here', 'This is what you get when somebody sends an update of the wiki.');
+  email('Test: wiki updates will be e-mailed here', 'This is what you get when somebody sends an update of the wiki, or feedback.');
   console.log(`A test e-mail went to ${TELL.join(' and ')}`);
 }
 
@@ -57,14 +63,18 @@ function doPost(event) {
     if (photos.length && sent.mayUse !== true) return answer({ ok: false, error: 'No permission for the photos' });
     if (!counted('sent', 1, A_DAY) || (photos.length && !counted('photos', photos.length, PHOTOS_A_DAY)))
       return answer({ ok: false, error: 'Too many today' });
+    if (sent.kind === 'Feedback') {
+      const feedback = list(sent.changes).map((change) => String((change && change.to) || '')).join('\n\n');
+      if (!feedback) return answer({ ok: false, error: 'Nothing said' });
+      tab(FEEDBACK_TAB, FEEDBACK_COLUMNS).appendRow([
+        new Date(), 'New', cell(sent.wiki), cell(feedback), cell(sent.email), cell(sent.browser), '',
+      ]);
+      quietly(() => tellFeedback(sent, feedback));
+      return answer({ ok: true });
+    }
     const saved = photos.length ? save(sent, photos) : [];
     add(sent, data, saved);
-    try {
-      tell(sent, saved);
-    } catch (error) {
-      // It is in the tab, so whoever sent it need not send it again.
-      console.error(error);
-    }
+    quietly(() => tell(sent, saved));
     return answer({ ok: true });
   } catch (error) {
     console.error(error);
@@ -72,17 +82,26 @@ function doPost(event) {
   }
 }
 
+/** An e-mail that fails stops nothing: what was sent is in its tab, so nobody need send it again. */
+function quietly(run) {
+  try {
+    run();
+  } catch (error) {
+    console.error(error);
+  }
+}
+
 /** The tab, made if it is not there. */
-function tab() {
+function tab(name, columns) {
   const file = SpreadsheetApp.getActiveSpreadsheet();
-  const there = file.getSheetByName(TAB) || file.insertSheet(TAB, file.getNumSheets());
-  if (there.getMaxColumns() < COLUMNS.length)
-    there.insertColumnsAfter(there.getMaxColumns(), COLUMNS.length - there.getMaxColumns());
-  const titles = there.getRange(1, 1, 1, COLUMNS.length);
+  const there = file.getSheetByName(name) || file.insertSheet(name, file.getNumSheets());
+  if (there.getMaxColumns() < columns.length)
+    there.insertColumnsAfter(there.getMaxColumns(), columns.length - there.getMaxColumns());
+  const titles = there.getRange(1, 1, 1, columns.length);
   const now = titles.getValues()[0];
   // Only where there is none, as after an older copy of this script.
   if (now.some((title) => !title))
-    titles.setValues([now.map((title, index) => title || COLUMNS[index])]).setFontWeight('bold');
+    titles.setValues([now.map((title, index) => title || columns[index])]).setFontWeight('bold');
   there.setFrozenRows(1);
   return there;
 }
@@ -114,7 +133,7 @@ function save(sent, photos) {
 function add(sent, data, photos) {
   const handcycles = sent.handcycles || {};
   const changes = changesOf(sent).join('\n');
-  tab().appendRow([
+  tab(TAB, COLUMNS).appendRow([
     new Date(), 'New', cell(sent.about), cell(sent.id || 'New'), cell(sent.name), cell(changes),
     cell(list(handcycles.added).join('\n')), cell(list(handcycles.removed).join('\n')),
     cell(list(handcycles.now).join('\n')), cell(sent.note), cell(sent.by), cell(sent.email),
@@ -144,6 +163,18 @@ function tell(sent, photos) {
     sent.wiki ? `The page now: ${sent.wiki}` : '',
   ];
   email(`Wiki update to review: ${sent.name}`, parts.filter(Boolean).join('\n\n').slice(0, 15000), sent.email);
+}
+
+function tellFeedback(sent, feedback) {
+  if (!counted('emails', 1, EMAILS_A_DAY)) return;
+  const parts = [
+    feedback,
+    `Page: ${sent.wiki || 'not known'}`,
+    `Their e-mail: ${sent.email || 'not given'}`,
+    `Browser: ${sent.browser || 'not known'}`,
+    `All feedback: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}`,
+  ];
+  email(`Feedback: ${feedback.slice(0, 80)}`, parts.join('\n\n').slice(0, 15000), sent.email);
 }
 
 function email(subject, body, replyTo) {

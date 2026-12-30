@@ -3,6 +3,7 @@ import '@fontsource-variable/roboto/index.css';
 import '../styles/global.css';
 import { SITE } from '../lib/site';
 import Social from '../components/Social.astro';
+import Feedback from '../components/Feedback.astro';
 import WikiFooter from '../components/WikiFooter.astro';
 import WikiHeader from '../components/WikiHeader.astro';
 
@@ -132,6 +133,7 @@ const nav = [
           <p><b>{SITE.name}</b> is a nonprofit, tax-exempt charitable organization (tax ID number {SITE.ein}) under Section 501(c)(3) of the Internal Revenue Code. Donations are tax-deductible as allowed by law.</p>
           <address>Mailing Address: {SITE.mailingAddress.join(', ')}</address>
           <p><a href="/privacy-policy/">Privacy Policy</a></p>
+          <Feedback />
         </div>
       </div>
       <p class="copyright">Copyright © {year} {SITE.name}</p>

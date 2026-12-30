@@ -1,6 +1,7 @@
 ---
 import { siFacebook, siInstagram, siTiktok, siYoutube } from 'simple-icons';
 import { SITE } from '../lib/site';
+import Feedback from './Feedback.astro';
 
 /** The foot of wiki.ablebodied.org (wiki/shell.tsx in Alfredx48/TheSciClub), as WikiHeader.astro is its top. */
 const logos: Record<string, string> = {
@@ -15,6 +16,7 @@ const logos: Record<string, string> = {
   <div class="links">
     <a href={`${SITE.wiki}/`}>Back to the wiki</a>
     <a href={`${SITE.wiki}/#sports`}>All sport guides</a>
+    <Feedback />
   </div>
   <div class="about">
     <p>
