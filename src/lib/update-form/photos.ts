@@ -65,7 +65,7 @@ interface Place {
  * the texts that are shown, or in any, by their ids.
  */
 export function photos(part: HTMLElement, beside: () => string[], inText: (all?: boolean) => Map<string, { description: string; in: string }>) {
-  const rest = document.querySelector('.with-photos') as HTMLElement;
+  const rest = document.querySelectorAll<HTMLElement>('.with-photos');
   const own: Place = {
     around: part,
     input: part.querySelector('input[type="file"]') as HTMLInputElement,
@@ -126,7 +126,7 @@ export function photos(part: HTMLElement, beside: () => string[], inText: (all?:
       place.list.replaceChildren(
         ...chosen.filter(({ at }) => at !== IN_TEXT && placeOf(at) === place).map((photo, index) => tile(photo, index, place)),
       );
-    rest.hidden = !kept().length;
+    for (const one of rest) one.hidden = !kept().length;
   }
 
   async function add(files: File[], at: string, say?: (text: string) => void): Promise<string[]> {
@@ -293,7 +293,7 @@ export function photos(part: HTMLElement, beside: () => string[], inText: (all?:
       chosen = chosen.filter(({ at, id }) => at === IN_TEXT && text.has(id));
       usual = { of: '' };
       own.says.textContent = '';
-      for (const field of rest.querySelectorAll('input')) {
+      for (const field of document.querySelectorAll<HTMLInputElement>('.with-photos input')) {
         if (field.type === 'checkbox') field.checked = false;
         else field.value = '';
       }
