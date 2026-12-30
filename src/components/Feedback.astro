@@ -1,0 +1,211 @@
+---
+import { SITE } from '../lib/site';
+
+/** The feedback button at the foot of every page. The wiki has the same: wiki/feedback-form.tsx in Alfredx48/TheSciClub. Change both. */
+---
+
+<button type="button" id="give-feedback" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM13 8H7M17 12H7"></path></svg>
+  Give feedback
+</button>
+<dialog id="feedback" aria-labelledby="feedback-title" data-endpoint={SITE.updateForm}>
+  <div class="top">
+    <h2 id="feedback-title" tabindex="-1">Give feedback</h2>
+    <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+  </div>
+  <p class="got" hidden>We got your feedback.</p>
+  <form>
+    <label>What’s wrong, or what could be better? <textarea name="feedback" required rows="5" maxlength="5000"></textarea></label>
+    <label>Your email (optional), if we may write back <input name="email" type="email" autocomplete="email" maxlength="254" /></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+    <p class="small">We also get this page’s address and your browser’s name and size. <a href="/privacy-policy/">Privacy policy</a></p>
+    <p class="failed" role="alert" hidden>That didn’t go through. Please try again, or <a href={`mailto:${SITE.email}`}>email us</a>.</p>
+    <button type="submit">Send feedback</button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('feedback') as HTMLDialogElement;
+  const form = dialog.querySelector('form') as HTMLFormElement;
+  const part = <T extends HTMLElement>(what: string) => dialog.querySelector(what) as T;
+  const title = part('h2');
+  const button = part<HTMLButtonElement>('[type=submit]');
+
+  function start(sent: boolean) {
+    title.textContent = sent ? 'Thank you!' : 'Give feedback';
+    part('.got').hidden = !sent;
+    form.hidden = sent;
+  }
+  document.getElementById('give-feedback')?.addEventListener('click', () => {
+    start(false);
+    dialog.showModal();
+    part('textarea').focus();
+  });
+  part('.close').addEventListener('click', () => dialog.close());
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const said = (name: string) => String(data.get(name) ?? '').trim();
+    // Without what follows the address: it can say what somebody searched for, or where they are.
+    const page = location.origin + location.pathname;
+    part('.failed').hidden = true;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const response = await fetch(dialog.dataset.endpoint ?? '', {
+        method: 'POST',
+        body: JSON.stringify({
+          about: 'Organization',
+          kind: 'Feedback',
+          id: 'FEEDBACK',
+          name: `Feedback: ${page}`,
+          changes: [{ field: 'Feedback', from: '', to: said('feedback') }],
+          email: said('email'),
+          wiki: page,
+          browser: `${navigator.userAgent}, ${innerWidth} × ${innerHeight}`,
+          trap: said('website'),
+        }),
+      });
+      if (!(await response.json()).ok) throw new Error('Not saved');
+      form.reset();
+      start(true);
+      title.focus();
+    } catch {
+      part('.failed').hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send feedback';
+    }
+  });
+</script>
+
+<style>
+  #give-feedback {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-bottom: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  dialog {
+    width: min(544px, 100% - 32px);
+    margin: auto;
+    padding: 24px;
+    border: 0;
+    border-radius: 24px;
+    background: #fff;
+    color: #102a4c;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  h2 {
+    margin: 0;
+    color: inherit;
+    font-size: 24px;
+    line-height: 1.25;
+    outline: none;
+  }
+  .close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .close:hover {
+    background: #eef2f7;
+  }
+  form {
+    display: grid;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  label {
+    font-weight: 700;
+  }
+  textarea,
+  input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 14px;
+    border: 1px solid #5f6b7a;
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+  }
+  p {
+    margin: 0;
+  }
+  .got {
+    margin-top: 8px;
+  }
+  .small {
+    font-size: 14px;
+  }
+  dialog a {
+    display: inline;
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+  }
+  .failed {
+    font-weight: 700;
+  }
+  [type='submit'] {
+    justify-self: start;
+    min-height: 48px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: 24px;
+    background: #102a4c;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  [type='submit']:disabled {
+    opacity: 0.6;
+  }
+</style>
