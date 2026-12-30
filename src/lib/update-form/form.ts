@@ -737,6 +737,36 @@ function finished(title: string, say: string, byEmail?: Update) {
   heading.focus({ preventScroll: true });
 }
 
+/** The invitation to the club, about what they updated. Its request starts filled in. */
+function invite(kind: About, { name, email }: Update) {
+  const typed = (id: string) => get<HTMLInputElement>(id).value.trim();
+  // Of equipment, its maker; of a camp, who runs it.
+  const whose =
+    { Organization: name, Grant: name, Handcycle: typed('h-maker'), Item: typed('i-maker'), Camp: typed('c-host') }[kind] || name;
+  for (const one of after.querySelectorAll('[data-what]')) one.textContent = name;
+  for (const one of after.querySelectorAll('[data-whose]')) one.textContent = whose;
+  const words = new URLSearchParams({
+    name: typed('by').slice(0, 100),
+    email,
+    note: `I just updated ${name.slice(0, 200)} on the Able Bodied wiki and am requesting an invite into the club.`,
+  });
+  // After the #, which goes to no server, and not in the link itself, which Google Analytics would record.
+  get('invite').onclick = (event) => {
+    event.preventDefault();
+    window.open(`${get<HTMLAnchorElement>('invite').href}#${words}`, '_blank', 'noopener');
+    counted('request_invite', { source: 'update_form', about: kind });
+  };
+}
+
+/** Counts it where visits are counted (Base.astro). Never anything about the person. */
+function counted(..._event: [name: string, details: Record<string, string>]) {
+  const { dataLayer } = window as { dataLayer?: unknown[] };
+  // Google's tag reads only an `arguments` object.
+  (function (..._all: unknown[]) {
+    dataLayer?.push(arguments);
+  })('event', ..._event);
+}
+
 // What was wrong may be right now.
 form.addEventListener('input', () => (problem.hidden = true));
 
@@ -802,6 +832,7 @@ form.addEventListener('submit', async (event) => {
       left = left.slice(AT_ONCE);
     }
     await post(endpoint, left.length ? { ...update, ...sending(left) } : update);
+    invite(kind, update);
     finished('Thank you!', photosAsked
         ? 'We got your photos and will check them soon.'
         : `We got your update about ${update.name} and will check it soon.`);

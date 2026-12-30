@@ -2,13 +2,14 @@
  * Saves what people send from https://ablebodied.org/update/ in the
  * "Form updates" tab of the spreadsheet this script belongs to. It only adds
  * rows there and never changes another tab. Photos go to a folder in your
- * Google Drive that only you can open, with links to them in the row.
+ * Google Drive that only you can open, with links to them in the row. Each
+ * update is also e-mailed to the addresses in TELL, soon after it is sent.
  *
  * To set it up:
  * 1. In the spreadsheet, open Extensions > Apps Script, paste this whole file
  *    over what is there, and save.
  * 2. Choose "setUp" beside Run, press Run, and allow what it asks for. It makes
- *    the tab and the folder.
+ *    the tab and the folder, and sends a test e-mail.
  * 3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
  * 4. Copy the web app's address (it ends in /exec) into `updateForm` in
  *    src/lib/site.ts.
@@ -26,11 +27,16 @@ const A_DAY = 300; // More than this in a day is not people.
 const FOLDER = 'Form updates: photos';
 const PHOTOS = 8; // In one update.
 const PHOTOS_A_DAY = 400;
+const TELL = ['wojtek@ablebodied.org', 'info@ablebodied.org'];
+const EMAILS_A_DAY = 45; // Gmail lets a script write to 100 addresses a day.
+const REVIEW = 'https://claude.ai/artifact/3nCcgMCvwLcfP9x9fZ8EqW'; // Only you can open it.
 const LONGEST_PHOTO = 4000000; // Letters of base64: 3 MB. The form sends about 0.5 MB.
 
 function setUp() {
   tab();
   console.log(`The photos will be in ${folder().getUrl()}`);
+  email('Test: wiki updates will be e-mailed here', 'This is what you get when somebody sends an update of the wiki.');
+  console.log(`A test e-mail went to ${TELL.join(' and ')}`);
 }
 
 function doPost(event) {
@@ -51,7 +57,14 @@ function doPost(event) {
     if (photos.length && sent.mayUse !== true) return answer({ ok: false, error: 'No permission for the photos' });
     if (!counted('sent', 1, A_DAY) || (photos.length && !counted('photos', photos.length, PHOTOS_A_DAY)))
       return answer({ ok: false, error: 'Too many today' });
-    add(sent, data, photos.length ? save(sent, photos) : []);
+    const saved = photos.length ? save(sent, photos) : [];
+    add(sent, data, saved);
+    try {
+      tell(sent, saved);
+    } catch (error) {
+      // It is in the tab, so whoever sent it need not send it again.
+      console.error(error);
+    }
     return answer({ ok: true });
   } catch (error) {
     console.error(error);
@@ -100,9 +113,7 @@ function save(sent, photos) {
 
 function add(sent, data, photos) {
   const handcycles = sent.handcycles || {};
-  const changes = list(sent.changes)
-    .map((change) => `${change.field}: ${change.from ? `${change.from} → ` : ''}${change.to || '(remove)'}`)
-    .join('\n');
+  const changes = changesOf(sent).join('\n');
   tab().appendRow([
     new Date(), 'New', cell(sent.about), cell(sent.id || 'New'), cell(sent.name), cell(changes),
     cell(list(handcycles.added).join('\n')), cell(list(handcycles.removed).join('\n')),
@@ -110,6 +121,39 @@ function add(sent, data, photos) {
     cell(sent.wiki), cell(data), '', cell(photos.join('\n')), cell(sent.credit),
     cell(sent.photosOf),
   ]);
+}
+
+const changesOf = (sent) =>
+  list(sent.changes).map((change) => `${change.field}: ${change.from ? `${change.from} → ` : ''}${change.to || '(remove)'}`);
+
+/** E-mails what was sent, in plain text: strangers wrote it. */
+function tell(sent, photos) {
+  // The first photos of many. The rest and the changes come right after, and are told then.
+  if (sent.note === 'More photos for the update that follows') return;
+  if (!counted('emails', 1, EMAILS_A_DAY)) return;
+  const handcycles = sent.handcycles || {};
+  const parts = [
+    `${sent.by || 'Somebody'} sent an update about ${sent.name}.`,
+    `Review it: ${REVIEW}`,
+    changesOf(sent).join('\n\n'),
+    list(handcycles.added).length ? `Handcycles added: ${list(handcycles.added).join(', ')}` : '',
+    list(handcycles.removed).length ? `Handcycles removed: ${list(handcycles.removed).join(', ')}` : '',
+    photos.length ? `Photos:\n${photos.join('\n')}` : '',
+    sent.note ? `Note: ${sent.note}` : '',
+    `Their e-mail: ${sent.email || 'not given'}`,
+    sent.wiki ? `The page now: ${sent.wiki}` : '',
+  ];
+  email(`Wiki update to review: ${sent.name}`, parts.filter(Boolean).join('\n\n').slice(0, 15000), sent.email);
+}
+
+function email(subject, body, replyTo) {
+  MailApp.sendEmail({
+    to: TELL.join(','),
+    subject: subject.replace(/\s+/g, ' ').slice(0, 200),
+    body,
+    name: 'Able Bodied Wiki',
+    ...(/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(replyTo || '') ? { replyTo } : {}),
+  });
 }
 
 const list = (value) => (Array.isArray(value) ? value : []);
