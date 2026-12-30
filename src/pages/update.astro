@@ -312,13 +312,6 @@ const campDetails: Field[] = [
           <ul class="photo-list" aria-label="Photos to send"></ul>
         </div>
         <div class="with-photos" hidden>
-          <label class="agree">
-            <input type="checkbox" id="may-use" />
-            <span>
-              These photos are mine, or I have permission to share them. The people in them agreed too (a parent or
-              guardian for anyone under 18). Able Bodied may show them on its wiki and websites.
-            </span>
-          </label>
           <div class="field">
             <label for="credit">Who should we credit?</label>
             <input id="credit" type="text" aria-describedby="credit-hint" />
@@ -349,6 +342,13 @@ const campDetails: Field[] = [
         </div>
         <button type="button" class="link" id="all" hidden>Update something else about it too</button>
         <div class="trap" aria-hidden="true"><label>Leave this empty <input id="trap" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <label class="agree with-photos" hidden>
+          <input type="checkbox" id="may-use" />
+          <span>
+            These photos are mine, or I have permission to share them. The people in them agreed too (a parent or
+            guardian for anyone under 18). Able Bodied may show them on its wiki and websites.
+          </span>
+        </label>
         <p id="problem" role="alert" hidden></p>
         <button type="submit" class="btn" id="send">Send update</button>
       </section>
@@ -619,7 +619,8 @@ const campDetails: Field[] = [
     .agree {
       display: flex;
       gap: 12px;
-      margin-bottom: 20px;
+      max-width: 640px;
+      margin: 24px 0 20px;
       color: var(--dark);
       cursor: pointer;
     }
