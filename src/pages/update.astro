@@ -382,6 +382,7 @@ const campDetails: Field[] = [
         </ul>
         {/* The club's own page for it: its admins see and answer each request there. */}
         <a class="btn" id="invite" href="https://thesciclub.com/request-invite" target="_blank" rel="noopener">Request an invite</a>
+        <p class="member">Already a member? <a href="https://thesciclub.com/join" target="_blank" rel="noopener">Log in</a></p>
       </div>
     </section>
   </div>
@@ -561,6 +562,13 @@ const campDetails: Field[] = [
       }
       li:nth-child(3) svg {
         background: #86d1b2;
+      }
+      .member {
+        margin: 16px 0 0;
+      }
+      .member a {
+        color: #fff;
+        font-weight: 700;
       }
       .btn {
         background: #e9cc72;
