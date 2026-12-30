@@ -833,9 +833,16 @@ form.addEventListener('submit', async (event) => {
     }
     await post(endpoint, left.length ? { ...update, ...sending(left) } : update);
     invite(kind, update);
-    finished('Thank you!', photosAsked
-        ? 'We got your photos and will check them soon.'
-        : `We got your update about ${update.name} and will check it soon.`);
+    finished('Thank you!', '');
+    // Its page on the wiki, to go back to. What is new has none yet.
+    const page = update.wiki?.startsWith('https://') ? document.createElement('a') : undefined;
+    if (page && update.wiki) page.href = update.wiki;
+    page?.append(update.name);
+    (after.querySelector('.say') as HTMLElement).replaceChildren(
+      photosAsked ? 'We got your photos for ' : 'We got your update about ',
+      page ?? update.name,
+      photosAsked ? ' and will check them soon.' : ' and will check it soon.',
+    );
     note.value = '';
     written.start(note);
     pictures.clear();
