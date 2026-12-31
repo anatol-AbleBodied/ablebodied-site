@@ -1,1 +1,12 @@
-{}
+{
+ "ORG-053": {
+  "sports": [
+   "paddling"
+  ],
+  "bySport": {
+   "paddling": {
+    "equipment": "Tandem kayak, Sit-on-top kayak, Kayak with outriggers for stability"
+   }
+  }
+ }
+}
